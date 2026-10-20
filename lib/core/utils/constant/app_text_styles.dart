@@ -6,11 +6,6 @@ import 'app_fonts.dart';
 class AppTextStyles {
   AppTextStyles._();
 
-  /// Responsive font size for [base] (design px on the 390x844 frame).
-  ///
-  /// Scales with the ScreenUtil design frame (see `responsive.dart`); the
-  /// user's accessibility text size is applied on top by [Text] itself.
-  /// [context] is kept for call-site compatibility.
   static double fs(BuildContext context, double base) => base.fontSize;
 
   static TextStyle displayLarge(

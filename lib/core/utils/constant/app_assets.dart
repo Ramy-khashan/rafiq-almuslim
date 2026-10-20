@@ -8,9 +8,6 @@ class AppAssets {
 
   static Uri? _artUriCache;
 
-  /// Returns a local file [Uri] for the app logo, suitable for use as
-  /// [MediaItem.artUri] in just_audio_background. Copies the bundled asset
-  /// to the temp directory on first call and caches the result.
   static Future<Uri?> getArtUri() async {
     if (_artUriCache != null) return _artUriCache;
     try {
