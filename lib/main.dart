@@ -1,243 +1,134 @@
-import 'dart:math';
-import 'package:adhan_dart/adhan_dart.dart';
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:hive_flutter/adapters.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:just_audio_background/just_audio_background.dart';
-import 'package:quran_app/core/data/azkar_data.dart';
-import 'package:quran_app/core/widgets/loading_item.dart';
-import 'package:quran_app/modules/azkar/model/azkar_model.dart';
-import 'package:quran_app/modules/quran_read/model/quran_model.dart';
+import 'package:just_audio_platform_interface/just_audio_platform_interface.dart';
 import 'package:workmanager/workmanager.dart';
-import 'package:intl/intl.dart' as intl;
-import 'core/notification/notification_services.dart';
-import 'core/utils/app_string.dart';
-import 'core/utils/function/shared_preferance_utils.dart';
-import 'core/utils/service_locator.dart';
-import 'core/utils/storage_key.dart';
-import 'quran.dart';
 
-const fridayAzkarRemider = "fridayAzkarRemider";
-const azkar = "azkar";
-const taskAzanFajr = "taskAzanFajr";
-const taskAzanDhuhr = "taskAzanDhuhr";
-const taskAzanAsr = "taskAzanAsr";
-const taskAzanMaghrib = "taskAzanMaghrib";
-const taskAzanIsha = "taskAzanIsha";
+import 'core/services/data_init/data_init_service.dart';
+import 'core/services/notification/notification_services.dart';
+import 'core/services/prayer/alarm_maintenance.dart';
+import 'core/services/prayer/prayer_background.dart';
+import 'core/utils/functions/hive_init.dart';
+import 'core/utils/functions/service_locator.dart';
+import 'core/utils/functions/shared_preferance_utils.dart';
+import 'quran_app.dart';
 
-setAlarm(
-    {required int alarmId,
-    required DateTime alarmTime,
-    required String assetsAudio,
-    required String alarmBody}) async {
-  // await Alarm.init();
-  // // NotificationService().showNotification(alarmId, "Quran", alarmBody);
-  // // Fluttertoast.showToast(msg: alarmBody);
-  // Fluttertoast.showToast(msg: "test");
+// ─── WorkManager / BGAppRefresh callback (background isolate) ───────────────
+// The only background task is `prayerDailyRefresh`: re-register the next 10
+// days of alarms from cache, then refetch times when online and register
+// again. See [runPrayerBackgroundTask]; it never throws.
+@pragma('vm:entry-point')
+void callbackDispatcher() {
+  WidgetsFlutterBinding.ensureInitialized();
+  _installErrorHandlers();
 
-  // await Alarm.set(
-  //     alarmSettings: AlarmSettings(
-  //   id: 1,
-  //   dateTime: alarmTime,
-  //   assetAudioPath: assetsAudio,
-  //   loopAudio: false,
-  //   vibrate: true,
-  //   volumeMax: true,
-  //   fadeDuration: 3.0,
-  //   notificationTitle: 'Quran',
-  //   notificationBody: alarmBody,
-  //   enableNotificationOnKill: true,
-  //   stopOnNotificationOpen: true,
-  // )).then((value) => log(alarmBody));
+  Workmanager().executeTask((taskName, inputData) async {
+    if (taskName != prayerDailyRefreshTask &&
+        taskName != Workmanager.iOSBackgroundTask) {
+      return true; // leftover task from an older build
+    }
+    return runPrayerBackgroundTask();
+  });
 }
 
-void callbackDispatcher() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await PreferenceUtils.init();
-  await NotificationService().initNotification();
-
-  // await Alarm.init();
-
-  double latuitde =
-      double.parse(PreferenceUtils.getString(StorageKey.latuitde).toString());
-  double longitude =
-      double.parse(PreferenceUtils.getString(StorageKey.longitude).toString());
-
-  Coordinates coordinates = Coordinates(latuitde, longitude);
-  CalculationParameters params = CalculationMethod.muslimWorldLeague();
-
-  PrayerTimes prayerTimes = PrayerTimes(
-      coordinates: coordinates,
-      date: DateTime.now().toLocal(),
-      calculationParameters: params,
-      precision: true);
-  int randomAzkarIndex = Random().nextInt(AzkarData.azkar.length - 1);
-  Workmanager().executeTask((taskName, inputData) async {
-    switch (taskName) {
-      case azkar:
-        NotificationService().showNotification(
-            randomAzkarIndex, "الأذكار", AzkarData.azkar[randomAzkarIndex]);
-
-        break;
-      case fridayAzkarRemider:
-        if (intl.DateFormat.E().format(DateTime.now()) == "Fri") {
-          if (PreferenceUtils.getString("enter") != "true") {
-            NotificationService().initNotification();
-            NotificationService().showNotification(559855, "الصلاة علي النبي",
-                " اللَّهمَّ صلِّ على محمَّدٍ وعلى آلِ محمَّدٍ كما صلَّيتَ علَى إبراهيمَ وعلَى آلِ إبراهيمَ، وبارِكْ على محمَّدٍ وعلى آلِ محمَّدٍ كما بارَكْتَ على إبراهيمَ وعلى آلِ إبراهيمَ في العالَمينَ إنَّكَ حميدٌ مجيدٌ ");
-
-            NotificationService().showNotification(
-                559847,
-                "تذكير سورة الكهف",
-                "لا تنسي قرأه سورة الكهف فضل قراءة سورة الكهف يوم الجمعة قول النبي -صلى الله عليه وسلم-: (مَن قرأَ سورةَ الكَهْفِ في يومِ الجمعةِ سَطعَ لَهُ نورٌ مِن تحتِ قدمِهِ إلى عَنانِ السَّماءِ، يضيءُ"
-                    " لَهُ يومَ القيامةِ، وغُفِرَ لَهُ ما بينَ الجمعتينِ).");
-            PreferenceUtils.setString("enter", "true");
-          }
-        } else {
-          PreferenceUtils.setString("enter", "false");
-        }
-        break;
-      case taskAzanFajr:
-        // NotificationService().showNotification(11, "Quran", "صلاة الفجر");
-        setAlarm(
-            alarmId: 0,
-            alarmTime: prayerTimes.fajr!.add(const Duration(hours: 2)),
-            assetsAudio: 'audio/azan.mp3',
-            alarmBody: "صلاة الفجر");
-
-        break;
-      case taskAzanDhuhr:
-        // Fluttertoast.showToast(msg: "Quran");
-        // await Alarm.init();
-        // NotificationService().showNotification(12, "Quran", "صلاة الضهر");
-        // try{    await Alarm.set(
-        //         alarmSettings: AlarmSettings(
-        //       id:1,
-        //       dateTime: prayerTimes.asr!.add(const Duration(hours: 2)),
-        //       assetAudioPath: 'audio/azan.mp3',
-        //       loopAudio: false,
-        //       vibrate: true,
-        //       volumeMax: true,
-        //       fadeDuration: 3.0,
-        //       notificationTitle: 'Quran',
-        //       notificationBody: "صلاة الضهر",
-        //       enableNotificationOnKill: true,
-        //       stopOnNotificationOpen: true,
-        //     )).then((value) => log("صلاة الضهر"));}catch(e){
-        //       log(e.toString());
-        // }
-        // setAlarm(
-        //     alarmId: 1,
-        //     alarmTime: prayerTimes.dhuhr!.add(const Duration(hours: 2)),
-        //     assetsAudio: 'audio/azan.mp3',
-        //     alarmBody: "صلاة الضهر");
-
-        break;
-      case taskAzanAsr:
-        // Fluttertoast.showToast(msg: "Quran");
-        // NotificationService().showNotification(13, "Quran", "صلاة العصر");
-        // Alarm.isRinging(1);
-        // try{  Alarm.set(
-        //       alarmSettings: AlarmSettings(
-        //     id: 2,
-        //     dateTime: prayerTimes.asr!.add(const Duration(hours: 2)),
-        //     assetAudioPath: 'audio/azan.mp3',
-        //     loopAudio: false,
-        //     vibrate: true,
-        //     volumeMax: true,
-        //     fadeDuration: 3.0,
-        //     notificationTitle: 'Quran',
-        //     notificationBody: "صلاة العصر",
-        //     enableNotificationOnKill: true,
-        //     stopOnNotificationOpen: true,
-        //   )).then((value) => log("صلاة العصر"));}catch(e){
-        //     log(e.toString());
-        //   }
-        // Fluttertoast.showToast(msg: "LOLLLLL");
-
-        break;
-      case taskAzanMaghrib:
-        setAlarm(
-            alarmId: 3,
-            alarmTime: prayerTimes.maghrib!.add(const Duration(hours: 2)),
-            assetsAudio: 'audio/azan.mp3',
-            alarmBody: "صلاة المغرب");
-
-        break;
-      case taskAzanIsha:
-        setAlarm(
-            alarmId: 4,
-            alarmTime: prayerTimes.isha!.add(const Duration(hours: 2)),
-            assetsAudio: 'audio/azan.mp3',
-            alarmBody: "صلاة العشاء");
-
-        break;
-    }
-    // AudioPlayer audioPlayer = AudioPlayer();
-    // await audioPlayer.setAsset('audio/azan.mp3');
-    // await audioPlayer.play();
-
-    return Future.value(true);
-  });
+/// Logs framework and uncaught async errors instead of letting them crash
+/// the app. Installed in both the app and the background isolate.
+void _installErrorHandlers() {
+  final previous = FlutterError.onError;
+  FlutterError.onError = (details) {
+    debugPrint('FlutterError: ${details.exceptionAsString()}');
+    if (kDebugMode) previous?.call(details);
+  };
+  PlatformDispatcher.instance.onError = (error, stack) {
+    debugPrint('Uncaught error: $error\n$stack');
+    return true; // handled: do not crash
+  };
 }
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await JustAudioBackground.init(
-      androidNotificationChannelId: 'com.ryanheise.bg_demo.channel.audio',
-      androidNotificationChannelName: 'Audio playback',
-      androidNotificationOngoing: true,
-      androidShowNotificationBadge: true,
-      preloadArtwork: true);
-  ErrorWidget.builder = (details) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(useMaterial3: true),
-        home: Directionality(
-          textDirection: TextDirection.rtl,
-          child: Scaffold(
-            body: Container(
-              alignment: Alignment.center,
-              padding: const EdgeInsets.all(20),
-              child: const SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    LoadingItem(),
-                    SizedBox(
-                      height: 10,
-                    ),
-                    Text(
-                      "جارٍ تحضير كافة الموارد، يرجى الانتظار لإكمال هذه العملية تستغرق بعض الوقت\nPreparing all resources, Please wait to compelet this process",
-                      textAlign: TextAlign.center,
-                      style:
-                          TextStyle(fontSize: 22, fontWeight: FontWeight.w600),
-                    ),
+  _installErrorHandlers();
 
-                    // Text(
-                    //   details.exception.toString(),
-                    //   textAlign: TextAlign.center,
-                    //   style: const TextStyle(fontSize: 22),
-                    // )
-                  ],
-                ),
-              ),
+  // Let Flutter show the default red error screen in debug so real errors
+  // are visible. Only override in release to show a user-friendly message.
+  if (!kDebugMode) {
+    ErrorWidget.builder = (details) => Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              'حدث خطأ غير متوقع.\nيرجى إعادة تشغيل التطبيق.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
           ),
         ),
-      );
-  await Workmanager().initialize(callbackDispatcher, isInDebugMode: false);
-  // await NotificationService().initNotification();
-  //  Workmanager().initialize(callbackDispatcher);
-  await initializeDateFormatting("ar", null);
+      ),
+    );
+  }
 
-  // Intl.defaultLocale = 'ar';
-  await PreferenceUtils.init();
-  await serviceLocator();
-  await Hive.initFlutter();
-  Hive.registerAdapter(AzkarModelAdapter());
-  Hive.registerAdapter(QuranModelAdapter());
-  await Hive.openBox<List<AzkarModel>>(AppString.azkarHiveBox);
-  await Hive.openBox<List<QuranModel>>(AppString.quranHiveBox);
-
+  // Critical path only: audio session, locale data, prefs, DI, Hive.
+  // Independent steps run concurrently.
+  await Future.wait<void>([
+    _initAudio(),
+    initializeDateFormatting("ar", null),
+    PreferenceUtils.init(),
+  ]);
+  await Future.wait<void>([
+    serviceLocator(),
+    HiveInit.ensureInitialized().then((_) => HiveInit.migrateIfNeeded()),
+  ]);
+  DataInitService.instance.refreshStatus();
+  // Mushaf pages are large bitmaps: keep the decoded-image cache bounded.
+  PaintingBinding.instance.imageCache
+    ..maximumSize = 40
+    ..maximumSizeBytes = 64 << 20;
+  // The saved theme is read synchronously by AppControllerCubit on first
+  // build (prefs are ready), so there is no light-mode flash.
   runApp(const QuranApp());
+
+  // Everything else waits for the first frame.
+  WidgetsBinding.instance.addPostFrameCallback(
+    (_) => unawaited(_postStartup()),
+  );
+}
+
+/// Non-critical start-up work, run after the first frame.
+Future<void> _postStartup() async {
+  try {
+    await Workmanager().initialize(callbackDispatcher);
+    await NotificationService().initNotification();
+    await registerPrayerDailyRefresh();
+  } catch (e, st) {
+    debugPrint('post-startup failed: $e\n$st');
+  }
+  // Re-register the next 10 days of alarms on every launch: force-stop and
+  // OEM task killers wipe AlarmManager, and this heals it.
+  await AlarmMaintenance.run(force: true);
+}
+
+/// Starts the background audio service. A hot restart (or any fresh Dart
+/// isolate on a live process) leaves the previous run's native player
+/// playing with nothing in the app controlling it, so stop it first.
+Future<void> _initAudio() async {
+  try {
+    await JustAudioPlatform.instance.disposeAllPlayers(
+      DisposeAllPlayersRequest(),
+    );
+  } catch (_) {}
+  await JustAudioBackground.init(
+    androidNotificationChannelId: 'com.ramykhashan.quran_app.audio',
+    androidNotificationChannelName: 'Audio playback',
+    androidNotificationOngoing: true,
+    // Leave the foreground state (and drop the wake lock) on pause so an
+    // idle player never keeps the app alive.
+    androidStopForegroundOnPause: true,
+    androidShowNotificationBadge: true,
+    preloadArtwork: true,
+  );
 }

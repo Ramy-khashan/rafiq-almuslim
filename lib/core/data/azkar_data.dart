@@ -1,4 +1,4 @@
-import '../../modules/azkar/model/azkar_item_model.dart';
+import '../models/azkar_models.dart';
 
 class AzkarData {
   static List<AzkarItemModel> azkarData = [
@@ -35,22 +35,6 @@ class AzkarData {
     AzkarItemModel(id: 31, title: "ما يفعل من رأى الرؤيا أو الحلم"),
     AzkarItemModel(id: 32, title: "دعاء قنوت الوتر"),
     AzkarItemModel(id: 33, title: "الذكر عقب السلام من الوتر"),
-    AzkarItemModel(id: 18, title: "دعاء الرفع من الركوع"),
-    AzkarItemModel(id: 19, title: "دعاء السجود"),
-    AzkarItemModel(id: 20, title: "دعاء الجلسة بين السجدتين"),
-    AzkarItemModel(id: 21, title: "دعاء سجود التلاوة"),
-    AzkarItemModel(id: 22, title: "التشهد"),
-    AzkarItemModel(id: 23, title: "الصلاة على النبي بعد التشهد"),
-    AzkarItemModel(id: 24, title: "الدعاء بعد التشهد الأخير قبل السلام"),
-    AzkarItemModel(id: 25, title: "الأذكار بعد السلام من الصلاة"),
-    AzkarItemModel(id: 26, title: "دعاء صلاة الاستخارة"),
-    AzkarItemModel(id: 27, title: "أذكار الصباح والمساء"),
-    AzkarItemModel(id: 28, title: "أذكار النوم"),
-    AzkarItemModel(id: 29, title: "الدعاء إذا تقلب ليلا"),
-    AzkarItemModel(id: 30, title: "دعاء الفزع في النوم و من بُلِيَ بالوحشة"),
-    AzkarItemModel(id: 31, title: "ما يفعل من رأى الرؤيا أو الحلم"),
-    AzkarItemModel(id: 32, title: "دعاء قنوت الوتر"),
-    AzkarItemModel(id: 33, title: "الذكر عقب السلام من الوتر"),
     AzkarItemModel(id: 34, title: "دعاء الهم والحزن"),
     AzkarItemModel(id: 35, title: "دعاء الكرب"),
     AzkarItemModel(id: 36, title: "دعاء لقاء العدو و ذي السلطان"),
@@ -64,7 +48,9 @@ class AzkarData {
     AzkarItemModel(id: 44, title: "ما يقول ويفعل من أذنب ذنبا"),
     AzkarItemModel(id: 45, title: "دعاء طرد الشيطان و وساوسه"),
     AzkarItemModel(
-        id: 46, title: "الدعاء حينما يقع ما لا يرضاه أو ُ غلب على أمره"),
+      id: 46,
+      title: "الدعاء حينما يقع ما لا يرضاه أو ُ غلب على أمره",
+    ),
     AzkarItemModel(id: 47, title: "ﺗﻬنئة المولود له وجوابه"),
     AzkarItemModel(id: 48, title: "ما يعوذ به الأولاد"),
     AzkarItemModel(id: 49, title: "الدعاء للمريض في عيادته"),
@@ -129,8 +115,9 @@ class AzkarData {
     AzkarItemModel(id: 108, title: "إفشاء السلام"),
     AzkarItemModel(id: 109, title: "كيف يرد السلام على الكافر إذا سلم"),
     AzkarItemModel(
-        id: 110,
-        title: "الدُّعاءُ عِنْدَ سَمَاعِ صِياحِ الدِّيكِ ونَهِيقِ الْحِمَارِ"),
+      id: 110,
+      title: "الدُّعاءُ عِنْدَ سَمَاعِ صِياحِ الدِّيكِ ونَهِيقِ الْحِمَارِ",
+    ),
     AzkarItemModel(id: 111, title: "دعاء نباح الكلاب بالليل"),
     AzkarItemModel(id: 112, title: "الدعاء لمن سببته"),
     AzkarItemModel(id: 113, title: "ما يقول المسلم إذا مدح المسلم"),
@@ -151,15 +138,14 @@ class AzkarData {
     AzkarItemModel(id: 128, title: "ما يقول لرد كيد مردة الشياطين"),
     AzkarItemModel(id: 129, title: "الاستغفار و التوبة"),
     AzkarItemModel(
-        id: 130, title: "فضل التسبيح و التحميد، و التهليل، و التكبير"),
+      id: 130,
+      title: "فضل التسبيح و التحميد، و التهليل، و التكبير",
+    ),
     AzkarItemModel(id: 131, title: "كيف كان النبي يسبح؟"),
     AzkarItemModel(id: 132, title: "من أنواع الخير والآداب الجامعة"),
   ];
 
-
-
-
- static List<String> azkar = [
+  static List<String> azkar = [
     'اللَّهُمَّ إنِّي أَسْأَلُكَ الهُدَى وَالتُّقَى، وَالْعَفَافَ وَالْغِنَى',
     'رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُن مِّنَ الْخَاسِرِينَ',
     'رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ',
@@ -197,6 +183,4 @@ class AzkarData {
     'رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا',
     'اللَّهمَّ إنِّي أعوذُ بِكَ منَ الفقرِ ، والقلَّةِ ، والذِّلَّةِ ، وأعوذُ بِكَ من أن أظلِمَ ، أو أُظلَمَ',
   ];
-
-
 }

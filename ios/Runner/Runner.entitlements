@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.developer.usernotifications.time-sensitive</key>
+	<true/>
+	<!-- Share link (AppLinks.landingPage). Uncomment with the real domain and
+	     enable "Associated Domains" for the App ID in the Apple developer portal.
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:YOUR_DOMAIN</string>
+	</array>
+	-->
+</dict>
+</plist>

@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Quran App</string>
+	<string>رفيق المسلم</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -27,13 +27,13 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Use to get current location to get prayer time according to your location</string>
+	<string>يستخدم التطبيق موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>Use to get current location to get prayer time according to your location</string>
+	<string>يستخدم التطبيق موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Use to get current location to get prayer time according to your location</string>
+	<string>يستخدم التطبيق موقعك لحساب مواقيت الصلاة واتجاه القبلة بدقة.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Need microphone access for uploading audio</string>
+	<string>يحتاج التطبيق إلى الميكروفون لتسجيل الصوت.</string>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	
@@ -41,6 +41,12 @@
 	<array>
 		<string>processing</string>
 		<string>fetch</string>
+		<string>audio</string>
+		<string>remote-notification</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>prayerDailyRefresh</string>
 	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
@@ -59,5 +65,8 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<!-- Links only open the app; go_router must not route their path. -->
+	<key>FlutterDeepLinkingEnabled</key>
+	<false/>
 </dict>
 </plist>

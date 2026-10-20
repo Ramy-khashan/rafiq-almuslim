@@ -1,4 +1,4 @@
-import '../../modules/quran_read/model/surah_head_model.dart';
+import '../models/quran_models.dart';
 
 class SurahHeadData {
   static List<QuranSurahModel> surahhead = [

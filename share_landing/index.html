@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رفيق المسلم</title>
+  <meta property="og:title" content="رفيق المسلم">
+  <meta property="og:description" content="القرآن الكريم، الأحاديث، الأذكار، مواقيت الصلاة والقبلة في تطبيق واحد">
+  <meta property="og:image" content="logo.png">
+  <style>
+    :root { --bg:#064E3B; --card:#0B8F72; --gold:#FFCB47; --text:#fff; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(#0B8F72,#064E3B); color:var(--text);
+      font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif; padding:16px; text-align:center; }
+    img { width:120px; height:120px; }
+    h1 { margin:12px 0 4px; font-size:28px; }
+    p { margin:0 0 24px; opacity:.85; }
+    a.btn { display:block; width:240px; margin:10px auto; padding:14px; border-radius:14px;
+      background:var(--gold); color:#2B2418; font-weight:700; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="logo.png" alt="">
+    <h1>رفيق المسلم</h1>
+    <p>القرآن الكريم، الأحاديث، الأذكار، مواقيت الصلاة والقبلة</p>
+    <a class="btn" id="play" href="#">Google Play</a>
+    <a class="btn" id="ios" href="#">App Store</a>
+  </main>
+  <script>
+    // When the app is installed, Android App Links / iOS Universal Links open
+    // it before this page loads. Otherwise send the visitor to their store.
+    var ANDROID_PACKAGE = 'com.ramykhashan.quran_app';
+    var IOS_APP_ID = 'APP_STORE_ID'; // TODO: digits from the App Store URL
+    var play = 'https://play.google.com/store/apps/details?id=' + ANDROID_PACKAGE;
+    var ios = 'https://apps.apple.com/app/id' + IOS_APP_ID;
+    document.getElementById('play').href = play;
+    document.getElementById('ios').href = ios;
+    var ua = navigator.userAgent || '';
+    if (/android/i.test(ua)) location.replace(play);
+    else if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) location.replace(ios);
+  </script>
+</body>
+</html>
