@@ -77,7 +77,7 @@ class _ContinueReadingCardState extends State<ContinueReadingCard>
                   ),
                 ),
                 Icon(
-                  Icons.arrow_back_ios_new_rounded,
+                  Icons.arrow_forward_ios_rounded,
                   size: 16.radius,
                   color: palette.textSub,
                 ),

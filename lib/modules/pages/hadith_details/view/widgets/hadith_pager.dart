@@ -128,7 +128,7 @@ class HadithPage extends StatelessWidget {
             style: TextStyle(
               fontSize: 21.fontSize,
               color: context.palette.text,
-              fontFamily: AppFonts.quran,
+              fontFamily: AppFonts.kitab,
             ),
           ),
         ],

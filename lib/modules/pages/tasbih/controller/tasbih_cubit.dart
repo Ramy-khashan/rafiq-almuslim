@@ -15,8 +15,6 @@ class TasbihCubit extends SafeCubit<TasbihState> {
       BlocProvider.of<TasbihCubit>(context);
   int tasbih = 0;
 
-  /// Milestone text for [count] within the 33/66/99/100 cycle:
-  /// 33 = سبحان الله, 66 = الحمد لله, 99 = الله أكبر, 100 = cycle complete.
   static String milestoneText(int count) {
     if (count <= 0) return 'اضغط للتسبيح';
     final c = count % 100;
@@ -43,7 +41,6 @@ class TasbihCubit extends SafeCubit<TasbihState> {
 
   bool isPressed = false;
 
-  /// A completed tap: counts one tasbeeh.
   void onTapUp() {
     emit(TasbihInitial());
     isPressed = false;
@@ -52,7 +49,6 @@ class TasbihCubit extends SafeCubit<TasbihState> {
     emit(OnPressUpState());
   }
 
-  /// A cancelled tap (finger dragged away): release the button, do not count.
   void onTapCancel() {
     emit(TasbihInitial());
     isPressed = false;

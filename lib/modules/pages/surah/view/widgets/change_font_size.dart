@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quran_app/core/utils/constant/app_fonts.dart';
 
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
@@ -49,6 +50,7 @@ class _Panel extends StatelessWidget {
     final label = TextStyle(
       fontSize: 21.fontSize,
       fontWeight: FontWeight.w500,
+      fontFamily: AppFonts.kitab,
       color: palette.text,
     );
     return Container(
@@ -114,6 +116,7 @@ class _Panel extends StatelessWidget {
                 child: Text(
                   "إلغاء",
                   style: TextStyle(
+                  
                     fontWeight: FontWeight.w600,
                     decoration: TextDecoration.underline,
                     decorationColor: AppColors.primary,

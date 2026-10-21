@@ -72,7 +72,7 @@ class ShareCard extends StatelessWidget {
       content.kind == ShareKind.ayah ? '﴿ ${content.text} ﴾' : content.text;
 
   TextStyle _bodyStyle(double size) => TextStyle(
-    fontFamily: AppFonts.quran,
+    fontFamily: AppFonts.kitab,
     fontSize: size,
     height: 1.9,
     color: theme.text,

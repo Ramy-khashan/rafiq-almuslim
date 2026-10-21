@@ -41,7 +41,7 @@ class ShareIconButton extends StatelessWidget {
       tooltip: 'مشاركة',
       onPressed: onPressed,
       icon: Icon(
-        Icons.ios_share_rounded,
+        Icons.share_rounded,
         size: 22.radius,
         color: color ?? AppColors.primary,
       ),

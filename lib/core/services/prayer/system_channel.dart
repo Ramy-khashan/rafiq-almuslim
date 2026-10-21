@@ -24,6 +24,20 @@ class SystemChannel {
   }
 
   // ── Android ───────────────────────────────────────────────────────────────
+  /// Magnetic declination (degrees, east positive) from the OS's World
+  /// Magnetic Model, used to turn a magnetic compass heading into a true one.
+  static Future<double?> magneticDeclination({
+    required double lat,
+    required double lng,
+    double alt = 0,
+  }) async => Platform.isAndroid
+      ? _call<double>('magneticDeclination', {
+          'lat': lat,
+          'lng': lng,
+          'alt': alt,
+        })
+      : null;
+
   static Future<String?> manufacturer() async =>
       Platform.isAndroid ? _call<String>('manufacturer') : null;
 

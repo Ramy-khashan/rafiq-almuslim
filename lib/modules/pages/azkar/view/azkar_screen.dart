@@ -36,6 +36,7 @@ class AzkarScreen extends StatelessWidget {
             icon: Icons.auto_stories_outlined,
           ),
           SliverSafeArea(
+            top: false,
             bottom: false,
             sliver: SliverPadding(
               padding: padding,

@@ -7,7 +7,6 @@ import '../../../../../core/utils/functions/responsive.dart';
 import '../../controller/settings_cubit.dart';
 import 'settings_card.dart';
 
-/// Light / dark / system theme switch.
 class AppearanceSection extends StatelessWidget {
   const AppearanceSection({super.key});
 

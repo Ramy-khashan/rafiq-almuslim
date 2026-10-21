@@ -10,7 +10,6 @@ import '../../../../../core/utils/constant/app_text_styles.dart';
 import '../../../../../core/utils/functions/responsive.dart';
 import '../../controller/settings_cubit.dart';
 import 'settings_card.dart';
-import 'settings_dialogs.dart';
 import 'settings_tiles.dart';
 
 class _PrayerTileData {
@@ -66,7 +65,6 @@ const _prayerTiles = [
   ),
 ];
 
-/// Per-prayer alerts, azan sound and calculation method.
 class PrayerSettingsSection extends StatelessWidget {
   const PrayerSettingsSection({super.key});
 
@@ -115,16 +113,6 @@ class PrayerSettingsSection extends StatelessWidget {
                     onChanged: cubit.setAzanSound,
                   ),
                 ),
-                // const SettingsDivider(),
-                // ValueListenableBuilder<int>(
-                //   valueListenable: PrayerScheduler.locationRevision,
-                //   builder: (context, _, _) => SettingsTile(
-                //     icon: Icons.calculate_outlined,
-                //     iconColor: AppColors.primary,
-                //     title: 'طريقة الحساب',
-                //     subtitle: prayerMethodLabel(),
-                //   ),
-                // ),
               ],
             )
             .animate(delay: 200.ms)

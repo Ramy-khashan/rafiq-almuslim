@@ -83,7 +83,7 @@ class AyahCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: options.fontSize,
                 fontWeight: FontWeight.w500,
-                fontFamily: AppFonts.quran,
+                fontFamily: AppFonts.kitab,
                 color: palette.text,
                 height: 2.0,
               ),
@@ -97,6 +97,8 @@ class AyahCard extends StatelessWidget {
               style: TextStyle(
                 fontSize: 18.fontSize,
                 fontWeight: FontWeight.w400,
+                fontFamily: AppFonts.kitab,
+                
                 color: palette.textSub,
                 height: 1.8,
               ),

@@ -10,13 +10,11 @@ import '../../../../core/models/route_args.dart';
 import '../../../../core/repository/package_handler/router_handler.dart';
 import '../../../../core/utils/constant/app_colors.dart';
 import '../../../../core/utils/constant/app_fonts.dart';
-import '../../../../core/utils/constant/app_text_styles.dart';
 import '../../../../core/utils/functions/responsive.dart';
 import '../../audio_player/controller/audio_player_cubit.dart';
 import '../controller/reciter_surahs_cubit.dart';
 import 'widgets/reciter_surah_tile.dart';
 
-/// Surahs of one reciter's moshaf. Its cubit is provided by the route.
 class ReciterSurahsScreen extends StatelessWidget {
   const ReciterSurahsScreen({
     super.key,
@@ -108,7 +106,7 @@ class ReciterSurahsScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             padding: context.contentPadding(top: 14.height, bottom: 30.height),
             itemCount: surahs.length,
-            // Fixed-shape rows: measure one, lay out the rest without work.
+
             prototypeItem: tile(0, animated: false),
             itemBuilder: (context, index) => tile(index),
           );

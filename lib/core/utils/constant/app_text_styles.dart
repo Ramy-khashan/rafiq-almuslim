@@ -97,7 +97,7 @@ class AppTextStyles {
       TextStyle(
         fontSize: fs(context, 20),
         fontWeight: FontWeight.w600,
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
         color: color,
       );
 
@@ -108,7 +108,7 @@ class AppTextStyles {
     double height = 2.2,
   }) => TextStyle(
     fontSize: fs(context, base),
-    fontFamily: AppFonts.quran,
+    fontFamily: AppFonts.kitab,
     color: color,
     height: height,
   );
@@ -116,7 +116,7 @@ class AppTextStyles {
   static TextStyle arabicVerse(BuildContext context, {Color? color}) =>
       TextStyle(
         fontSize: fs(context, 18),
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
         letterSpacing: 1.5,
         color: color,
       );
@@ -125,7 +125,7 @@ class AppTextStyles {
       TextStyle(
         fontSize: fs(context, 22),
         fontWeight: FontWeight.w600,
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
         color: color,
       );
 
@@ -185,7 +185,7 @@ class AppTextStyles {
       TextStyle(
         fontSize: fs(context, 13),
         fontWeight: FontWeight.w600,
-        fontFamily: AppFonts.arabic,
+        fontFamily: AppFonts.kitab,
         color: color,
       );
 
@@ -200,13 +200,13 @@ class AppTextStyles {
       TextStyle(
         fontSize: fs(context, 22),
         fontWeight: FontWeight.w700,
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
         color: color,
       );
 
   static TextStyle milestone(BuildContext context, {Color? color}) => TextStyle(
     fontSize: fs(context, 18),
-    fontFamily: AppFonts.quran,
+    fontFamily: AppFonts.kitab,
     fontStyle: FontStyle.italic,
     color: color,
   );
@@ -230,7 +230,7 @@ class AppTextStyles {
         fontSize: fs(context, 18),
         fontWeight: FontWeight.w600,
         color: color,
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
       );
 
   static TextStyle moshafItem(BuildContext context, {Color? color}) =>
@@ -244,7 +244,7 @@ class AppTextStyles {
       TextStyle(
         fontSize: fs(context, 22),
         fontWeight: FontWeight.w700,
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
         color: color,
       );
 

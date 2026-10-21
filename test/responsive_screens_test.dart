@@ -214,7 +214,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     PackageInfo.setMockInitialValues(
       appName: 'quran',
-      packageName: 'com.ramykhashan.quran_app',
+      packageName: 'com.ramykhashan.rafiqalmuslim',
       version: '1.0.0',
       buildNumber: '1',
       buildSignature: '',

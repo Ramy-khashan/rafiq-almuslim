@@ -6,7 +6,6 @@ import '../../../../../core/utils/functions/responsive.dart';
 import 'settings_card.dart';
 import 'settings_tiles.dart';
 
-/// Entry to the offline downloads screen.
 class DownloadsSection extends StatelessWidget {
   const DownloadsSection({super.key});
 

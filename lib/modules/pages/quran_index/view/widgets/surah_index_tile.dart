@@ -105,7 +105,7 @@ class SurahIndexTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontSize: 20.fontSize,
-                          fontFamily: AppFonts.quran,
+                          fontFamily: AppFonts.kitab,
                           color: palette.text,
                           fontWeight: FontWeight.w600,
                         ),

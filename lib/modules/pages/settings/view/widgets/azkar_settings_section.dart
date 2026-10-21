@@ -7,7 +7,6 @@ import '../../controller/settings_cubit.dart';
 import 'settings_card.dart';
 import 'settings_tiles.dart';
 
-/// Daily and Friday azkar reminders.
 class AzkarSettingsSection extends StatelessWidget {
   const AzkarSettingsSection({super.key});
 

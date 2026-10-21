@@ -12,8 +12,6 @@ import '../../../../core/utils/functions/responsive.dart';
 import '../controller/reciters_cubit.dart';
 import 'widgets/reciter_card.dart';
 
-/// Reciters; tapping one expands its recitations (moshafs). Each card only
-/// rebuilds when its own expanded state changes.
 class RecitersScreen extends StatelessWidget {
   const RecitersScreen({super.key});
 

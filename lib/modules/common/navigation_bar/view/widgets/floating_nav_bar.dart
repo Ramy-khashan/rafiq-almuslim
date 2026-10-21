@@ -56,7 +56,7 @@ class FloatingNavBar extends StatelessWidget {
           constraints: BoxConstraints(
             maxWidth: 560.width,
             maxHeight: context.byDevice(
-              mobilePortrait: 110.height,
+              mobilePortrait: 90.height,
               mobileLandscape: 90.height,
               tabletLandscape: 110.height,
               tabletPortrait: 110.height,
@@ -67,7 +67,7 @@ class FloatingNavBar extends StatelessWidget {
               16.width,
               0,
               16.width,
-              14.height,
+              0.height,
             ),
             decoration: BoxDecoration(
               color: dark ? AppColors.cardDark : Colors.white,

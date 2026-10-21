@@ -5,7 +5,6 @@ import '../../../../../core/utils/constant/app_colors.dart';
 import '../../../../../core/utils/constant/app_fonts.dart';
 import '../../../../../core/utils/functions/responsive.dart';
 
-/// Rounded square icon badge used as a tile leading.
 class SettingsIconBadge extends StatelessWidget {
   const SettingsIconBadge({super.key, required this.icon, required this.color});
 
@@ -26,7 +25,6 @@ class SettingsIconBadge extends StatelessWidget {
   }
 }
 
-/// Base tile: badge, title, subtitle and an optional trailing widget.
 class SettingsTile extends StatelessWidget {
   const SettingsTile({
     super.key,
@@ -85,7 +83,6 @@ class SettingsTile extends StatelessWidget {
   }
 }
 
-/// Tile with a switch.
 class ToggleTile extends StatelessWidget {
   const ToggleTile({
     super.key,
@@ -127,7 +124,6 @@ class ToggleTile extends StatelessWidget {
   }
 }
 
-/// Tile that opens something (chevron trailing).
 class NavigationTile extends StatelessWidget {
   const NavigationTile({
     super.key,

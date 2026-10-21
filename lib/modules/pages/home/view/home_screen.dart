@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 import '../../../../core/components/alarm_warning_card.dart';
 import '../../../../core/components/battery_prompt.dart';
 import '../../../../core/components/download_banner.dart';
@@ -14,7 +13,6 @@ import 'widgets/features_grid.dart';
 import 'widgets/home_header.dart';
 import 'widgets/section_title.dart';
 
-/// Home tab. Uses the app-wide [HomeCubit] (provided in `QuranApp`).
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -33,7 +31,7 @@ class HomeScreen extends StatelessWidget {
             ),
           );
       },
-      // Asks for "Unrestricted" battery (daily) while alerts may be stopped.
+
       child: BatteryPromptOnLaunch(
         child: Scaffold(
           body: CustomScrollView(
@@ -52,9 +50,10 @@ class HomeScreen extends StatelessWidget {
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
-                        style: AppTextStyles.arabicVerse(
-                          context,
+                        'وَ کانَ فَضْلُ اللّهِ عَلَیْکَ عَظیماً',
+                        style: TextStyle(
+                           fontFamily: "aldhabi",
+                           fontSize: 35.fontSize,
                           color: AppColors.primary,
                         ),
                       ),

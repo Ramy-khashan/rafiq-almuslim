@@ -53,19 +53,20 @@ class BookDownloadButton extends StatelessWidget {
               ),
             );
           case PackStatus.done:
-            return IconButton(
-              tooltip: 'تم التحميل - اضغط للحذف',
-              onPressed: () async {
-                if (await showConfirmDialog(
-                  context,
-                  title: 'حذف الكتاب المحمّل',
-                  body: 'هل تريد حذف كتاب $name من الجهاز؟',
-                )) {
-                  await repo.deleteBook(slug);
-                }
-              },
-              icon: Icon(Icons.check_circle_rounded, color: fg, size: icon),
-            );
+            return SizedBox(width: 10.width,);
+            // IconButton(
+            //   tooltip: 'تم التحميل - اضغط للحذف',
+            //   onPressed: () async {
+            //     if (await showConfirmDialog(
+            //       context,
+            //       title: 'حذف الكتاب المحمّل',
+            //       body: 'هل تريد حذف كتاب $name من الجهاز؟',
+            //     )) {
+            //       await repo.deleteBook(slug);
+            //     }
+            //   },
+            //   icon: Icon(Icons.check_circle_rounded, color: fg, size: icon),
+            // );
           case PackStatus.error:
             return IconButton(
               tooltip: p.message ?? 'إعادة المحاولة',

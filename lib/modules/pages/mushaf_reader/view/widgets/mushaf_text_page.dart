@@ -173,7 +173,7 @@ class MushafTextPage extends StatelessWidget {
               child: Text(
                 glyph,
                 style: TextStyle(
-                  fontFamily: 'qcf_p1',
+                  fontFamily: AppFonts.mushafPage1,
                   fontSize: fontSize * 0.95,
                   color: color,
                 ),
@@ -254,7 +254,7 @@ class _PageHeader extends StatelessWidget {
           Text(
             String.fromCharCode(0xE000 + surah),
             style: TextStyle(
-              fontFamily: 'SurahNames',
+              fontFamily: AppFonts.surahNames,
               fontSize: 22,
               color: color,
             ),
@@ -373,7 +373,7 @@ class _SurahHeader extends StatelessWidget {
                     child: Text(
                       String.fromCharCode(0xE000 + surah),
                       style: TextStyle(
-                        fontFamily: 'SurahNames',
+                        fontFamily: AppFonts.surahNames,
                         fontSize: height * 0.62,
                         height: 1,
                         color: context.palette.text,

@@ -144,6 +144,22 @@ class _SplashScreenState extends State<SplashScreen> {
                           duration: 600.ms,
                           curve: Curves.easeOut,
                         ),
+                    Text(
+                          'وَ کانَ فَضْلُ اللّهِ عَلَیْکَ عَظیماً',
+
+                          style: AppTextStyles.arabicVerse(
+                            context,
+                            color: Colors.white70,
+                          ),
+                        )
+                        .animate(delay: 700.ms)
+                        .fade(duration: 600.ms)
+                        .slideY(
+                          begin: 0.3,
+                          end: 0,
+                          duration: 600.ms,
+                          curve: Curves.easeOut,
+                        ),
                   ],
                 ),
               ),

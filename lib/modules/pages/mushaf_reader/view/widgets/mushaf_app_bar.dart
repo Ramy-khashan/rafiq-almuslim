@@ -35,7 +35,7 @@ class MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
         fontSize: 30.fontSize,
         letterSpacing: 1.2,
         color: isDark ? Colors.white : AppColors.primaryDark,
-        fontFamily: AppFonts.quran,
+        fontFamily: AppFonts.kitab,
       ),
       actions: [
         BlocSelector<MushafReaderCubit, MushafReaderState, bool>(

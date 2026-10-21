@@ -1,9 +1,10 @@
-package com.ramykhashan.quran_app
+package com.ramykhashan.rafiqalmuslim
 
 import android.app.ActivityManager
 import android.app.usage.UsageStatsManager
 import android.content.ComponentName
 import android.content.Intent
+import android.hardware.GeomagneticField
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -34,6 +35,13 @@ class MainActivity : AudioServiceActivity() {
                         "openExactAlarmSettings" -> result.success(openExactAlarmSettings())
                         "openBatterySettings" -> result.success(openBatterySettings())
                         "openAutostartSettings" -> result.success(openAutostartSettings())
+                        "magneticDeclination" -> result.success(
+                            magneticDeclination(
+                                call.argument<Double>("lat") ?: 0.0,
+                                call.argument<Double>("lng") ?: 0.0,
+                                call.argument<Double>("alt") ?: 0.0,
+                            )
+                        )
                         else -> result.notImplemented()
                     }
                 } catch (e: Exception) {
@@ -41,6 +49,15 @@ class MainActivity : AudioServiceActivity() {
                 }
             }
     }
+
+    /**
+     * Degrees east of true north that magnetic north lies at this place and
+     * time (World Magnetic Model shipped with the OS). The compass sensors
+     * report magnetic north; adding this gives true north.
+     */
+    private fun magneticDeclination(lat: Double, lng: Double, alt: Double): Double =
+        GeomagneticField(lat.toFloat(), lng.toFloat(), alt.toFloat(), System.currentTimeMillis())
+            .declination.toDouble()
 
     private fun standbyBucket(): Int? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null

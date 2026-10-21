@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quran_app/core/utils/constant/app_colors.dart';
 
 /// Yes/no dialog; resolves to true only when the user confirms.
 Future<bool> showConfirmDialog(
@@ -20,7 +21,7 @@ Future<bool> showConfirmDialog(
         ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmLabel),
+          child: Text(confirmLabel,style: TextStyle(color: AppColors.error),),
         ),
       ],
     ),

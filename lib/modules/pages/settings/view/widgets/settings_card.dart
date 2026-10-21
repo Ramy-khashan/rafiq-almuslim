@@ -5,7 +5,6 @@ import '../../../../../core/utils/constant/app_colors.dart';
 import '../../../../../core/utils/constant/app_fonts.dart';
 import '../../../../../core/utils/functions/responsive.dart';
 
-/// Group header: small icon badge + title.
 class SettingsGroupHeader extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -48,7 +47,6 @@ class SettingsGroupHeader extends StatelessWidget {
   }
 }
 
-/// Rounded card holding a group of tiles.
 class SettingsCard extends StatelessWidget {
   final List<Widget> children;
   const SettingsCard({super.key, required this.children});
@@ -78,7 +76,7 @@ class SettingsCard extends StatelessWidget {
           ),
         ],
       ),
-      // Own Material so ListTile ink splashes paint above the card colour.
+
       child: Material(
         type: MaterialType.transparency,
         borderRadius: BorderRadius.circular(20.radius),
@@ -89,7 +87,6 @@ class SettingsCard extends StatelessWidget {
   }
 }
 
-/// Hairline between tiles, indented past the leading badge.
 class SettingsDivider extends StatelessWidget {
   const SettingsDivider({super.key});
 

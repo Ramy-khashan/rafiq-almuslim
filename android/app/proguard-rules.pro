@@ -41,7 +41,7 @@
 -keep class * extends androidx.work.ListenableWorker { *; }
 
 ## Our own activity/channel (manifest-referenced; explicit for safety)
--keep class com.ramykhashan.quran_app.MainActivity { *; }
+-keep class com.ramykhashan.rafiqalmuslim.MainActivity { *; }
 
 ## JNI-based plugins (package:jni). Dart looks these classes and methods up
 ## by name at runtime, so R8 must not rename or strip them; without this the

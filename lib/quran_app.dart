@@ -21,8 +21,6 @@ import 'modules/pages/home/controller/home_cubit.dart';
 class QuranApp extends StatefulWidget {
   const QuranApp({super.key});
 
-  /// Root navigator (owned by [appRouter]); usable outside the widget tree,
-  /// e.g. from notification taps.
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
 
@@ -73,7 +71,7 @@ class _QuranAppState extends State<QuranApp> with WidgetsBindingObserver {
             ..startMidnightWatch(),
         ),
       ],
-      // Picks the design frame per device / orientation (see responsive.dart).
+
       child: screenUtilHandler(
         child: BlocSelector<AppControllerCubit, AppControllerState, ThemeMode>(
           selector: (state) => state.themeMode,

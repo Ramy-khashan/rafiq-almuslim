@@ -78,7 +78,7 @@ class ZikrPage extends StatelessWidget {
                 textDirection: TextDirection.rtl,
                 style: TextStyle(
                   fontSize: 25.fontSize,
-                  fontFamily: AppFonts.quran,
+                  fontFamily: AppFonts.kitab,
                   color: palette.text,
                 ),
               ),

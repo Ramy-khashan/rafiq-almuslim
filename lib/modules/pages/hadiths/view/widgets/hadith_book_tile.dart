@@ -62,15 +62,8 @@ class HadithBookTile extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      color: isEven
-                          ? AppColors.primary
-                          : Colors.white.withValues(alpha: 0.6),
-                      size: 16.radius,
-                    ),
-                    SizedBox(width: 4.width),
-                    BookDownloadButton(
+                   
+                     BookDownloadButton(
                       slug: book.slug,
                       name: book.name,
                       light: !isEven,

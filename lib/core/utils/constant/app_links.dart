@@ -1,7 +1,7 @@
 class AppLinks {
   AppLinks._();
 
-  static const String androidPackage = 'com.ramykhashan.quran_app';
+  static const String androidPackage = 'com.ramykhashan.rafiqalmuslim';
 
   /// Numeric App Store id (the digits after `id` in the App Store URL).
   static const String iosAppId = '';

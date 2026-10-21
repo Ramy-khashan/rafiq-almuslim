@@ -21,7 +21,7 @@ class SurahDrawer extends StatelessWidget {
     final palette = context.palette;
     final nameStyle = TextStyle(
       fontSize: 19.fontSize,
-      fontFamily: AppFonts.quran,
+      fontFamily: AppFonts.kitab,
       color: palette.text,
     );
     return Drawer(

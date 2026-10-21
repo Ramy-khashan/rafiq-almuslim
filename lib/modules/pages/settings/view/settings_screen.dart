@@ -15,11 +15,11 @@ import '../controller/settings_cubit.dart';
 import 'widgets/about_section.dart';
 import 'widgets/appearance_section.dart';
 import 'widgets/azkar_settings_section.dart';
+import 'widgets/dedication_card.dart';
 import 'widgets/downloads_section.dart';
 import 'widgets/prayer_settings_section.dart';
 import 'widgets/settings_card.dart';
 
-/// Settings tab. Each section listens only to the fields it shows.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -53,9 +53,7 @@ class SettingsScreen extends StatelessWidget {
                     const PrayerSettingsSection(),
                     SizedBox(height: 24.height),
 
-                    if (kDebugMode)
-                    // if (kReleaseMode)
-                    ...[
+                    if (kDebugMode) ...[
                       const SettingsGroupHeader(
                         icon: Icons.health_and_safety_outlined,
                         title: 'حالة التنبيهات',
@@ -73,6 +71,11 @@ class SettingsScreen extends StatelessWidget {
                     SizedBox(height: 24.height),
                     const AboutSection()
                         .animate(delay: 340.ms)
+                        .fade(duration: 400.ms)
+                        .slideY(begin: 0.05, end: 0),
+                    SizedBox(height: 24.height),
+                    const DedicationCard()
+                        .animate(delay: 440.ms)
                         .fade(duration: 400.ms)
                         .slideY(begin: 0.05, end: 0),
                   ],

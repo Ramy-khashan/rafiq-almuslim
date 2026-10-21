@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/models/color_model.dart';
+import '../../core/utils/constant/app_fonts.dart';
 
 ThemeData light() {
   return ThemeData(
@@ -20,7 +21,7 @@ ThemeData light() {
         color: Colors.white,
         fontSize: 26,
         fontWeight: FontWeight.w700,
-        fontFamily: 'head',
+        fontFamily: AppFonts.kitab,
         letterSpacing: 1.0,
       ),
     ),
@@ -39,7 +40,7 @@ ThemeData light() {
         textStyle: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w700,
-          fontFamily: 'head',
+        fontFamily: AppFonts.kitab,
         ),
       ),
     ),
@@ -68,6 +69,6 @@ ThemeData light() {
       space: 1,
       thickness: 1,
     ),
-    fontFamily: 'Aldhabi',
+    fontFamily: AppFonts.kitab,
   );
 }

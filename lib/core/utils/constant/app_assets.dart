@@ -11,7 +11,7 @@ class AppAssets {
   static Future<Uri?> getArtUri() async {
     if (_artUriCache != null) return _artUriCache;
     try {
-      final byteData = await rootBundle.load('assets/images/logo.png');
+      final byteData = await rootBundle.load(logo);
       final dir = await getTemporaryDirectory();
       final file = File('${dir.path}/quran_art.png');
       await file.writeAsBytes(byteData.buffer.asUint8List(), flush: true);

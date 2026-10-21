@@ -88,7 +88,7 @@ class _MushafSurahTile extends StatelessWidget {
             textDirection: TextDirection.rtl,
             style: TextStyle(
               fontSize: 20.fontSize,
-              fontFamily: AppFonts.quran,
+              fontFamily: AppFonts.kitab,
               color: palette.text,
             ),
           ),

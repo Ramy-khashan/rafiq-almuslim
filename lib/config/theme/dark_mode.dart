@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:quran_app/core/utils/constant/app_fonts.dart';
 
 import '../../core/models/color_model.dart';
 
@@ -21,7 +22,7 @@ ThemeData dark() {
         color: Colors.white,
         fontSize: 26,
         fontWeight: FontWeight.w700,
-        fontFamily: 'head',
+        fontFamily: AppFonts.kitab,
         letterSpacing: 1.0,
       ),
     ),
@@ -40,7 +41,7 @@ ThemeData dark() {
         textStyle: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w700,
-          fontFamily: 'head',
+        fontFamily: AppFonts.kitab,
         ),
       ),
     ),
@@ -64,6 +65,6 @@ ThemeData dark() {
       space: 1,
       thickness: 1,
     ),
-    fontFamily: 'Aldhabi',
+    fontFamily:AppFonts.kitab,
   );
 }

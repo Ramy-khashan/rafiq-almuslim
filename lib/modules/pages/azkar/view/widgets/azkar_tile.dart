@@ -69,13 +69,7 @@ class AzkarTile extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    Icon(
-                      Icons.arrow_back_ios_new_rounded,
-                      color: isEven
-                          ? AppColors.primary
-                          : Colors.white.withValues(alpha: 0.7),
-                      size: 16.radius,
-                    ),
+                   
                     SizedBox(width: 12.width),
                     Expanded(
                       child: Text(
