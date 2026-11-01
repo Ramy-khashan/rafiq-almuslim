@@ -82,7 +82,7 @@ class _PlaySurahRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = SurahCubit.get(context);
     return BlocSelector<SurahCubit, SurahState, (bool, bool)>(
-      selector: (s) => (s.isPlaying, s.status == LoadStatus.success),
+      selector: (s) => (s.isPlayingSurah, s.status == LoadStatus.success),
       builder: (context, v) {
         final (playing, ready) = v;
         return Row(
@@ -107,7 +107,7 @@ class _PlaySurahRow extends StatelessWidget {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontSize: 18.fontSize,
-                  color: Colors.white.withValues(alpha: 0.9),
+    
                 ),
               ),
             ),

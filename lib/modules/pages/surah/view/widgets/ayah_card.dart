@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/components/share/share_sheet.dart';
 import '../../../../../core/models/color_model.dart';
@@ -6,6 +7,7 @@ import '../../../../../core/models/quran_models.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
 import '../../../../../core/utils/constant/app_fonts.dart';
 import '../../../../../core/utils/functions/responsive.dart';
+import '../../controller/surah_cubit.dart';
 
 /// What every ayah card shows; computed once per list build.
 class AyahDisplayOptions {
@@ -98,7 +100,7 @@ class AyahCard extends StatelessWidget {
                 fontSize: 18.fontSize,
                 fontWeight: FontWeight.w400,
                 fontFamily: AppFonts.kitab,
-                
+
                 color: palette.textSub,
                 height: 1.8,
               ),
@@ -175,21 +177,26 @@ class _AyahHeader extends StatelessWidget {
           ),
           const Spacer(),
           ShareIconButton(onPressed: onShare),
-          Tooltip(
-            message: 'تشغيل الآية',
-            child: GestureDetector(
-              onTap: onPlay,
-              child: Container(
-                width: badge,
-                height: badge,
-                decoration: BoxDecoration(
-                  color: AppColors.secondary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10.radius),
-                ),
-                child: Icon(
-                  Icons.play_arrow_rounded,
-                  color: AppColors.secondary,
-                  size: 22.radius,
+          BlocSelector<SurahCubit, SurahState, bool>(
+            selector: (s) => s.isPlaying && s.playingAyah == index,
+            builder: (context, playing) => Tooltip(
+              message: playing ? 'إيقاف الآية' : 'تشغيل الآية',
+              child: GestureDetector(
+                onTap: onPlay,
+                child: Container(
+                  width: badge,
+                  height: badge,
+                  decoration: BoxDecoration(
+                    color: AppColors.secondary.withValues(
+                      alpha: playing ? 0.3 : 0.15,
+                    ),
+                    borderRadius: BorderRadius.circular(10.radius),
+                  ),
+                  child: Icon(
+                    playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    color: AppColors.secondary,
+                    size: 22.radius,
+                  ),
                 ),
               ),
             ),

@@ -43,11 +43,17 @@ class _QiblahView extends StatelessWidget {
         title: 'القبلة',
         leadingIconColor: context.isDarkTheme
             ? Colors.white
-            :context.isLandscape?AppColors.primaryDark:Colors.white,
+            : context.isLandscape
+            ? AppColors.primaryDark
+            : Colors.white,
         titleStyle: TextStyle(
           fontSize: 30.fontSize,
           letterSpacing: 1.2,
-          color: context.isDarkTheme ? Colors.white : context.isLandscape?AppColors.primaryDark:Colors.white,
+          color: context.isDarkTheme
+              ? Colors.white
+              : context.isLandscape
+              ? AppColors.primaryDark
+              : Colors.white,
           fontFamily: AppFonts.kitab,
         ),
       ),

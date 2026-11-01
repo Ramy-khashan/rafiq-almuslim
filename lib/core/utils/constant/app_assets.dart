@@ -22,7 +22,7 @@ class AppAssets {
     }
   }
 
-  static const String logo = "${imageBaseUrl}quran.png";
+  static const String logo = "${imageBaseUrl}app_logo.png";
   static const String notFoundImage = "${imageBaseUrl}not_found.png";
   static const String errorNetwork = "${imageBaseUrl}no_internet.png";
   static const String mosqueImage = "${imageBaseUrl}mosque.png";

@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF0BA483);
-  static const Color primaryDark = Color(0xFF07745C);
-  static const Color primaryLight = Color(0xFF3DC9A4);
-  static const Color primarySurface = Color(0xFFE6F7F3);
-  static const Color primarySurfaceDark = Color(0xFF0E2A22);
+  static const Color primary = Color(0xFF045C5D);
+  static const Color primaryDark = Color(0xFF033F40);
+  static const Color primaryLight = Color(0xFF3FA7A8);
+  static const Color primarySurface = Color(0xFFE2F0F0);
+  static const Color primarySurfaceDark = Color(0xFF0B2A2B);
 
   static const Color secondary = Color(0xFFFDB417);
   static const Color secondaryDark = Color(0xFFD49B0F);
@@ -36,19 +36,19 @@ class AppColors {
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0BA483), Color(0xFF076B52)],
+    colors: [Color(0xFF045C5D), Color(0xFF033F40)],
   );
 
   static const LinearGradient headerGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF0BA483), Color(0xFF065E47)],
+    colors: [Color(0xFF056B6C), Color(0xFF033F40)],
   );
 
   static const LinearGradient headerGradientDark = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFF084D3A), Color(0xFF0F1923)],
+    colors: [Color(0xFF053E3F), Color(0xFF0F1923)],
   );
 
   static const LinearGradient goldGradient = LinearGradient(

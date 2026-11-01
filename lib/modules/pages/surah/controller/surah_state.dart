@@ -9,6 +9,7 @@ class SurahState extends Equatable {
     this.showTafseer = false,
     this.showFontPanel = false,
     this.isPlaying = false,
+    this.playingAyah = -1,
     this.audioErrorStamp = 0,
   });
 
@@ -24,6 +25,13 @@ class SurahState extends Equatable {
   final bool showFontPanel;
   final bool isPlaying;
 
+  /// The ayah loaded on its own (its button was pressed), or -1 when the
+  /// whole surah is loaded / nothing is.
+  final int playingAyah;
+
+  /// The whole-surah recitation is playing.
+  bool get isPlayingSurah => isPlaying && playingAyah < 0;
+
   /// Bumped on every playback failure (one-shot snackbar).
   final int audioErrorStamp;
 
@@ -35,6 +43,7 @@ class SurahState extends Equatable {
     bool? showTafseer,
     bool? showFontPanel,
     bool? isPlaying,
+    int? playingAyah,
     int? audioErrorStamp,
   }) => SurahState(
     status: status ?? this.status,
@@ -44,6 +53,7 @@ class SurahState extends Equatable {
     showTafseer: showTafseer ?? this.showTafseer,
     showFontPanel: showFontPanel ?? this.showFontPanel,
     isPlaying: isPlaying ?? this.isPlaying,
+    playingAyah: playingAyah ?? this.playingAyah,
     audioErrorStamp: audioErrorStamp ?? this.audioErrorStamp,
   );
 
@@ -56,6 +66,7 @@ class SurahState extends Equatable {
     showTafseer,
     showFontPanel,
     isPlaying,
+    playingAyah,
     audioErrorStamp,
   ];
 }

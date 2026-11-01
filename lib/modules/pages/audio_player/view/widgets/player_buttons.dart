@@ -67,7 +67,7 @@ class MainPlayButton extends StatelessWidget {
         shape: BoxShape.circle,
         boxShadow: [
           BoxShadow(
-            color: Color(0x440BA483),
+            color: Color(0x44045C5D),
             blurRadius: 16,
             offset: Offset(0, 6),
           ),

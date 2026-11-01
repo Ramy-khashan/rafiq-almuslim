@@ -7,6 +7,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:timezone/data/latest_all.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 
+import '../../utils/constant/app_colors.dart';
 import '../../utils/constant/storage_key.dart';
 import '../../utils/functions/shared_preferance_utils.dart';
 
@@ -44,6 +45,11 @@ class NotificationService {
 
   bool _initialized = false;
 
+  /// Small status-bar icon is the logo's white silhouette; the coloured logo
+  /// sits beside the text.
+  static const _logo = DrawableResourceAndroidBitmap('notification_logo');
+  static const _brand = AppColors.primary;
+
   // ── Initialise ─────────────────────────────────────────────────────────────
   Future<void> initNotification() async {
     if (_initialized) return;
@@ -51,7 +57,9 @@ class NotificationService {
     tz_data.initializeTimeZones();
     await _resolveTimezone();
 
-    const androidInit = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidInit = AndroidInitializationSettings(
+      '@drawable/ic_stat_notification',
+    );
     const iosInit = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
@@ -219,7 +227,9 @@ class NotificationService {
         channelDescription: 'إشعارات مواقيت الصلاة',
         importance: Importance.max,
         priority: Priority.max,
-        icon: '@mipmap/ic_launcher',
+        icon: '@drawable/ic_stat_notification',
+        largeIcon: _logo,
+        color: _brand,
         category: AndroidNotificationCategory.alarm,
         styleInformation: BigTextStyleInformation(body),
         fullScreenIntent: true,
@@ -253,7 +263,9 @@ class NotificationService {
         channelDescription: description,
         importance: Importance.high,
         priority: Priority.high,
-        icon: '@mipmap/ic_launcher',
+        icon: '@drawable/ic_stat_notification',
+        largeIcon: _logo,
+        color: _brand,
         styleInformation: BigTextStyleInformation(body),
       ),
       iOS: const DarwinNotificationDetails(
@@ -327,6 +339,31 @@ class NotificationService {
       body: body,
       when: tzDate,
       details: _prayerDetails(body, azanSound),
+    );
+  }
+
+  /// Reminder a few minutes before a prayer («اقتربت صلاة العصر»). Used
+  /// where the native azan plugin is not available (iOS).
+  Future<void> schedulePreAlert({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime when,
+  }) async {
+    await _ensureInit();
+    final tzDate = tz.TZDateTime.from(when, tz.local);
+    if (!tzDate.isAfter(tz.TZDateTime.now(tz.local))) return;
+    await _zoned(
+      id: id,
+      title: title,
+      body: body,
+      when: tzDate,
+      details: _simpleDetails(
+        kPrayerChannelId,
+        'مواقيت الصلاة (صوت افتراضي)',
+        'تنبيه قبل دخول وقت الصلاة',
+        body,
+      ),
     );
   }
 

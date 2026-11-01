@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:workmanager/workmanager.dart';
 
 import '../../utils/constant/storage_key.dart';
+import '../download/storage_paths.dart';
 import '../../utils/functions/shared_preferance_utils.dart';
 import '../notification/notification_services.dart';
 import 'prayer_scheduler.dart';
@@ -61,6 +62,7 @@ Future<bool> runPrayerBackgroundTask({Duration? budget}) async {
   try {
     await PreferenceUtils.init();
     await PreferenceUtils.reload(); // the app isolate may have written
+    await AppStorage.init(); // downloaded azan voices live there
     await PreferenceUtils.setInt(
       StorageKey.lastWorkerRunAt,
       DateTime.now().millisecondsSinceEpoch,

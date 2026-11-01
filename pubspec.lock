@@ -81,6 +81,13 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.3"
+  azan_alarm:
+    dependency: "direct main"
+    description:
+      path: "packages/azan_alarm"
+      relative: true
+    source: path
+    version: "1.0.0"
   bloc:
     dependency: transitive
     description:

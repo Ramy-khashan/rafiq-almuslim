@@ -116,7 +116,6 @@ class _Panel extends StatelessWidget {
                 child: Text(
                   "إلغاء",
                   style: TextStyle(
-                  
                     fontWeight: FontWeight.w600,
                     decoration: TextDecoration.underline,
                     decorationColor: AppColors.primary,

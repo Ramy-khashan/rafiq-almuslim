@@ -24,10 +24,10 @@ class AudioPlayerScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: dark
-                ? [const Color(0xFF042E23), const Color(0xFF065E47), scaffold]
+                ? [const Color(0xFF022324), const Color(0xFF033F40), scaffold]
                 : const [
-                    Color(0xFF065E47),
-                    Color(0xFF0BA483),
+                    Color(0xFF033F40),
+                    Color(0xFF045C5D),
                     Color(0xFFF5F0EB),
                   ],
             stops: const [0.0, 0.45, 1.0],

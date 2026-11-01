@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/components/confirm_dialog.dart';
 import '../../../../../core/models/download_models.dart';
 import '../../../../../core/repository/hadith_cache/hadith_cache_repository.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
@@ -8,25 +7,17 @@ import '../../../../../core/utils/functions/responsive.dart';
 import '../../../../../core/utils/functions/service_locator.dart';
 
 /// Per-book download control: idle -> download, running -> progress ring that
-/// cancels on tap, done -> check mark that offers deletion, error -> retry.
+/// cancels on tap, done -> "available offline" mark, error -> retry.
 class BookDownloadButton extends StatelessWidget {
+  const BookDownloadButton({super.key, required this.slug, required this.name});
+
   final String slug;
   final String name;
-
-  /// True when drawn on the solid primary-colour tile (white foreground).
-  final bool light;
-  const BookDownloadButton({
-    super.key,
-    required this.slug,
-    required this.name,
-    required this.light,
-  });
 
   @override
   Widget build(BuildContext context) {
     final repo = sl<HadithCacheRepository>();
-    final fg = light ? Colors.white : AppColors.primary;
-    final icon = 24.radius;
+    final icon = 22.radius;
     return ValueListenableBuilder<PackProgress>(
       valueListenable: repo.progressFor(slug),
       builder: (context, p, _) {
@@ -38,35 +29,35 @@ class BookDownloadButton extends StatelessWidget {
               icon: Stack(
                 alignment: Alignment.center,
                 children: [
-                  SizedBox(
-                    width: 26.radius,
-                    height: 26.radius,
+                  SizedBox.square(
+                    dimension: 26.radius,
                     child: CircularProgressIndicator(
                       value: p.fraction,
                       strokeWidth: 2.5,
-                      color: fg,
-                      backgroundColor: fg.withValues(alpha: 0.25),
+                      color: AppColors.primary,
+                      backgroundColor: AppColors.primary.withValues(alpha: 0.2),
                     ),
                   ),
-                  Icon(Icons.close_rounded, size: 13.radius, color: fg),
+                  Icon(
+                    Icons.close_rounded,
+                    size: 13.radius,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             );
           case PackStatus.done:
-            return SizedBox(width: 10.width,);
-            // IconButton(
-            //   tooltip: 'تم التحميل - اضغط للحذف',
-            //   onPressed: () async {
-            //     if (await showConfirmDialog(
-            //       context,
-            //       title: 'حذف الكتاب المحمّل',
-            //       body: 'هل تريد حذف كتاب $name من الجهاز؟',
-            //     )) {
-            //       await repo.deleteBook(slug);
-            //     }
-            //   },
-            //   icon: Icon(Icons.check_circle_rounded, color: fg, size: icon),
-            // );
+            return Tooltip(
+              message: 'محفوظ للقراءة بدون إنترنت',
+              child: Padding(
+                padding: EdgeInsets.all(12.radius),
+                child: Icon(
+                  Icons.offline_pin_rounded,
+                  size: icon,
+                  color: AppColors.secondaryDark,
+                ),
+              ),
+            );
           case PackStatus.error:
             return IconButton(
               tooltip: p.message ?? 'إعادة المحاولة',
@@ -74,19 +65,23 @@ class BookDownloadButton extends StatelessWidget {
               icon: Icon(
                 Icons.refresh_rounded,
                 size: icon,
-                color: light ? Colors.amber.shade200 : AppColors.error,
+                color: AppColors.error,
               ),
             );
           case PackStatus.idle:
             return IconButton(
-              tooltip: 'تحميل الكتاب',
+              tooltip: 'تحميل الكتاب للقراءة بدون إنترنت',
               onPressed: () {
                 repo.downloadBook(slug);
                 ScaffoldMessenger.of(
                   context,
                 ).showSnackBar(SnackBar(content: Text('بدأ تحميل كتاب $name')));
               },
-              icon: Icon(Icons.download_rounded, color: fg, size: icon),
+              icon: Icon(
+                Icons.download_for_offline_outlined,
+                color: AppColors.primary,
+                size: icon + 2,
+              ),
             );
         }
       },

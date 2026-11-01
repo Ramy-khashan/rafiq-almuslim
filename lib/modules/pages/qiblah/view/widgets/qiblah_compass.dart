@@ -239,8 +239,8 @@ class _DialPainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: isDark
-              ? const [Color(0xFF0B7C63), Color(0xFF064034)]
-              : const [AppColors.primary, Color(0xFF065E47)],
+              ? const [Color(0xFF06797A), Color(0xFF022E2F)]
+              : const [AppColors.primary, AppColors.primaryDark],
         ).createShader(bezelRect),
     );
     canvas.drawCircle(

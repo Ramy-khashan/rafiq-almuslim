@@ -7,6 +7,7 @@ import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import '../../connection/concept/exceptions.dart';
 import '../../models/download_models.dart';
 import '../../models/hadith_models.dart';
+import '../../utils/functions/arabic_search.dart';
 import '../../utils/functions/hive_init.dart';
 import '../../utils/functions/shared_preferance_utils.dart';
 import '../hadiths_details/hadiths_details_repository_impl.dart';
@@ -150,6 +151,65 @@ class HadithCacheRepository {
 
   void cancel(String slug) => _cancelled.add(slug);
 
+  /// Searches the cached pages of [slugs] (whole downloaded books, and the
+  /// pages read so far of the others). Yields the hits found so far after
+  /// every page, so results appear while the search runs; stops at [limit]
+  /// or when [cancelled] returns true.
+  Stream<List<HadithSearchHit>> search(
+    ArabicSearch query, {
+    required List<String> slugs,
+    bool Function()? cancelled,
+    int limit = 300,
+  }) async* {
+    final hits = <HadithSearchHit>[];
+    if (query.isEmpty) {
+      yield hits;
+      return;
+    }
+    for (final slug in slugs) {
+      final Box box;
+      try {
+        box = await _box(slug);
+      } catch (_) {
+        continue;
+      }
+      final pages = box.keys.whereType<int>().toList()..sort();
+      for (final page in pages) {
+        if (cancelled?.call() ?? false) return;
+        final raw = box.get(page);
+        if (raw is! List) continue;
+        for (final e in raw) {
+          if (e is! Map) continue;
+          final text = e['a'];
+          if (text is! String || !query.matches(text)) continue;
+          hits.add(
+            HadithSearchHit(
+              slug: slug,
+              number: (e['n'] as num?)?.toInt(),
+              text: text,
+            ),
+          );
+          if (hits.length >= limit) {
+            yield List.of(hits);
+            return;
+          }
+        }
+        yield List.of(hits);
+        await Future<void>.delayed(Duration.zero); // keep the UI responsive
+      }
+    }
+    yield List.of(hits);
+  }
+
+  /// Number of pages stored for [slug] (to tell how much a search covers).
+  Future<int> cachedPages(String slug) async {
+    try {
+      return (await _box(slug)).keys.whereType<int>().length;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   Future<void> deleteBook(String slug) async {
     cancel(slug);
     final name = _boxName(slug);
@@ -171,4 +231,13 @@ class HadithCacheRepository {
       return 0;
     }
   }
+}
+
+/// One hadith found by [HadithCacheRepository.search].
+class HadithSearchHit {
+  const HadithSearchHit({required this.slug, this.number, required this.text});
+
+  final String slug;
+  final int? number;
+  final String text;
 }

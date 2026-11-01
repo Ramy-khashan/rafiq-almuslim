@@ -90,11 +90,13 @@ class AlarmHealthService {
       PreferenceUtils.getBool(StorageKey.azkarNotification) ||
       PreferenceUtils.getBool(StorageKey.fridayAzkarNotification);
 
-  /// Id of the Android channel prayer alerts currently use.
-  static String get prayerChannelId =>
-      PreferenceUtils.getBool(StorageKey.azanSoundEnabled, true)
-      ? kPrayerAzanChannelId
-      : kPrayerChannelId;
+  /// Id of the Android channel prayer alerts currently use: the native azan
+  /// plugin's channels on Android, the local-notification ones elsewhere.
+  static String get prayerChannelId {
+    final sound = PreferenceUtils.getBool(StorageKey.azanSoundEnabled, true);
+    if (Platform.isAndroid) return sound ? 'azan_playing' : 'prayer_alert';
+    return sound ? kPrayerAzanChannelId : kPrayerChannelId;
+  }
 
   Future<AlarmHealthSnapshot> collect() async {
     final refreshSec = PreferenceUtils.getInt(StorageKey.lastPrayerRefresh);

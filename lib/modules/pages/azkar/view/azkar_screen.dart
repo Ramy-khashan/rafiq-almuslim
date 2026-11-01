@@ -5,6 +5,8 @@ import '../../../../core/data/azkar_data.dart';
 import '../../../../core/models/color_model.dart';
 import '../../../../core/utils/constant/app_layout.dart';
 import '../../../../core/utils/functions/responsive.dart';
+import '../../../common/search/view/azkar_search_screen.dart';
+import '../../../common/search/view/search_widgets.dart';
 import 'widgets/azkar_tile.dart';
 
 /// Azkar categories: a list on phones, a two-column grid on wide screens.
@@ -16,7 +18,7 @@ class AzkarScreen extends StatelessWidget {
     final items = AzkarData.azkarData;
     final wide = context.isLargeScreen || context.isLandscape;
     final padding = context.contentPadding(
-      top: 14.height,
+      top: 0,
       bottom: AppLayout.navBarBottomPadding(context),
       maxWidth: (wide ? 1000.width : kMaxContentWidth),
     );
@@ -35,6 +37,18 @@ class AzkarScreen extends StatelessWidget {
             title: 'الأذكار',
             icon: Icons.auto_stories_outlined,
           ),
+          SliverPadding(
+            padding: context.contentPadding(
+              top: 14.height,
+              maxWidth: (wide ? 1000.width : kMaxContentWidth),
+            ),
+            sliver: SliverToBoxAdapter(
+              child: SearchEntryCard(
+                hint: 'ابحث في الأذكار والأدعية…',
+                screen: (_) => const AzkarSearchScreen(),
+              ),
+            ),
+          ),
           SliverSafeArea(
             top: false,
             bottom: false,
@@ -49,7 +63,7 @@ class AzkarScreen extends StatelessWidget {
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         crossAxisSpacing: 10.width,
-                        mainAxisExtent: 82.height * context.textFactor,
+                        mainAxisExtent: 104.height * context.textFactor,
                       ),
                     )
                   : SliverList(

@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../../config/routing/app_router_keys.dart';
-import '../../../../../core/models/color_model.dart';
+import '../../../../../core/components/list_entry_card.dart';
 import '../../../../../core/models/route_args.dart';
 import '../../../../../core/repository/package_handler/router_handler.dart';
-import '../../../../../core/utils/constant/app_colors.dart';
-import '../../../../../core/utils/constant/app_text_styles.dart';
-import '../../../../../core/utils/functions/convert_to_arabic.dart';
-import '../../../../../core/utils/functions/responsive.dart';
 
-/// One azkar category; alternates card / primary colours.
+/// One azkar / dua category, with an icon for its topic.
 class AzkarTile extends StatelessWidget {
   const AzkarTile({
     super.key,
@@ -27,96 +23,70 @@ class AzkarTile extends StatelessWidget {
   /// Limit for fixed-height grid cells; null in the list.
   final int? maxLines;
 
+  /// Topic icon from words in the category title; hands in dua otherwise.
+  static FaIconData iconFor(String title) {
+    bool has(List<String> words) => words.any(title.contains);
+    if (has(['الصباح', 'المساء', 'الاستيقاظ'])) {
+      return FontAwesomeIcons.solidSun;
+    }
+    if (has(['النوم', 'الليل', 'تقلب', 'الفزع', 'الرؤيا', 'الحلم'])) {
+      return FontAwesomeIcons.solidMoon;
+    }
+    // Before prayer words: «الدعاء للميت في الصلاة عليه» is about the deceased.
+    if (has(['المريض', 'الميت', 'الجنازة', 'القبر', 'التعزية', 'المصيبة'])) {
+      return FontAwesomeIcons.handHoldingHeart;
+    }
+    if (has(['المسجد', 'الآذان', 'الأذان'])) return FontAwesomeIcons.mosque;
+    if (has([
+      'الصلاة',
+      'الاستفتاح',
+      'الركوع',
+      'السجود',
+      'سجود',
+      'التشهد',
+      'الوتر',
+      'السلام من',
+      'الاستخارة',
+      'الجلسة',
+    ])) {
+      return FontAwesomeIcons.personPraying;
+    }
+    if (has(['الوضوء', 'الخلاء'])) return FontAwesomeIcons.droplet;
+    if (has(['الثوب', 'ثوبا', 'ثوبه'])) return FontAwesomeIcons.shirt;
+    if (has(['المنزل', 'البيت'])) return FontAwesomeIcons.solidHouse;
+    if (has(['السفر', 'المسافر', 'الركوب', 'الدابة', 'القرية'])) {
+      return FontAwesomeIcons.planeDeparture;
+    }
+    if (has(['الطعام', 'الأكل', 'الصائم', 'أفطر', 'الإفطار', 'الشراب'])) {
+      return FontAwesomeIcons.utensils;
+    }
+    if (has(['المطر', 'الريح', 'الرعد', 'الاستسقاء', 'الهلال'])) {
+      return FontAwesomeIcons.cloudRain;
+    }
+    if (has(['الهم', 'الحزن', 'الكرب', 'الغضب', 'الدين', 'الوسوسة'])) {
+      return FontAwesomeIcons.solidHeart;
+    }
+    if (has(['المجلس', 'الزواج', 'المولود', 'الناس'])) {
+      return FontAwesomeIcons.peopleGroup;
+    }
+    if (has(['الحج', 'العمرة', 'الكعبة', 'الطواف', 'الصفا'])) {
+      return FontAwesomeIcons.kaaba;
+    }
+    return FontAwesomeIcons.handsPraying;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final isEven = index % 2 == 0;
-    final dark = context.isDarkTheme;
-    final palette = context.palette;
-    final radius = BorderRadius.circular(18.radius);
-    final badge = 42.radius;
-    return Container(
-          margin: EdgeInsets.only(bottom: 10.height),
-          decoration: BoxDecoration(
-            color: isEven ? palette.card : AppColors.primary,
-            borderRadius: radius,
-            border: dark && isEven
-                ? Border.all(color: AppColors.primary.withValues(alpha: 0.12))
-                : null,
-            boxShadow: [
-              BoxShadow(
-                color: isEven
-                    ? Colors.black.withValues(alpha: dark ? 0.15 : 0.05)
-                    : AppColors.primary.withValues(alpha: 0.25),
-                blurRadius: 10,
-                offset: const Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Material(
-            color: Colors.transparent,
-            borderRadius: radius,
-            child: InkWell(
-              borderRadius: radius,
-              onTap: () => RouterHandler.navigate(
-                context,
-                AppRouterKeys.azkarDetails,
-                extra: AzkarDetailsArgs(id: id, title: title),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: 14.width,
-                  vertical: 14.height,
-                ),
-                child: Row(
-                  children: [
-                   
-                    SizedBox(width: 12.width),
-                    Expanded(
-                      child: Text(
-                        title,
-                        textAlign: TextAlign.right,
-                        maxLines: maxLines,
-                        overflow: maxLines == null
-                            ? null
-                            : TextOverflow.ellipsis,
-                        style: AppTextStyles.azkarTitle(
-                          context,
-                          color: isEven ? palette.text : Colors.white,
-                        ),
-                      ),
-                    ),
-                    SizedBox(width: 12.width),
-                    Container(
-                      width: badge,
-                      height: badge,
-                      decoration: BoxDecoration(
-                        color: isEven
-                            ? palette.primaryBg
-                            : Colors.white.withValues(alpha: 0.18),
-                        shape: BoxShape.circle,
-                      ),
-                      alignment: Alignment.center,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          convertToArabic(id.toString()),
-                          style: AppTextStyles.titleMedium(
-                            context,
-                            color: isEven ? AppColors.primary : Colors.white,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        )
-        // Stagger only the first screenful; later rows animate immediately.
-        .animate(delay: (index * 60).clamp(0, 480).ms)
-        .fade(duration: 400.ms)
-        .slideX(begin: 0.15, end: 0, duration: 400.ms, curve: Curves.easeOut);
+    return ListEntryCard(
+      index: index,
+      icon: iconFor(title),
+      title: title,
+      maxLines: maxLines,
+      onTap: () => RouterHandler.navigate(
+        context,
+        AppRouterKeys.azkarDetails,
+        extra: AzkarDetailsArgs(id: id, title: title),
+      ),
+    );
   }
 }

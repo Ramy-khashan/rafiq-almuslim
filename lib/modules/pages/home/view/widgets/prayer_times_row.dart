@@ -5,8 +5,8 @@ import '../../../../../core/models/home_models.dart';
 import '../../../../../core/utils/constant/app_text_styles.dart';
 import '../../../../../core/utils/functions/responsive.dart';
 
-/// Today's five prayers. Spread across the width when they fit (tablets,
-/// landscape), otherwise a horizontal list.
+/// Today's five prayers, always in one row that fits the width (no
+/// scrolling): each card takes an equal share and its text scales down.
 class PrayerTimesRow extends StatelessWidget {
   const PrayerTimesRow({super.key, required this.times});
 
@@ -14,41 +14,20 @@ class PrayerTimesRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardWidth = 82.width;
-    final gap = 10.width;
+    final gap = 6.width;
     final height =
-        (context.isTablet ? 120.height : 100.height) * context.textFactor;
+        (context.isTablet ? 116.height : 92.height) * context.textFactor;
     return SizedBox(
           height: height,
-          child: LayoutBuilder(
-            builder: (context, c) {
-              final needed =
-                  times.length * cardWidth + (times.length - 1) * gap;
-              if (needed <= c.maxWidth) {
-                // Same visual order as the scrolling list below.
-                return Row(
-                  textDirection: TextDirection.ltr,
-                  children: [
-                    for (var i = 0; i < times.length; i++) ...[
-                      if (i > 0) SizedBox(width: gap),
-                      Expanded(child: PrayerCard(prayTime: times[i])),
-                    ],
-                  ],
-                );
-              }
-              return ListView.separated(
-                padding: EdgeInsets.zero,
-                scrollDirection: Axis.horizontal,
-                reverse: true,
-                physics: const BouncingScrollPhysics(),
-                itemCount: times.length,
-                separatorBuilder: (_, _) => SizedBox(width: gap),
-                itemBuilder: (context, index) => SizedBox(
-                  width: cardWidth,
-                  child: PrayerCard(prayTime: times[index]),
-                ),
-              );
-            },
+          child: Row(
+            // Same order the cards always had.
+            textDirection: TextDirection.ltr,
+            children: [
+              for (var i = 0; i < times.length; i++) ...[
+                if (i > 0) SizedBox(width: gap),
+                Expanded(child: PrayerCard(prayTime: times[i])),
+              ],
+            ],
           ),
         )
         .animate()
@@ -64,14 +43,14 @@ class PrayerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final icon = 26.radius;
+    final icon = 22.radius;
     return Container(
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.15),
-        borderRadius: BorderRadius.circular(18.radius),
+        borderRadius: BorderRadius.circular(16.radius),
         border: Border.all(color: Colors.white.withValues(alpha: 0.25)),
       ),
-      padding: EdgeInsets.symmetric(vertical: 10.height, horizontal: 8.width),
+      padding: EdgeInsets.symmetric(vertical: 8.height, horizontal: 4.width),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
@@ -82,11 +61,11 @@ class PrayerCard extends StatelessWidget {
             cacheWidth: context.cacheExtent(icon),
             color: Colors.white,
           ),
-          SizedBox(height: 4.height),
           FittedBox(
             fit: BoxFit.scaleDown,
             child: Text(
               prayTime.prayTitle,
+              maxLines: 1,
               style: AppTextStyles.prayerName(context, color: Colors.white),
             ),
           ),
@@ -94,6 +73,7 @@ class PrayerCard extends StatelessWidget {
             fit: BoxFit.scaleDown,
             child: Text(
               prayTime.time,
+              maxLines: 1,
               style: AppTextStyles.prayerTime(context, color: Colors.white70),
             ),
           ),

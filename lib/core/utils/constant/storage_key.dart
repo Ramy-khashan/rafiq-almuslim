@@ -22,6 +22,12 @@ class StorageKey {
   static const String onboardingFlag = "onBoarding";
 
   static const String azanSoundEnabled = "azan_sound_enabled";
+  static const String azanVoice = "azan_voice";
+  static const String azanFajrVoice = "azan_fajr_voice";
+  static const String azanVolume = "azan_volume";
+  static const String preAlertEnabled = "pre_alert_enabled";
+  static const String preAlertMinutes = "pre_alert_minutes";
+  static const String preAlertVoice = "pre_alert_voice";
 
   static const String batteryPromptAt = "battery_prompt_at";
   static const String lastPrayerRefresh = "last_prayer_refresh";

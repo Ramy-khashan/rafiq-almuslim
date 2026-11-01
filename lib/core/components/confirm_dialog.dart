@@ -21,7 +21,7 @@ Future<bool> showConfirmDialog(
         ),
         TextButton(
           onPressed: () => Navigator.pop(ctx, true),
-          child: Text(confirmLabel,style: TextStyle(color: AppColors.error),),
+          child: Text(confirmLabel, style: TextStyle(color: AppColors.error)),
         ),
       ],
     ),

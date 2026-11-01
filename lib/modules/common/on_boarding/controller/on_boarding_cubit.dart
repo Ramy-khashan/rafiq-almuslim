@@ -16,7 +16,7 @@ class OnBoardingCubit extends SafeCubit<OnBoardingState> {
 
   static final List<OnBoardingModel> items = [
     const OnBoardingModel(
-      image: "logo.png",
+      image: "app_logo.png",
       title: "رفيق المسلم",
       description:
           "رفيقك اليومي في رحلتك الإيمانية\nالقرآن والأذكار والأحاديث والتسبيح في مكان واحد",

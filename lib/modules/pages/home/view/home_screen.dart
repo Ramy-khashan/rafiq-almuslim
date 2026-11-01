@@ -5,7 +5,6 @@ import '../../../../core/components/alarm_warning_card.dart';
 import '../../../../core/components/battery_prompt.dart';
 import '../../../../core/components/download_banner.dart';
 import '../../../../core/utils/constant/app_colors.dart';
-import '../../../../core/utils/constant/app_text_styles.dart';
 import '../../../../core/utils/functions/responsive.dart';
 import '../controller/home_cubit.dart';
 import 'widgets/continue_reading_card.dart';
@@ -52,8 +51,8 @@ class HomeScreen extends StatelessWidget {
                       child: Text(
                         'وَ کانَ فَضْلُ اللّهِ عَلَیْکَ عَظیماً',
                         style: TextStyle(
-                           fontFamily: "aldhabi",
-                           fontSize: 35.fontSize,
+                          fontFamily: "aldhabi",
+                          fontSize: 35.fontSize,
                           color: AppColors.primary,
                         ),
                       ),

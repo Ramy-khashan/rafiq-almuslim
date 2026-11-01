@@ -1,18 +1,22 @@
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 class FeatureModel {
   final String name;
-  final String image;
+
+  /// One line saying what the feature does.
+  final String subtitle;
+
+  /// Glyph drawn in gold inside the card's arch.
+  final FaIconData icon;
 
   /// Route name (see `AppRouterKeys`) opened when the feature is tapped.
   final String routeName;
 
-  /// Stretch the artwork to fill its tile instead of fitting it.
-  final bool fill;
-
   const FeatureModel({
     required this.name,
-    required this.image,
+    required this.subtitle,
+    required this.icon,
     required this.routeName,
-    this.fill = false,
   });
 }
 

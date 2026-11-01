@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show BuildContext;
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../config/routing/app_router_keys.dart';
@@ -39,23 +40,26 @@ class HomeCubit extends SafeCubit<HomeState>
   static const List<FeatureModel> features = [
     FeatureModel(
       name: "القرآن",
-      image: "logo.png",
+      subtitle: "المصحف بصفحات المدينة",
+      icon: FontAwesomeIcons.bookQuran,
       routeName: AppRouterKeys.mushafIndex,
     ),
     FeatureModel(
       name: "تعلّم القرآن",
-      image: "quran.png",
+      subtitle: "الآيات مع التفسير والتلاوة",
+      icon: FontAwesomeIcons.bookOpenReader,
       routeName: AppRouterKeys.quranIndex,
     ),
     FeatureModel(
       name: "سماع القرآن",
-      image: "quran_voice.png",
+      subtitle: "تلاوات القرّاء كاملة",
+      icon: FontAwesomeIcons.solidHeadphones,
       routeName: AppRouterKeys.reciters,
-      fill: true,
     ),
     FeatureModel(
       name: "القبلة",
-      image: "qibla.png",
+      subtitle: "اتجاه الكعبة من مكانك",
+      icon: FontAwesomeIcons.kaaba,
       routeName: AppRouterKeys.qiblah,
     ),
   ];

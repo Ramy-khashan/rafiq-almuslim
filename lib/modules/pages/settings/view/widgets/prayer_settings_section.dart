@@ -9,6 +9,7 @@ import '../../../../../core/utils/constant/app_colors.dart';
 import '../../../../../core/utils/constant/app_text_styles.dart';
 import '../../../../../core/utils/functions/responsive.dart';
 import '../../controller/settings_cubit.dart';
+import 'azan_options_tiles.dart';
 import 'settings_card.dart';
 import 'settings_tiles.dart';
 
@@ -113,9 +114,15 @@ class PrayerSettingsSection extends StatelessWidget {
                     onChanged: cubit.setAzanSound,
                   ),
                 ),
+                const AzanVoiceTiles(),
               ],
             )
             .animate(delay: 200.ms)
+            .fade(duration: 400.ms)
+            .slideY(begin: 0.1, end: 0),
+        SizedBox(height: 10.height),
+        const PreAlertTiles()
+            .animate(delay: 220.ms)
             .fade(duration: 400.ms)
             .slideY(begin: 0.1, end: 0),
         SizedBox(height: 8.height),

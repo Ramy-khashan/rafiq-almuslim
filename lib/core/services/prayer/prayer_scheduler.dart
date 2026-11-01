@@ -1,11 +1,14 @@
 import 'dart:async';
 
+import 'package:azan_alarm/azan_alarm.dart';
 import 'package:flutter/foundation.dart';
 
 import '../../data/azkar_data.dart';
 import '../../utils/constant/storage_key.dart';
 import '../../utils/functions/shared_preferance_utils.dart';
 import '../notification/notification_services.dart';
+import 'azan_settings.dart';
+import 'azan_voices.dart';
 import 'prayer_method.dart';
 import 'prayer_times_repository.dart';
 
@@ -52,6 +55,13 @@ class PrayerScheduler {
 
   static bool isPrayerId(int id) =>
       id >= idBase && id < idBase + idSweepDays * 10 && (id - idBase) % 10 < 5;
+
+  /// Reminder before a prayer: `1000 + day*10 + 5 + prayer`.
+  static int preIdFor(int dayOffset, int prayerIndex) =>
+      idFor(dayOffset, prayerIndex) + 5;
+
+  static bool isPreAlertId(int id) =>
+      id >= idBase && id < idBase + idSweepDays * 10 && (id - idBase) % 10 >= 5;
 
   static int dayOfId(int id) => (id - idBase) ~/ 10;
   static int prayerOfId(int id) => (id - idBase) % 10;
@@ -196,7 +206,9 @@ class PrayerScheduler {
     // 1. Cancel: pending prayer IDs + legacy IDs.
     final pending = await svc.pendingIds();
     for (final id in pending) {
-      if (isPrayerId(id) || legacyIds.contains(id)) await svc.cancelById(id);
+      if (isPrayerId(id) || isPreAlertId(id) || legacyIds.contains(id)) {
+        await svc.cancelById(id);
+      }
     }
 
     final azkarOn = PreferenceUtils.getBool(StorageKey.azkarNotification);
@@ -204,23 +216,26 @@ class PrayerScheduler {
       StorageKey.fridayAzkarNotification,
     );
 
-    // 2. Prayers.
+    // 2. Prayers. Android: the native azan plugin plays the chosen voice at
+    // its own volume and speaks the reminder. Elsewhere: local notifications.
     final enabled = readEnabled();
     final loc = readLocation();
+    final native = AzanAlarm.supported;
     DateTime? through;
     if (enabled.contains(true)) {
+      final cfg = AzanSettings.read();
       final method = readMethod();
-      final azanSound = PreferenceUtils.getBool(
-        StorageKey.azanSoundEnabled,
-        true,
-      );
-      final days = daysToSchedule(
-        enabledPrayers: enabled.where((e) => e).length,
-        azkarEnabled: azkarOn,
-        fridayEnabled: fridayOn,
-      );
+      final perDay = enabled.where((e) => e).length;
+      final days = native
+          ? maxDays
+          : daysToSchedule(
+              enabledPrayers: perDay * (cfg.preAlert ? 2 : 1),
+              azkarEnabled: azkarOn,
+              fridayEnabled: fridayOn,
+            );
+      final now = DateTime.now();
       final plan = buildPlan(
-        now: DateTime.now(),
+        now: now,
         enabled: enabled,
         days: days,
         timesFor: (day) => repo.timesFor(
@@ -230,21 +245,72 @@ class PrayerScheduler {
           method: method,
         ),
       );
+      final nativeAlarms = <AzanAlarmEntry>[];
       for (final s in plan) {
-        final name = 'صلاة ${prayerNames[s.prayer.index]}';
+        final short = prayerNames[s.prayer.index];
+        final name = 'صلاة $short';
+        final body = 'حان وقت $name — حيَّ على الصلاة';
+        final preAt = s.time.subtract(Duration(minutes: cfg.preMinutes));
+        final pre = cfg.preAlert && preAt.isAfter(now);
+        final preTitle = 'اقتربت $name';
+        final preBody =
+            'بعد ${AzanSettings.spokenMinutes(cfg.preMinutes)} — استعد للصلاة';
+        if (native) {
+          nativeAlarms.add(
+            AzanAlarmEntry(
+              id: s.id,
+              at: s.time,
+              kind: AzanAlarmKind.azan,
+              title: name,
+              body: body,
+              sound: cfg.sound
+                  ? AzanVoices.instance.soundFor(cfg.voiceFor(s.prayer))
+                  : null,
+              volume: cfg.volume,
+            ),
+          );
+          if (pre) {
+            nativeAlarms.add(
+              AzanAlarmEntry(
+                id: preIdFor(s.dayOffset, s.prayer.index),
+                at: preAt,
+                kind: AzanAlarmKind.pre,
+                title: preTitle,
+                body: preBody,
+                volume: cfg.volume,
+                voice: cfg.preVoice,
+                speech:
+                    'اقترب موعد $name، بعد ${AzanSettings.spokenMinutes(cfg.preMinutes)}',
+              ),
+            );
+          }
+          if (through == null || s.time.isAfter(through)) through = s.time;
+          continue;
+        }
         try {
           await svc.schedulePrayer(
             id: s.id,
             title: name,
-            body: 'حان وقت $name — حيَّ على الصلاة',
+            body: body,
             when: s.time,
-            azanSound: azanSound,
+            azanSound: cfg.sound,
           );
+          if (pre) {
+            await svc.schedulePreAlert(
+              id: preIdFor(s.dayOffset, s.prayer.index),
+              title: preTitle,
+              body: preBody,
+              when: preAt,
+            );
+          }
           if (through == null || s.time.isAfter(through)) through = s.time;
         } catch (e) {
           debugPrint('PrayerScheduler: schedule ${s.id} failed: $e');
         }
       }
+      if (native) await AzanAlarm.schedule(nativeAlarms);
+    } else if (native) {
+      await AzanAlarm.cancelAll();
     }
 
     // 3. Azkar (re-rolled each run so the text varies) and Friday.

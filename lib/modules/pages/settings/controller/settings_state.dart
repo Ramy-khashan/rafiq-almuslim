@@ -27,6 +27,12 @@ class SettingsState extends Equatable {
     this.azkar = false,
     this.fridayAzkar = false,
     this.azanSound = true,
+    this.azanVoice = 'default',
+    this.fajrVoice = '',
+    this.azanVolume = 0.8,
+    this.preAlert = false,
+    this.preMinutes = 10,
+    this.preVoice = true,
     this.busy = false,
     this.notice,
   });
@@ -36,6 +42,22 @@ class SettingsState extends Equatable {
   final bool azkar;
   final bool fridayAzkar;
   final bool azanSound;
+
+  /// Azan voice id ([AzanVoices]) for every prayer.
+  final String azanVoice;
+
+  /// Fajr's own voice id; '' = same as [azanVoice].
+  final String fajrVoice;
+
+  /// 0..1 of the alarm stream while the azan plays (Android).
+  final double azanVolume;
+
+  /// Reminder «اقتربت صلاة …» [preMinutes] before each enabled prayer.
+  final bool preAlert;
+  final int preMinutes;
+
+  /// Speak the reminder with the Arabic voice (Android).
+  final bool preVoice;
 
   /// True while an async change runs; the UI disables its controls.
   final bool busy;
@@ -48,6 +70,12 @@ class SettingsState extends Equatable {
     bool? azkar,
     bool? fridayAzkar,
     bool? azanSound,
+    String? azanVoice,
+    String? fajrVoice,
+    double? azanVolume,
+    bool? preAlert,
+    int? preMinutes,
+    bool? preVoice,
     bool? busy,
     SettingsNotice? notice,
   }) => SettingsState(
@@ -55,6 +83,12 @@ class SettingsState extends Equatable {
     azkar: azkar ?? this.azkar,
     fridayAzkar: fridayAzkar ?? this.fridayAzkar,
     azanSound: azanSound ?? this.azanSound,
+    azanVoice: azanVoice ?? this.azanVoice,
+    fajrVoice: fajrVoice ?? this.fajrVoice,
+    azanVolume: azanVolume ?? this.azanVolume,
+    preAlert: preAlert ?? this.preAlert,
+    preMinutes: preMinutes ?? this.preMinutes,
+    preVoice: preVoice ?? this.preVoice,
     busy: busy ?? this.busy,
     notice: notice ?? this.notice,
   );
@@ -65,6 +99,12 @@ class SettingsState extends Equatable {
     azkar,
     fridayAzkar,
     azanSound,
+    azanVoice,
+    fajrVoice,
+    azanVolume,
+    preAlert,
+    preMinutes,
+    preVoice,
     busy,
     notice,
   ];

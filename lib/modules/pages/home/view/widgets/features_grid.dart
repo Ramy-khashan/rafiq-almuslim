@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../../core/repository/package_handler/router_handler.dart';
 import '../../../../../core/utils/constant/app_layout.dart';
@@ -7,40 +8,54 @@ import '../../controller/home_cubit.dart';
 import 'feature_card.dart';
 import 'section_title.dart';
 
-/// Feature shortcuts: 2 columns on phones, 4 on landscape phones / tablets.
+/// Feature shortcuts as a small bento grid: the Mushaf as a full-width tile,
+/// the other features in one row of equal tiles beneath it.
 class FeaturesGrid extends StatelessWidget {
   const FeaturesGrid({super.key});
 
   @override
   Widget build(BuildContext context) {
     const features = HomeCubit.features;
-    final columns = context.byDevice(
-      mobilePortrait: 2,
-      mobileLandscape: 4,
-      tabletPortrait: 4,
+    final gap = 12.width;
+    void open(int i) => RouterHandler.navigate(context, features[i].routeName);
+
+    Widget grid = Column(
+      children: [
+        HeroFeatureTile(feature: features.first, onTap: () => open(0)),
+        SizedBox(height: gap),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (var i = 1; i < features.length; i++) ...[
+                if (i > 1) SizedBox(width: gap),
+                Expanded(
+                  child: FeatureTile(
+                    feature: features[i],
+                    onTap: () => open(i),
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ],
     );
-    final gap = 16.width;
+
+    // One entrance moment, skipped when the user turned animations off.
+    if (!MediaQuery.disableAnimationsOf(context)) {
+      grid = grid
+          .animate()
+          .fade(duration: 450.ms, delay: 150.ms)
+          .slideY(begin: 0.04, end: 0, duration: 450.ms, curve: Curves.easeOut);
+    }
+
     return SliverPadding(
       padding: context.contentPadding(
         bottom: AppLayout.navBarBottomPadding(context),
         maxWidth: kHomeMaxWidth,
       ),
-      sliver: SliverGrid(
-        delegate: SliverChildBuilderDelegate(
-          (context, index) => FeatureCard(
-            feature: features[index],
-            index: index,
-            onTap: () =>
-                RouterHandler.navigate(context, features[index].routeName),
-          ),
-          childCount: features.length,
-        ),
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: columns,
-          mainAxisSpacing: gap,
-          crossAxisSpacing: gap,
-        ),
-      ),
+      sliver: SliverToBoxAdapter(child: grid),
     );
   }
 }

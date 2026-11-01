@@ -70,6 +70,8 @@ class _DownloadsScreenState extends State<DownloadsScreen>
       ),
     (_) => const DownloadSection('التلاوات الصوتية'),
     (_) => AudioDownloadsTile(repository: audio, onDeleteAll: deleteAllAudio),
+    (_) => const DownloadSection('الأذان'),
+    (_) => const AzanVoicesDownloadsTile(),
   ];
 
   @override

@@ -5,6 +5,8 @@ import '../../../../core/data/hadith_data.dart';
 import '../../../../core/models/color_model.dart';
 import '../../../../core/utils/constant/app_layout.dart';
 import '../../../../core/utils/functions/responsive.dart';
+import '../../../common/search/view/hadith_search_screen.dart';
+import '../../../common/search/view/search_widgets.dart';
 import 'widgets/hadith_book_tile.dart';
 
 /// Hadith books: a list on phones, a two-column grid on wide screens.
@@ -29,6 +31,17 @@ class HadithsScreen extends StatelessWidget {
           SliverPadding(
             padding: context.contentPadding(
               top: 14.height,
+              maxWidth: wide ? 1000 : kMaxContentWidth,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: SearchEntryCard(
+                hint: 'ابحث في الأحاديث…',
+                screen: (_) => const HadithSearchScreen(),
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: context.contentPadding(
               bottom: AppLayout.navBarBottomPadding(context),
               maxWidth: wide ? 1000 : kMaxContentWidth,
             ),
@@ -41,7 +54,7 @@ class HadithsScreen extends StatelessWidget {
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       crossAxisSpacing: 10.width,
-                      mainAxisExtent: 96.height * context.textFactor,
+                      mainAxisExtent: 104.height * context.textFactor,
                     ),
                   )
                 : SliverList(

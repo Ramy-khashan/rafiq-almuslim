@@ -62,7 +62,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
   );
 
   static const AppPalette dark = AppPalette(
-    primary: AppColors.primary,
+    // The lighter teal: #045C5D is too dark to read on the dark cards.
+    primary: AppColors.primaryLight,
     primaryDark: AppColors.primaryDark,
     primaryLight: AppColors.primaryLight,
     secondary: AppColors.secondary,

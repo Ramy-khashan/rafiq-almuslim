@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+
+import '../../core/utils/constant/app_colors.dart';
 import 'package:quran_app/core/utils/constant/app_fonts.dart';
 
 import '../../core/models/color_model.dart';
@@ -9,12 +11,12 @@ ThemeData dark() {
     useMaterial3: true,
     brightness: Brightness.dark,
     colorScheme: ColorScheme.fromSeed(
-      seedColor: const Color(0xFF0BA483),
+      seedColor: AppColors.primary,
       brightness: Brightness.dark,
     ),
     scaffoldBackgroundColor: const Color(0xFF0F1923),
     appBarTheme: const AppBarTheme(
-      backgroundColor: Color(0xFF0BA483),
+      backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
       elevation: 0,
       centerTitle: true,
@@ -33,7 +35,7 @@ ThemeData dark() {
     ),
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
-        backgroundColor: const Color(0xFF0BA483),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
@@ -48,12 +50,12 @@ ThemeData dark() {
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected)
-            ? const Color(0xFF0BA483)
+            ? AppColors.primary
             : Colors.grey.shade400,
       ),
       trackColor: WidgetStateProperty.resolveWith(
         (s) => s.contains(WidgetState.selected)
-            ? const Color(0xFF0BA483).withValues(alpha: 0.35)
+            ? AppColors.primary.withValues(alpha: 0.35)
             : Colors.grey.shade700,
       ),
     ),
