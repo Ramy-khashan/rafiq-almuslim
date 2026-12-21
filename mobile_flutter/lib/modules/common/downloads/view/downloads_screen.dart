@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/components/gradient_app_bar.dart';
 import '../../../../core/data/hadith_data.dart';
@@ -29,7 +30,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
   late final List<WidgetBuilder> _rows = [
     (_) => const DownloadSection('المحتوى الأساسي'),
     (_) => PackTile(
-      icon: Icons.menu_book_rounded,
+      icon: PhosphorIconsFill.books,
       title: 'نص القرآن والتفسير والترجمة',
       progress: data.quranProgress,
       sizeLabel: () => AppStorage.formatBytes(
@@ -39,7 +40,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
       onDelete: deleteQuranPack,
     ),
     (_) => PackTile(
-      icon: Icons.favorite_rounded,
+      icon: PhosphorIconsFill.heart,
       title: 'الأذكار والأدعية',
       progress: data.azkarProgress,
       sizeLabel: () => AppStorage.formatBytes(
@@ -49,7 +50,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
       onDelete: deleteAzkarPack,
     ),
     (_) => PackTile(
-      icon: Icons.headphones_rounded,
+      icon: PhosphorIconsRegular.headphones,
       title: 'صوت أذكار الصباح والمساء',
       progress: azkarAudio.progressFor(AzkarAudioRepository.morningEvening),
       sizeLabel: () => '١٣ م.ب تقريبًا',
@@ -59,7 +60,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
       onDelete: deleteAzkarAudio,
     ),
     (_) => PackTile(
-      icon: Icons.library_music_rounded,
+      icon: PhosphorIconsRegular.playlist,
       title: 'صوت كل الأذكار',
       progress: azkarAudio.progressFor(AzkarAudioRepository.all),
       sizeLabel: () => AppStorage.formatBytes(azkarAudio.sizeBytes()),
@@ -69,7 +70,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
     ),
     (_) => const DownloadSection('المصحف'),
     (_) => PackTile(
-      icon: Icons.auto_stories_rounded,
+      icon: PhosphorIconsFill.bookOpen,
       title: 'تحميل المصحف كامل',
       progress: mushaf.progress,
       sizeLabel: () => AppStorage.formatBytes(mushaf.sizeBytes()),
@@ -80,7 +81,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
     (_) => const DownloadSection('كتب الأحاديث'),
     for (final book in HadithData.hadith)
       (_) => PackTile(
-        icon: Icons.import_contacts_rounded,
+        icon: PhosphorIconsRegular.bookOpen,
         title: book.name,
         progress: hadith.progressFor(book.slug),
         sizeLabel: () => '',
@@ -92,7 +93,7 @@ class _DownloadsScreenState extends State<DownloadsScreen>
     (_) => const DownloadSection('كتب التفسير'),
     for (final book in TafsirBooks.all)
       (_) => PackTile(
-        icon: Icons.chrome_reader_mode_rounded,
+        icon: PhosphorIconsFill.bookOpenText,
         title: book.name,
         progress: tafsir.progressFor(book.id),
         sizeLabel: () => book.sizeLabel,

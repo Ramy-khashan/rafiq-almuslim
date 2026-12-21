@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/color_model.dart';
 import '../repository/audio_download/audio_download_repository.dart';
@@ -52,7 +53,7 @@ class SurahDownloadButton extends StatelessWidget {
                     backgroundColor: fg.withValues(alpha: 0.2),
                   ),
                 ),
-                Icon(Icons.close_rounded, size: 12.radius, color: fg),
+                Icon(PhosphorIconsRegular.x, size: 12.radius, color: fg),
               ],
             ),
           );
@@ -68,7 +69,7 @@ class SurahDownloadButton extends StatelessWidget {
               );
               if (ok) await repo.delete(reciterId, moshafId, fileName);
             },
-            icon: Icon(Icons.download_done_rounded, color: fg, size: 24.radius),
+            icon: Icon(PhosphorIconsRegular.checkCircle, color: fg, size: 24.radius),
           );
         }
         final error = repo.errorOf(reciterId, moshafId, fileName);
@@ -90,7 +91,7 @@ class SurahDownloadButton extends StatelessWidget {
             }
           },
           icon: Icon(
-            error == null ? Icons.download_rounded : Icons.refresh_rounded,
+            error == null ? PhosphorIconsRegular.downloadSimple : PhosphorIconsRegular.arrowClockwise,
             size: 24.radius,
             color: error != null
                 ? AppColors.error

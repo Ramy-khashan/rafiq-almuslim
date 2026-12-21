@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 
@@ -67,7 +68,7 @@ class _AudioDownloadsTileState extends State<AudioDownloadsTile> {
     if (list.isEmpty) {
       return DownloadCard(
         child: ListTile(
-          leading: const DownloadIconBadge(Icons.headphones_rounded),
+          leading: const DownloadIconBadge(PhosphorIconsRegular.headphones),
           title: Text(
             'لا توجد تلاوات محمّلة',
             style: AppTextStyles.titleMedium(context, color: palette.text),
@@ -87,7 +88,7 @@ class _AudioDownloadsTileState extends State<AudioDownloadsTile> {
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton.icon(
             onPressed: widget.onDeleteAll,
-            icon: const Icon(Icons.delete_sweep_rounded),
+            icon: const Icon(PhosphorIconsRegular.broom),
             label: const Text('حذف كل التلاوات'),
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
           ),
@@ -143,7 +144,7 @@ class _RecitationRow extends StatelessWidget {
     return DownloadCard(
       child: ListTile(
         onTap: () => _play(context),
-        leading: const DownloadIconBadge(Icons.headphones_rounded),
+        leading: const DownloadIconBadge(PhosphorIconsRegular.headphones),
         title: Text(
           info.reciterName,
           style: AppTextStyles.titleMedium(context, color: palette.text),
@@ -162,13 +163,13 @@ class _RecitationRow extends StatelessWidget {
             IconButton(
               tooltip: 'استماع',
               onPressed: () => _play(context),
-              icon: const Icon(Icons.play_circle_rounded),
+              icon: const Icon(PhosphorIconsFill.playCircle),
               color: AppColors.primary,
             ),
             IconButton(
               tooltip: 'حذف',
               onPressed: () => _delete(context),
-              icon: const Icon(Icons.delete_outline_rounded),
+              icon: const Icon(PhosphorIconsRegular.trash),
               color: AppColors.error,
             ),
           ],
@@ -192,7 +193,7 @@ class AzanVoicesDownloadsTile extends StatelessWidget {
         final n = voices.downloadedCount();
         return DownloadCard(
           child: ListTile(
-            leading: const DownloadIconBadge(Icons.record_voice_over_rounded),
+            leading: const DownloadIconBadge(PhosphorIconsRegular.userSound),
             title: Text(
               'أصوات الأذان',
               style: AppTextStyles.titleMedium(context, color: palette.text),
@@ -207,7 +208,7 @@ class AzanVoicesDownloadsTile extends StatelessWidget {
                 ? null
                 : IconButton(
                     tooltip: 'حذف الكل',
-                    icon: const Icon(Icons.delete_outline_rounded),
+                    icon: const Icon(PhosphorIconsRegular.trash),
                     color: AppColors.error,
                     onPressed: () async {
                       final ok = await showConfirmDialog(

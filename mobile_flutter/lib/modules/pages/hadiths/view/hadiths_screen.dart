@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/components/collapsing_header.dart';
 import '../../../../core/data/hadith_data.dart';
@@ -26,7 +27,7 @@ class HadithsScreen extends StatelessWidget {
         slivers: [
           const CollapsingHeader(
             title: 'الأحاديث',
-            icon: Icons.menu_book_rounded,
+            icon: PhosphorIconsFill.books,
           ),
           SliverPadding(
             padding: context.contentPadding(

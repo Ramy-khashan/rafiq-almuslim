@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../../core/utils/constant/app_text_styles.dart';
@@ -21,7 +22,7 @@ class EnablePrayerTimes extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            Icons.location_on_outlined,
+            PhosphorIconsRegular.mapPin,
             color: Colors.white70,
             size: 24.radius,
           ),
@@ -75,7 +76,7 @@ class DefaultLocationHint extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            Icons.location_off_outlined,
+            PhosphorIconsRegular.gpsSlash,
             color: Colors.white70,
             size: 20.radius,
           ),

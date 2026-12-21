@@ -81,9 +81,9 @@ class WorshipReminders {
           );
           await svc.scheduleReminder(
             id: _wirdId(d, 1),
-            title: 'لسه وردك مخلصش',
+            title: 'لم تُتمّ وردك بعد',
             body:
-                'باقي على اليوم ساعات، اقرأ وردك قبل ما تنام ثم علّم عليه أنك أتممته.',
+                'بقيت من اليوم ساعات، فاقرأ وردك قبل أن تنام ثم سجّل إتمامه.',
             when: day.add(Duration(minutes: eveningMinutes)),
             kind: NotificationKind.wird,
           );

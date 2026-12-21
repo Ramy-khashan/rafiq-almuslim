@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../config/routing/app_router_keys.dart';
 import '../../../../../core/repository/package_handler/router_handler.dart';
@@ -15,14 +16,14 @@ class DownloadsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsGroupHeader(
-          icon: Icons.cloud_download_outlined,
+          icon: PhosphorIconsRegular.cloudArrowDown,
           title: 'المحتوى دون إنترنت',
         ),
         SizedBox(height: 8.height),
         SettingsCard(
           children: [
             NavigationTile(
-              icon: Icons.download_for_offline_rounded,
+              icon: PhosphorIconsFill.arrowCircleDown,
               title: 'التنزيلات',
               subtitle: 'القرآن والأذكار والمصحف والأحاديث والتلاوات',
               onTap: () =>

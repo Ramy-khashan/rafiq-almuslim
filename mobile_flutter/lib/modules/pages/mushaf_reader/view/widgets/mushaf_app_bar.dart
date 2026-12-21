@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/components/gradient_app_bar.dart';
@@ -65,7 +66,7 @@ class MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
             tooltip: marked ? 'إزالة العلامة' : 'إضافة علامة',
             onPressed: cubit.toggleBookmark,
             icon: Icon(
-              marked ? Icons.bookmark_rounded : Icons.bookmark_border_rounded,
+              marked ? PhosphorIconsFill.bookmarkSimple : PhosphorIconsRegular.bookmarkSimple,
               color: isDark ? Colors.white : AppColors.primaryDark,
             ),
           ),
@@ -74,7 +75,7 @@ class MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
           tooltip: 'العلامات',
           onPressed: () => showBookmarksSheet(context, cubit, surahs),
           icon: Icon(
-            Icons.bookmarks_outlined,
+            PhosphorIconsRegular.bookmarks,
             color: isDark ? Colors.white : AppColors.primaryDark,
           ),
         ),
@@ -87,7 +88,7 @@ class MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
                 tooltip: 'إيقاف تحميل المصحف',
                 onPressed: repo.cancel,
                 icon: Icon(
-                  Icons.stop_circle_outlined,
+                  PhosphorIconsRegular.stopCircle,
                   color: isDark ? Colors.white : AppColors.primaryDark,
                 ),
               );
@@ -99,7 +100,7 @@ class MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
               tooltip: 'تحميل المصحف كامل',
               onPressed: () => startMushafDownload(context),
               icon: Icon(
-                Icons.download_rounded,
+                PhosphorIconsRegular.downloadSimple,
                 color: isDark ? Colors.white : AppColors.primaryDark,
               ),
             );

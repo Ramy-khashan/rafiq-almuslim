@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../../core/components/error_retry_view.dart';
@@ -127,7 +128,7 @@ class _MushafPageState extends State<MushafPage> {
         final data = snap.data;
         if (snap.hasError || data == null) {
           return ErrorRetryView(
-            icon: Icons.cloud_off_rounded,
+            icon: PhosphorIconsRegular.cloudSlash,
             message: 'تعذّر تحميل الصفحة',
             onRetry: _retry,
           );
@@ -213,7 +214,7 @@ class _SelectionBar extends StatelessWidget {
               IconButton(
                 tooltip: 'إلغاء التحديد',
                 onPressed: onClose,
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(PhosphorIconsRegular.x),
               ),
               Text(
                 label,
@@ -228,7 +229,7 @@ class _SelectionBar extends StatelessWidget {
               IconButton(
                 tooltip: 'نسخ',
                 onPressed: busy ? null : onCopy,
-                icon: const Icon(Icons.copy_rounded),
+                icon: const Icon(PhosphorIconsRegular.copy),
               ),
               IconButton(
                 tooltip: 'مشاركة',
@@ -239,7 +240,7 @@ class _SelectionBar extends StatelessWidget {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(
-                        Icons.ios_share_rounded,
+                        PhosphorIconsRegular.export,
                         color: AppColors.primary,
                       ),
               ),

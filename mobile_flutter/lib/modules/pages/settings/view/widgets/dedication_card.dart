@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
@@ -48,7 +49,7 @@ class DedicationCard extends StatelessWidget {
               gradient: AppColors.goldGradient,
             ),
             child: Icon(
-              Icons.volunteer_activism_rounded,
+              PhosphorIconsRegular.handHeart,
               color: Colors.white,
               size: 26.radius,
             ),

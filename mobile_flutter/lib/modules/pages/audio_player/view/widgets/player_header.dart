@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -24,7 +25,7 @@ class PlayerHeader extends StatelessWidget {
           child: Row(
             children: [
               PlayerCircleButton(
-                icon: Icons.arrow_back_ios_new_rounded,
+                icon: PhosphorIconsRegular.caretLeft,
                 tooltip: 'رجوع',
                 // Playback continues; the home mini player controls it.
                 onTap: () => RouterHandler.pop(context),

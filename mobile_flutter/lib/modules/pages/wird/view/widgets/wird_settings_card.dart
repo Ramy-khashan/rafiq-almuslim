@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/models/quran_models.dart';
@@ -102,7 +103,7 @@ class _WirdSettingsCardState extends State<WirdSettingsCard> {
       builder: (c) => AlertDialog(
         title: const Text('ختمة جديدة'),
         content: const Text(
-          'هتبدأ من أول المصحف. عدد ختماتك اللي فاتت هيفضل محفوظ.',
+          'ستبدأ من أول المصحف، وسيبقى عدد ختماتك السابقة محفوظًا.',
         ),
         actions: [
           TextButton(
@@ -163,7 +164,7 @@ class _WirdSettingsCardState extends State<WirdSettingsCard> {
             ),
             SizedBox(height: 6.height),
             Text(
-              'بالمقدار ده تختم القرآن كل ${_n((Mushaf.pages / _k.dailyPages).ceil())} يوم تقريبًا',
+              'بهذا المقدار تختم القرآن كل ${_n((Mushaf.pages / _k.dailyPages).ceil())} يوم تقريبًا',
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
                 fontSize: 13.fontSize,
@@ -178,7 +179,7 @@ class _WirdSettingsCardState extends State<WirdSettingsCard> {
               activeThumbColor: AppColors.primary,
               title: Text('تذكير بالورد', style: label),
               subtitle: Text(
-                'الصبح وبالليل، لحد ما تعلّم إنك خلّصت ورد اليوم',
+                'صباحًا ومساءً، حتى تسجّل إتمام ورد اليوم',
                 style: TextStyle(
                   fontFamily: AppFonts.kitab,
                   fontSize: 13.fontSize,
@@ -192,9 +193,9 @@ class _WirdSettingsCardState extends State<WirdSettingsCard> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _pickTime(true),
-                      icon: const Icon(Icons.wb_sunny_outlined),
+                      icon: const Icon(PhosphorIconsRegular.sun),
                       label: Text(
-                        'الصبح ${_time(WorshipReminders.morningMinutes)}',
+                        'صباحًا ${_time(WorshipReminders.morningMinutes)}',
                       ),
                     ),
                   ),
@@ -202,9 +203,9 @@ class _WirdSettingsCardState extends State<WirdSettingsCard> {
                   Expanded(
                     child: OutlinedButton.icon(
                       onPressed: () => _pickTime(false),
-                      icon: const Icon(Icons.nightlight_outlined),
+                      icon: const Icon(PhosphorIconsRegular.moonStars),
                       label: Text(
-                        'بالليل ${_time(WorshipReminders.eveningMinutes)}',
+                        'مساءً ${_time(WorshipReminders.eveningMinutes)}',
                       ),
                     ),
                   ),
@@ -216,14 +217,14 @@ class _WirdSettingsCardState extends State<WirdSettingsCard> {
                 Expanded(
                   child: TextButton.icon(
                     onPressed: _pickStart,
-                    icon: const Icon(Icons.flag_outlined),
+                    icon: const Icon(PhosphorIconsRegular.flag),
                     label: const Text('ابدأ من جزء معيّن'),
                   ),
                 ),
                 Expanded(
                   child: TextButton.icon(
                     onPressed: _restart,
-                    icon: const Icon(Icons.restart_alt_rounded),
+                    icon: const Icon(PhosphorIconsRegular.arrowCounterClockwise),
                     label: const Text('ختمة جديدة'),
                   ),
                 ),

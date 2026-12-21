@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:share_plus/share_plus.dart';
@@ -133,7 +134,7 @@ class _ShareGreeting extends StatelessWidget {
           backgroundColor: AppColors.secondary,
           foregroundColor: RamadanColors.night,
         ),
-        icon: const Icon(Icons.share_rounded),
+        icon: const Icon(PhosphorIconsRegular.shareNetwork),
         label: const Text('شارك التهنئة'),
       ),
     );
@@ -217,7 +218,7 @@ class _EidPrayerCardState extends State<_EidPrayerCard>
       ),
       child: Row(
         children: [
-          const Icon(Icons.mosque_rounded, color: AppColors.secondary),
+          const Icon(PhosphorIconsFill.mosque, color: AppColors.secondary),
           SizedBox(width: 12.width),
           Expanded(
             child: Column(
@@ -321,7 +322,7 @@ class _TakbirCounterState extends State<_TakbirCounter> {
               IconButton(
                 tooltip: 'تصفير',
                 onPressed: () => setState(() => _count = 0),
-                icon: const Icon(Icons.restart_alt_rounded),
+                icon: const Icon(PhosphorIconsRegular.arrowCounterClockwise),
               ),
             ],
           ),
@@ -446,7 +447,7 @@ class _Upcoming extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  o.isEid ? Icons.celebration_rounded : Icons.event_rounded,
+                  o.isEid ? PhosphorIconsRegular.confetti : PhosphorIconsRegular.calendarCheck,
                   color: o.isEid ? AppColors.secondaryDark : palette.primary,
                 ),
                 SizedBox(width: 12.width),
@@ -488,7 +489,7 @@ class _Upcoming extends StatelessWidget {
           ),
         Text(
           'المواعيد بالحساب الفلكي، وقد تختلف يومًا حسب رؤية الهلال. '
-          'تقدر تعدّل التاريخ الهجري من الإعدادات.',
+          'يمكنك تعديل التاريخ الهجري من الإعدادات.',
           style: TextStyle(
             fontFamily: AppFonts.kitab,
             fontSize: 12.fontSize,

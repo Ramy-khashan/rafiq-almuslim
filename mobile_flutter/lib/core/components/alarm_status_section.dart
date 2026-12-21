@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
@@ -75,7 +76,7 @@ class _AlarmStatusSectionState extends State<AlarmStatusSection> {
             Row(
               children: [
                 Icon(
-                  Icons.check_circle_rounded,
+                  PhosphorIconsFill.checkCircle,
                   color: AppColors.success,
                   size: 18.radius,
                 ),
@@ -128,7 +129,7 @@ class _AlarmStatusSectionState extends State<AlarmStatusSection> {
                   alignment: AlignmentDirectional.centerStart,
                   child: TextButton.icon(
                     onPressed: () => showOemTipDialog(context, force: true),
-                    icon: Icon(Icons.phone_android_rounded, size: 18.radius),
+                    icon: Icon(PhosphorIconsRegular.deviceMobile, size: 18.radius),
                     label: const Text('نصائح لمنع إيقاف التطبيق'),
                   ),
                 ),
@@ -151,7 +152,7 @@ class _RiskRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.warning_amber_rounded, color: color, size: 20.radius),
+        Icon(PhosphorIconsRegular.warning, color: color, size: 20.radius),
         SizedBox(width: 8.width),
         Expanded(
           child: Column(

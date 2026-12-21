@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/models/color_model.dart';
@@ -88,7 +89,7 @@ class WirdDoneBar extends StatelessWidget {
                           : AppColors.primary,
                       minimumSize: Size(0, 46.radius),
                     ),
-                    icon: const Icon(Icons.check_rounded),
+                    icon: const Icon(PhosphorIconsBold.check),
                     label: Text(
                       'أتممت الورد',
                       style: TextStyle(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/components/favorite_button.dart';
@@ -209,7 +210,7 @@ class _AyahHeader extends StatelessWidget {
             tooltip: 'التفسير',
             onPressed: onTafsir,
             icon: Icon(
-              Icons.menu_book_rounded,
+              PhosphorIconsFill.books,
               color: context.palette.primary,
               size: 22.radius,
             ),
@@ -231,7 +232,7 @@ class _AyahHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10.radius),
                   ),
                   child: Icon(
-                    playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                    playing ? PhosphorIconsFill.pause : PhosphorIconsFill.play,
                     color: AppColors.secondary,
                     size: 22.radius,
                   ),

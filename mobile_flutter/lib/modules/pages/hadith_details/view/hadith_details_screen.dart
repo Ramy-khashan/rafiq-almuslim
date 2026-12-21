@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/core/utils/constant/app_colors.dart';
 
@@ -39,7 +40,7 @@ class HadithDetailsScreen extends StatelessWidget {
         builder: (context, state) => switch (state.status) {
           LoadStatus.loading => const LoadingItem(),
           LoadStatus.failure => ErrorRetryView(
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsRegular.warningCircle,
             message: 'تعذّر تحميل الأحاديث\nحاول مرة أخرى لاحقاً',
             onRetry: cubit.loadFirstPage,
           ),

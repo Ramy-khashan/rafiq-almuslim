@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../services/favorites/favorites.dart';
 import '../utils/constant/app_colors.dart';
@@ -29,7 +30,7 @@ class FavoriteButton extends StatelessWidget {
       builder: (context, _, _) {
         final saved = Favorites.contains(f.kind, f.key);
         return IconButton(
-          tooltip: saved ? 'إزالة من المفضلة' : 'أضف للمفضلة',
+          tooltip: saved ? 'إزالة من المفضلة' : 'أضف إلى المفضلة',
           onPressed: () async {
             final added = await Favorites.toggle(favorite());
             if (!context.mounted) return;
@@ -41,14 +42,14 @@ class FavoriteButton extends StatelessWidget {
                   duration: const Duration(seconds: 2),
                   content: Text(
                     added
-                        ? 'اتضافت للمفضلة (${_kind.label})'
-                        : 'اتشالت من المفضلة',
+                        ? 'أُضيفت إلى المفضلة (${_kind.label})'
+                        : 'أُزيلت من المفضلة',
                   ),
                 ),
               );
           },
           icon: Icon(
-            saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+            saved ? PhosphorIconsFill.heart : PhosphorIconsRegular.heart,
             color: saved ? AppColors.secondary : color,
             size: size ?? 22.radius,
           ),

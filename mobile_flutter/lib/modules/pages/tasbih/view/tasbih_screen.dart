@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/core/utils/constant/app_colors.dart';
@@ -63,7 +64,7 @@ class _TasbihView extends StatelessWidget {
                   builder: (context) => IconButton(
                     onPressed: () => _reset(context),
                     icon: Icon(
-                      Icons.refresh_rounded,
+                      PhosphorIconsRegular.arrowClockwise,
                       color: Theme.of(context).brightness == Brightness.dark
                           ? Colors.white
                           : Colors.white,

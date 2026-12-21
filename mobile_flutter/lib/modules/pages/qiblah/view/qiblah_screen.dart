@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -152,37 +153,37 @@ class _ErrorView extends StatelessWidget {
     final cubit = QiblahCubit.get(context);
     return switch (status) {
       QiblahStatus.serviceDisabled => LocationErrorWidget(
-        icon: Icons.location_off_rounded,
+        icon: PhosphorIconsRegular.gpsSlash,
         title: 'خدمة الموقع متوقفة',
         message: 'فعّل الموقع (GPS) لنحسب اتجاه القبلة بدقة من مكانك.',
         buttonLabel: 'تفعيل الموقع',
-        buttonIcon: Icons.location_on_rounded,
+        buttonIcon: PhosphorIconsFill.mapPin,
         callback: cubit.openLocationSettings,
       ),
       QiblahStatus.permissionDenied => LocationErrorWidget(
-        icon: Icons.location_disabled_rounded,
+        icon: PhosphorIconsRegular.gpsSlash,
         title: 'نحتاج إذن الموقع',
         message:
             'يُستخدم موقعك لحساب اتجاه القبلة فقط، ولا يتم حفظه أو مشاركته.',
         buttonLabel: 'السماح بالوصول',
-        buttonIcon: Icons.check_rounded,
+        buttonIcon: PhosphorIconsBold.check,
         callback: cubit.start,
       ),
       QiblahStatus.permissionDeniedForever => LocationErrorWidget(
-        icon: Icons.location_disabled_rounded,
+        icon: PhosphorIconsRegular.gpsSlash,
         title: 'تم رفض إذن الموقع',
         message: 'افتح إعدادات التطبيق واسمح بالوصول إلى الموقع ثم عُد هنا.',
         buttonLabel: 'فتح الإعدادات',
-        buttonIcon: Icons.settings_rounded,
+        buttonIcon: PhosphorIconsFill.gear,
         callback: cubit.openAppSettings,
       ),
       QiblahStatus.sensorUnavailable => const LocationErrorWidget(
-        icon: Icons.explore_off_rounded,
+        icon: PhosphorIconsRegular.compass,
         title: 'البوصلة غير متوفرة',
         message: 'جهازك لا يحتوي على مستشعر بوصلة (مغناطيسي).',
       ),
       _ => LocationErrorWidget(
-        icon: Icons.error_outline_rounded,
+        icon: PhosphorIconsRegular.warningCircle,
         title: 'تعذّر تشغيل البوصلة',
         message: 'حدث خطأ أثناء قراءة المستشعرات أو الموقع.',
         buttonLabel: 'إعادة المحاولة',

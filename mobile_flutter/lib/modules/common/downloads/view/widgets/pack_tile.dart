@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/models/download_models.dart';
@@ -108,7 +109,7 @@ class _PackTileState extends State<PackTile> with PackProgressMixin {
             )
           : IconButton(
               tooltip: 'إيقاف',
-              icon: const Icon(Icons.stop_circle_outlined),
+              icon: const Icon(PhosphorIconsRegular.stopCircle),
               color: AppColors.primary,
               onPressed: widget.onCancel,
             );
@@ -120,13 +121,13 @@ class _PackTileState extends State<PackTile> with PackProgressMixin {
           if (!p.isDone)
             IconButton(
               tooltip: 'متابعة التحميل',
-              icon: const Icon(Icons.download_rounded),
+              icon: const Icon(PhosphorIconsRegular.downloadSimple),
               color: AppColors.primary,
               onPressed: widget.onDownload,
             ),
           IconButton(
             tooltip: 'حذف',
-            icon: const Icon(Icons.delete_outline_rounded),
+            icon: const Icon(PhosphorIconsRegular.trash),
             color: AppColors.error,
             onPressed: widget.onDelete,
           ),
@@ -135,7 +136,7 @@ class _PackTileState extends State<PackTile> with PackProgressMixin {
     }
     return IconButton(
       tooltip: p.isError ? 'إعادة المحاولة' : 'تحميل',
-      icon: Icon(p.isError ? Icons.refresh_rounded : Icons.download_rounded),
+      icon: Icon(p.isError ? PhosphorIconsRegular.arrowClockwise : PhosphorIconsRegular.downloadSimple),
       color: AppColors.primary,
       onPressed: widget.onDownload,
     );

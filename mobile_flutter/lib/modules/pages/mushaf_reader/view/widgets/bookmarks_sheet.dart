@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/models/quran_models.dart';
@@ -47,7 +48,7 @@ void showBookmarksSheet(
             final p = marks[i];
             return ListTile(
               leading: const Icon(
-                Icons.bookmark_rounded,
+                PhosphorIconsFill.bookmarkSimple,
                 color: AppColors.primary,
               ),
               title: Text(
@@ -56,7 +57,7 @@ void showBookmarksSheet(
               ),
               trailing: IconButton(
                 tooltip: 'حذف',
-                icon: const Icon(Icons.delete_outline_rounded),
+                icon: const Icon(PhosphorIconsRegular.trash),
                 onPressed: () {
                   cubit.toggleBookmark(p);
                   Navigator.pop(ctx);

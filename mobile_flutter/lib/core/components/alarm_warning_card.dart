@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../services/prayer/alarm_health.dart';
 import '../services/prayer/alarm_health_service.dart';
@@ -40,7 +41,7 @@ class AlarmWarningCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Icon(
-                  Icons.warning_amber_rounded,
+                  PhosphorIconsRegular.warning,
                   color: color,
                   size: 24.radius,
                 ),
@@ -68,7 +69,7 @@ class AlarmWarningCard extends StatelessWidget {
                 ),
                 IconButton(
                   tooltip: 'إخفاء',
-                  icon: Icon(Icons.close_rounded, size: 20.radius),
+                  icon: Icon(PhosphorIconsRegular.x, size: 20.radius),
                   onPressed: svc.dismissHomeWarning,
                 ),
               ],

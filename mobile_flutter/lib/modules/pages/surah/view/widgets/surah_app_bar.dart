@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -109,7 +110,7 @@ class SurahAppBar extends StatelessWidget implements PreferredSizeWidget {
           tooltip: 'وضع الحفظ',
           onPressed: () => _openHifz(context),
           icon: Icon(
-            Icons.repeat_rounded,
+            PhosphorIconsRegular.repeat,
             color: Theme.of(context).brightness == Brightness.dark
                 ? Colors.white
                 : AppColors.primaryDark,
@@ -119,7 +120,7 @@ class SurahAppBar extends StatelessWidget implements PreferredSizeWidget {
           tooltip: 'خيارات العرض',
           onPressed: () => cubit.setFontPanelVisible(true),
           icon: Icon(
-            Icons.linear_scale_outlined,
+            PhosphorIconsRegular.dotsThree,
             color: Theme.of(context).brightness == Brightness.dark
                 ? Colors.white
                 : AppColors.primaryDark,

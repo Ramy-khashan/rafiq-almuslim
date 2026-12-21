@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../../config/routing/app_router_keys.dart';
@@ -167,7 +168,7 @@ class SurahIndexTile extends StatelessWidget {
                 ),
                 SizedBox(width: 8.width),
                 Icon(
-                  Icons.arrow_forward_ios_rounded,
+                  PhosphorIconsRegular.caretRight,
                   color: palette.textSub,
                   size: 14.radius,
                 ),

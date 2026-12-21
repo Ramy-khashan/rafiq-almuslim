@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -17,7 +18,7 @@ class AzkarSettingsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsGroupHeader(
-          icon: Icons.auto_awesome_rounded,
+          icon: PhosphorIconsFill.sparkle,
           title: 'الأذكار',
         ).animate().fade(duration: 400.ms).slideX(begin: 0.1, end: 0),
         SizedBox(height: 8.height),
@@ -26,7 +27,7 @@ class AzkarSettingsSection extends StatelessWidget {
                 BlocSelector<SettingsCubit, SettingsState, (bool, bool)>(
                   selector: (s) => (s.azkar, !s.busy),
                   builder: (context, v) => ToggleTile(
-                    icon: Icons.wb_sunny_outlined,
+                    icon: PhosphorIconsRegular.sun,
                     iconColor: const Color(0xFFFFB020),
                     title: 'أذكار يومية',
                     subtitle: 'إشعارات الأذكار كل 4 ساعات',
@@ -39,7 +40,7 @@ class AzkarSettingsSection extends StatelessWidget {
                 BlocSelector<SettingsCubit, SettingsState, (bool, bool)>(
                   selector: (s) => (s.fridayAzkar, !s.busy),
                   builder: (context, v) => ToggleTile(
-                    icon: Icons.star_outline_rounded,
+                    icon: PhosphorIconsRegular.star,
                     iconColor: const Color(0xFF6366F1),
                     title: 'أذكار الجمعة',
                     subtitle: 'تذكير بقراءة سورة الكهف والصلاة على النبي ﷺ',

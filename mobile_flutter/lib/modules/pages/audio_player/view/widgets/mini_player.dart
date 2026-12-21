@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -99,7 +100,7 @@ class _MiniPlayerBar extends StatelessWidget {
                               shape: BoxShape.circle,
                             ),
                             child: Icon(
-                              Icons.headphones_rounded,
+                              PhosphorIconsRegular.headphones,
                               color: Colors.white,
                               size: 20.radius,
                             ),
@@ -151,14 +152,14 @@ class _MiniPlayerBar extends StatelessWidget {
                               ButtonState.playing => IconButton(
                                 tooltip: 'إيقاف مؤقت',
                                 onPressed: cubit.pause,
-                                icon: const Icon(Icons.pause_rounded),
+                                icon: const Icon(PhosphorIconsFill.pause),
                                 iconSize: 30.radius,
                                 color: AppColors.primary,
                               ),
                               ButtonState.paused => IconButton(
                                 tooltip: 'تشغيل',
                                 onPressed: cubit.play,
-                                icon: const Icon(Icons.play_arrow_rounded),
+                                icon: const Icon(PhosphorIconsFill.play),
                                 iconSize: 30.radius,
                                 color: AppColors.primary,
                               ),
@@ -169,14 +170,14 @@ class _MiniPlayerBar extends StatelessWidget {
                             onPressed: hasNext
                                 ? () => cubit.changeSurah(true)
                                 : null,
-                            icon: const Icon(Icons.skip_next_rounded),
+                            icon: const Icon(PhosphorIconsFill.skipForward),
                             iconSize: 26.radius,
                             color: context.palette.text,
                           ),
                           IconButton(
                             tooltip: 'إغلاق',
                             onPressed: cubit.release,
-                            icon: const Icon(Icons.close_rounded),
+                            icon: const Icon(PhosphorIconsRegular.x),
                             iconSize: 22.radius,
                             color: context.palette.textSub,
                           ),

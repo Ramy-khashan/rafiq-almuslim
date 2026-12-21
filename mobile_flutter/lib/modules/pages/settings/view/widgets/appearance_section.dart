@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/core/utils/constant/app_fonts.dart';
 
@@ -17,7 +18,7 @@ class AppearanceSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsGroupHeader(
-          icon: Icons.palette_outlined,
+          icon: PhosphorIconsRegular.palette,
           title: 'المظهر',
         ),
         SizedBox(height: 8.height),
@@ -40,7 +41,7 @@ class AppearanceSection extends StatelessWidget {
                         segments: const [
                           ButtonSegment(
                             value: ThemeMode.light,
-                            icon: Icon(Icons.light_mode_rounded),
+                            icon: Icon(PhosphorIconsRegular.sun),
                             label: Text(
                               'فاتح',
                               style: TextStyle(fontFamily: AppFonts.kitab),
@@ -48,7 +49,7 @@ class AppearanceSection extends StatelessWidget {
                           ),
                           ButtonSegment(
                             value: ThemeMode.dark,
-                            icon: Icon(Icons.dark_mode_rounded),
+                            icon: Icon(PhosphorIconsFill.moon),
                             label: Text(
                               'داكن',
                               style: TextStyle(fontFamily: AppFonts.kitab),

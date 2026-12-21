@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../utils/functions/responsive.dart';
 
@@ -43,7 +44,7 @@ class ArrowMovingItem extends StatelessWidget {
                 onTap: onTap,
                 customBorder: const CircleBorder(),
                 child: Icon(
-                  isPrevious ? Icons.arrow_back_ios : Icons.arrow_forward_ios,
+                  isPrevious ? PhosphorIconsRegular.caretLeft : PhosphorIconsRegular.caretRight,
                   size: 24.width,
                   color: Colors.black87,
                 ),

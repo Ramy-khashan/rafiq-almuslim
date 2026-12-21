@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/color_model.dart';
 import '../repository/package_handler/router_handler.dart';
@@ -48,7 +49,7 @@ class GradientAppBar extends StatelessWidget implements PreferredSizeWidget {
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               onPressed: onBack ?? () => RouterHandler.pop(context),
               icon: Icon(
-                Icons.arrow_back_ios_new_rounded,
+                PhosphorIconsRegular.caretLeft,
                 color: leadingIconColor ?? Colors.white,
                 size: 22.radius,
               ),

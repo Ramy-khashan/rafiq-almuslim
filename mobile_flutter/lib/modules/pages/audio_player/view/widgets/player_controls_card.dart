@@ -1,4 +1,5 @@
 import 'package:audio_video_progress_bar/audio_video_progress_bar.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -49,7 +50,7 @@ class PlayerControlsCard extends StatelessWidget {
                   IconButton(
                     tooltip: 'السورة التالية',
                     onPressed: () => cubit.changeSurah(true),
-                    icon: const Icon(Icons.skip_next_rounded),
+                    icon: const Icon(PhosphorIconsFill.skipForward),
                     iconSize: skipSize,
                     color: context.palette.text,
                   ),
@@ -65,7 +66,7 @@ class PlayerControlsCard extends StatelessWidget {
                   IconButton(
                     tooltip: 'السورة السابقة',
                     onPressed: () => cubit.changeSurah(false),
-                    icon: const Icon(Icons.skip_previous_rounded),
+                    icon: const Icon(PhosphorIconsFill.skipBack),
                     iconSize: skipSize,
                     color: context.palette.text,
                   ),
@@ -126,7 +127,7 @@ class _SpeedAndDownloadRow extends StatelessWidget {
           builder: (context, speed) => TextButton.icon(
             onPressed: cubit.cycleSpeed,
             icon: Icon(
-              Icons.speed_rounded,
+              PhosphorIconsRegular.gauge,
               color: AppColors.primary,
               size: 22.radius,
             ),

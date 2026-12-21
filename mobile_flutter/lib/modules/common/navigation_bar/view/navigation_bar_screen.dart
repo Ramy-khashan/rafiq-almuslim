@@ -27,29 +27,48 @@ class NavigationBarScreen extends StatelessWidget {
             onPopInvokedWithResult: (didPop, _) {
               if (!didPop) cubit.changePage(0);
             },
-            child: Scaffold(
-              extendBody: true,
-              body: IndexedStack(
-                index: state.selectedIndex,
-                children: [
-                  for (var i = 0; i < NavigationBarCubit.pages.length; i++)
-                    state.visited.contains(i)
-                        ? NavigationBarCubit.pages[i]
-                        : const SizedBox.shrink(),
-                ],
-              ),
-              // The mini player sits on the nav bar while a recitation is
-              // loaded; extendBody reports both heights to the tabs' padding.
-              bottomNavigationBar: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const MiniPlayer(),
-                  FloatingNavBar(
-                    selectedIndex: state.selectedIndex,
-                    onTap: cubit.changePage,
+            child: Builder(
+              builder: (context) {
+                final pages = IndexedStack(
+                  index: state.selectedIndex,
+                  children: [
+                    for (var i = 0; i < NavigationBarCubit.pages.length; i++)
+                      state.visited.contains(i)
+                          ? NavigationBarCubit.pages[i]
+                          : const SizedBox.shrink(),
+                  ],
+                );
+                // Wider than tall (landscape phone or tablet): tabs move to a
+                // glass rail on the side so they don't cover the content.
+                final rail = MediaQuery.sizeOf(context).aspectRatio > 1;
+                return Scaffold(
+                  extendBody: true,
+                  body: rail
+                      ? Row(
+                          children: [
+                            FloatingNavRail(
+                              selectedIndex: state.selectedIndex,
+                              onTap: cubit.changePage,
+                            ),
+                            Expanded(child: pages),
+                          ],
+                        )
+                      : pages,
+                  // The mini player sits on the nav bar while a recitation is
+                  // loaded; extendBody reports both heights to the tabs' padding.
+                  bottomNavigationBar: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const MiniPlayer(),
+                      if (!rail)
+                        FloatingNavBar(
+                          selectedIndex: state.selectedIndex,
+                          onTap: cubit.changePage,
+                        ),
+                    ],
                   ),
-                ],
-              ),
+                );
+              },
             ),
           ),
         );

@@ -1,0 +1,24 @@
+name: phosphor_flutter
+description: Phosphor icons (Regular, Fill, Bold) as plain IconData. Vendored from phosphor_flutter 2.1.0 (MIT) for Flutter 3.44+.
+version: 2.1.0+vendored
+publish_to: none
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+flutter:
+  fonts:
+    - family: PhosphorRegular
+      fonts:
+        - asset: lib/fonts/Phosphor.ttf
+    - family: PhosphorFill
+      fonts:
+        - asset: lib/fonts/Phosphor-Fill.ttf
+    - family: PhosphorBold
+      fonts:
+        - asset: lib/fonts/Phosphor-Bold.ttf

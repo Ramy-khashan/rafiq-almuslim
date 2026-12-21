@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../config/routing/app_router_keys.dart';
@@ -63,8 +64,8 @@ class RamadanScreen extends StatelessWidget {
                 SizedBox(height: 14.height),
                 _InfoCard(
                   text:
-                      'التراويح والتحديات بتشتغل أول يوم في رمضان إن شاء الله. '
-                      'ابدأ من دلوقتي بورد يومي عشان تكون جاهز.',
+                      'تبدأ التراويح والتحديات في أول يوم من رمضان إن شاء الله. '
+                      'ابدأ من الآن بورد يومي لتكون مستعدًا.',
                 ),
               ] else ...[
                 SizedBox(height: 14.height),
@@ -79,7 +80,7 @@ class RamadanScreen extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: () =>
                         RouterHandler.navigate(context, AppRouterKeys.wird),
-                    icon: const Icon(Icons.menu_book_rounded),
+                    icon: const Icon(PhosphorIconsFill.books),
                     label: const Text('افتح وردي اليومي'),
                   ),
                 ),
@@ -209,7 +210,7 @@ class _TonightCard extends StatelessWidget {
                       backgroundColor: AppColors.primary,
                       minimumSize: Size.fromHeight(46.radius),
                     ),
-                    icon: const Icon(Icons.menu_book_rounded),
+                    icon: const Icon(PhosphorIconsFill.books),
                     label: const Text('اقرأ الجزء'),
                   ),
                 ),
@@ -220,7 +221,7 @@ class _TonightCard extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       minimumSize: Size.fromHeight(46.radius),
                     ),
-                    icon: const Icon(Icons.headphones_rounded),
+                    icon: const Icon(PhosphorIconsRegular.headphones),
                     label: const Text('استمع'),
                   ),
                 ),
@@ -230,7 +231,7 @@ class _TonightCard extends StatelessWidget {
             Text(
               prayed > 0
                   ? 'صلّيت ${_n(prayed)} ركعة، تقبّل الله ✓'
-                  : 'صلّيت التراويح الليلة؟ اختار عدد الركعات:',
+                  : 'هل صلّيت التراويح الليلة؟ اختر عدد الركعات:',
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
                 fontWeight: FontWeight.w700,
@@ -277,7 +278,7 @@ class _TarawihReminderSwitchState extends State<_TarawihReminderSwitch> {
       contentPadding: EdgeInsets.zero,
       value: WorshipReminders.tarawihOn,
       activeThumbColor: AppColors.primary,
-      title: const Text('تذكير بالتراويح بعد العشاء بنص ساعة'),
+      title: const Text('تذكير بالتراويح بعد العشاء بنصف ساعة'),
       onChanged: (on) async {
         if (on) await NotificationService().requestPermissions();
         await WorshipReminders.setTarawihOn(on);
@@ -557,8 +558,8 @@ class _ChallengesCard extends StatelessWidget {
                   Chip(
                     avatar: Icon(
                       earned
-                          ? Icons.workspace_premium_rounded
-                          : Icons.lock_outline,
+                          ? PhosphorIconsRegular.medal
+                          : PhosphorIconsRegular.lock,
                       size: 18.radius,
                       color: earned ? AppColors.secondaryDark : palette.textSub,
                     ),

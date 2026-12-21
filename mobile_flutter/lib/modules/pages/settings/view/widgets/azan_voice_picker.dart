@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:azan_alarm/azan_alarm.dart';
 import 'package:flutter/material.dart';
@@ -162,7 +163,7 @@ class _AzanVoicePickerState extends State<_AzanVoicePicker> {
                 children: [
                   if (widget.fajr)
                     _VoiceRow(
-                      title: 'نفس أذان باقي الصلوات',
+                      title: 'أذان باقي الصلوات نفسه',
                       subtitle: 'يستخدم صوت المؤذن المختار',
                       selected: _selected.isEmpty,
                       onTap: () => _choose(''),
@@ -176,7 +177,7 @@ class _AzanVoicePickerState extends State<_AzanVoicePicker> {
                           ? 'مدمج في التطبيق'
                           : _voices.isReady(v)
                           ? 'محمّل على الجهاز'
-                          : 'يحتاج تحميل (١–٤ م.ب)',
+                          : 'يحتاج إلى تحميل (١–٤ م.ب)',
                       selected: _selected == v.id,
                       progress: _voices.progressOf(v),
                       ready: _voices.isReady(v),
@@ -240,7 +241,7 @@ class _VoiceRow extends StatelessWidget {
       );
     } else if (!ready) {
       trailing = Icon(
-        Icons.download_rounded,
+        PhosphorIconsRegular.downloadSimple,
         color: AppColors.primary,
         size: 24.radius,
       );
@@ -249,7 +250,7 @@ class _VoiceRow extends StatelessWidget {
         tooltip: playing ? 'إيقاف' : 'استماع',
         onPressed: onPreview,
         icon: Icon(
-          playing ? Icons.stop_circle_rounded : Icons.play_circle_rounded,
+          playing ? PhosphorIconsFill.stopCircle : PhosphorIconsFill.playCircle,
           color: AppColors.primary,
           size: 30.radius,
         ),
@@ -276,8 +277,8 @@ class _VoiceRow extends StatelessWidget {
         ),
         leading: Icon(
           selected
-              ? Icons.radio_button_checked_rounded
-              : Icons.radio_button_off_rounded,
+              ? PhosphorIconsFill.radioButton
+              : PhosphorIconsRegular.circle,
           color: selected ? AppColors.primary : palette.textSub,
         ),
         title: Text(

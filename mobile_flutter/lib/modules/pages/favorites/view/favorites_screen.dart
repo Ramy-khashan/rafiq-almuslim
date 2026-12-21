@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/services.dart';
 
 import '../../../../config/routing/app_router_keys.dart';
@@ -148,13 +149,13 @@ class _Empty extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.favorite_border_rounded,
+              PhosphorIconsRegular.heart,
               size: 64.radius,
               color: AppColors.secondary,
             ),
             SizedBox(height: 16.height),
             Text(
-              'لسه مفيش حاجة في المفضلة',
+              'لا يوجد شيء في المفضلة بعد',
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
                 fontSize: 20.fontSize,
@@ -164,8 +165,8 @@ class _Empty extends StatelessWidget {
             ),
             SizedBox(height: 8.height),
             Text(
-              'اضغط على ♡ جنب أي آية أو سورة أو حديث أو ذكر أو تفسير '
-              'علشان تحفظه هنا وترجعله بسهولة.',
+              'اضغط على ♡ بجانب أي آية أو سورة أو حديث أو ذكر أو تفسير '
+              'لتحفظه هنا وتعود إليه بسهولة.',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
@@ -247,7 +248,7 @@ class _FavoriteCardState extends State<_FavoriteCard> {
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: const Text('اتشالت من المفضلة'),
+          content: const Text('أُزيلت من المفضلة'),
           action: SnackBarAction(
             label: 'تراجع',
             onPressed: () => Favorites.toggle(f),
@@ -367,7 +368,7 @@ class _FavoriteCardState extends State<_FavoriteCard> {
                       tooltip: 'افتح',
                       onPressed: _open,
                       icon: Icon(
-                        Icons.open_in_new_rounded,
+                        PhosphorIconsRegular.arrowSquareOut,
                         color: palette.primary,
                       ),
                     ),
@@ -384,18 +385,18 @@ class _FavoriteCardState extends State<_FavoriteCard> {
                         ),
                       );
                     },
-                    icon: Icon(Icons.copy_rounded, color: palette.primary),
+                    icon: Icon(PhosphorIconsRegular.copy, color: palette.primary),
                   ),
                   IconButton(
                     tooltip: 'مشاركة',
                     onPressed: () => showShareSheet(context, _share),
-                    icon: Icon(Icons.share_rounded, color: palette.primary),
+                    icon: Icon(PhosphorIconsRegular.shareNetwork, color: palette.primary),
                   ),
                   IconButton(
                     tooltip: 'إزالة من المفضلة',
                     onPressed: _remove,
                     icon: const Icon(
-                      Icons.favorite_rounded,
+                      PhosphorIconsFill.heart,
                       color: AppColors.secondary,
                     ),
                   ),

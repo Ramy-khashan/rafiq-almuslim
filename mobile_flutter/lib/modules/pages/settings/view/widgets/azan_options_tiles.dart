@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:azan_alarm/azan_alarm.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,7 @@ class AzanVoiceTiles extends StatelessWidget {
           children: [
             const SettingsDivider(),
             NavigationTile(
-              icon: Icons.record_voice_over_rounded,
+              icon: PhosphorIconsRegular.userSound,
               iconColor: const Color(0xFF0EA5E9),
               title: 'صوت المؤذن',
               subtitle: AzanVoices.byId(s.azanVoice).name,
@@ -45,11 +46,11 @@ class AzanVoiceTiles extends StatelessWidget {
             ),
             const SettingsDivider(),
             NavigationTile(
-              icon: Icons.nightlight_round,
+              icon: PhosphorIconsFill.moonStars,
               iconColor: const Color(0xFF8B5CF6),
               title: 'أذان الفجر',
               subtitle: s.fajrVoice.isEmpty
-                  ? 'نفس أذان باقي الصلوات'
+                  ? 'أذان باقي الصلوات نفسه'
                   : AzanVoices.byId(s.fajrVoice).name,
               enabled: on,
               onTap: () => showAzanVoicePicker(context, fajr: true),
@@ -111,10 +112,10 @@ class _VolumeTileState extends State<_VolumeTile> {
     final pct = convertToArabic((v * 100).round().toString());
     return SettingsTile(
       icon: v < 0.34
-          ? Icons.volume_mute_rounded
+          ? PhosphorIconsRegular.speakerX
           : v < 0.67
-          ? Icons.volume_down_rounded
-          : Icons.volume_up_rounded,
+          ? PhosphorIconsRegular.speakerLow
+          : PhosphorIconsRegular.speakerHigh,
       iconColor: AppColors.primary,
       title: 'مستوى صوت الأذان ($pct٪)',
       subtitle: 'لا يغيّر صوت الهاتف إلا أثناء الأذان',
@@ -123,7 +124,7 @@ class _VolumeTileState extends State<_VolumeTile> {
         tooltip: _testing ? 'إيقاف التجربة' : 'تجربة الصوت',
         onPressed: widget.enabled ? _test : null,
         icon: Icon(
-          _testing ? Icons.stop_circle_rounded : Icons.play_circle_rounded,
+          _testing ? PhosphorIconsFill.stopCircle : PhosphorIconsFill.playCircle,
           color: AppColors.primary,
           size: 30.radius,
         ),
@@ -170,7 +171,7 @@ class PreAlertTiles extends StatelessWidget {
         return SettingsCard(
           children: [
             ToggleTile(
-              icon: Icons.notifications_active_rounded,
+              icon: PhosphorIconsFill.bellRinging,
               iconColor: AppColors.secondaryDark,
               title: 'تنبيه قبل الصلاة',
               subtitle: s.preAlert
@@ -279,7 +280,7 @@ class _PreVoiceTileState extends State<_PreVoiceTile> {
     return Column(
       children: [
         SettingsTile(
-          icon: Icons.campaign_rounded,
+          icon: PhosphorIconsRegular.megaphone,
           iconColor: const Color(0xFF0EA5E9),
           title: 'تنبيه صوتي',
           subtitle: missing
@@ -292,7 +293,7 @@ class _PreVoiceTileState extends State<_PreVoiceTile> {
                 tooltip: 'تجربة',
                 onPressed: s.preVoice ? _test : null,
                 icon: Icon(
-                  Icons.play_circle_rounded,
+                  PhosphorIconsFill.playCircle,
                   color: AppColors.primary,
                   size: 28.radius,
                 ),

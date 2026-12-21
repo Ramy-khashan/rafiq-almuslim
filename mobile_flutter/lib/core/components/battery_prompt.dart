@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 
@@ -39,7 +40,7 @@ class BatteryPrompt {
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        icon: const Icon(Icons.battery_alert_rounded, size: 32),
+        icon: const Icon(PhosphorIconsRegular.batteryWarning, size: 32),
         title: const Text('ضمان وصول تنبيهات الصلاة'),
         content: Text(
           restricted

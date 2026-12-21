@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -146,7 +147,7 @@ class _HadithSearchScreenState extends State<HadithSearchScreen> {
                       ),
                     );
                   },
-                  icon: const Icon(Icons.copy_rounded),
+                  icon: const Icon(PhosphorIconsRegular.copy),
                   label: const Text('نسخ'),
                 ),
                 SizedBox(width: 12.width),
@@ -162,7 +163,7 @@ class _HadithSearchScreenState extends State<HadithSearchScreen> {
                       number: h.number,
                     ),
                   ),
-                  icon: const Icon(Icons.share_rounded),
+                  icon: const Icon(PhosphorIconsRegular.shareNetwork),
                   label: const Text('مشاركة'),
                 ),
               ],
@@ -244,7 +245,7 @@ class _HadithSearchScreenState extends State<HadithSearchScreen> {
     final palette = context.palette;
     if (noData) {
       return const SearchMessage(
-        icon: Icons.cloud_download_outlined,
+        icon: PhosphorIconsRegular.cloudArrowDown,
         title: 'لا توجد أحاديث محفوظة للبحث فيها',
         subtitle:
             'حمّل كتب الحديث من «التنزيلات» للبحث فيها كاملة، أو اقرأ صفحات منها أولًا.',
@@ -252,7 +253,7 @@ class _HadithSearchScreenState extends State<HadithSearchScreen> {
     }
     if (_query.isEmpty) {
       return const SearchMessage(
-        icon: Icons.manage_search_rounded,
+        icon: PhosphorIconsRegular.listMagnifyingGlass,
         title: 'ابحث بكلمة أو أكثر',
         subtitle:
             'البحث لا يتأثر بالتشكيل. يشمل الكتب المحمّلة كاملة والصفحات التي قرأتها من غيرها.',
@@ -262,7 +263,7 @@ class _HadithSearchScreenState extends State<HadithSearchScreen> {
       return _searching
           ? const Center(child: CircularProgressIndicator())
           : const SearchMessage(
-              icon: Icons.search_off_rounded,
+              icon: PhosphorIconsRegular.magnifyingGlassMinus,
               title: 'لا توجد نتائج',
               subtitle: 'جرّب كلمة أخرى أو حمّل باقي الكتب من التنزيلات.',
             );

@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 
@@ -41,7 +42,7 @@ class ShareIconButton extends StatelessWidget {
       tooltip: 'مشاركة',
       onPressed: onPressed,
       icon: Icon(
-        Icons.share_rounded,
+        PhosphorIconsRegular.shareNetwork,
         size: 22.radius,
         color: color ?? AppColors.primary,
       ),
@@ -142,7 +143,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                                 color: Colors.white,
                               ),
                             )
-                          : const Icon(Icons.image_outlined),
+                          : const Icon(PhosphorIconsRegular.image),
                       label: const Text(
                         'مشاركة كصورة',
                         style: TextStyle(fontFamily: AppFonts.kitab),
@@ -165,7 +166,7 @@ class _ShareSheetState extends State<_ShareSheet> {
                           : () => _run(
                               () => ShareService.shareText(btn, widget.content),
                             ),
-                      icon: const Icon(Icons.text_fields_rounded),
+                      icon: const Icon(PhosphorIconsRegular.textAa),
                       label: const Text(
                         'كنص',
                         style: TextStyle(fontFamily: AppFonts.kitab),
@@ -252,7 +253,7 @@ class _ThemePicker extends StatelessWidget {
                     ),
                     child: t == selected
                         ? Icon(
-                            Icons.check_rounded,
+                            PhosphorIconsBold.check,
                             size: 18.radius,
                             color: t.accent,
                           )

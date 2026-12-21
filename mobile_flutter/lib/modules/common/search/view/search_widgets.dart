@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/models/color_model.dart';
 import '../../../../core/utils/constant/app_colors.dart';
@@ -39,7 +40,7 @@ class SearchEntryCard extends StatelessWidget {
             child: Row(
               children: [
                 Icon(
-                  Icons.search_rounded,
+                  PhosphorIconsRegular.magnifyingGlass,
                   color: AppColors.primary,
                   size: 22.radius,
                 ),
@@ -94,7 +95,7 @@ class SearchField extends StatelessWidget {
               ? const SizedBox.shrink()
               : IconButton(
                   tooltip: 'مسح',
-                  icon: const Icon(Icons.close_rounded),
+                  icon: const Icon(PhosphorIconsRegular.x),
                   onPressed: () {
                     controller.clear();
                     onChanged('');

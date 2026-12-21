@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
@@ -168,7 +169,7 @@ class _JuzListenSheetState extends State<_JuzListenSheet> {
           ),
           SizedBox(height: 6.height),
           Text(
-            _loading ? 'جاري التحضير…' : (_error ?? _label(_index)),
+            _loading ? 'جارٍ التحضير…' : (_error ?? _label(_index)),
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppFonts.kitab,
@@ -190,7 +191,7 @@ class _JuzListenSheetState extends State<_JuzListenSheet> {
               IconButton.filledTonal(
                 tooltip: 'الآية السابقة',
                 onPressed: p?.seekToPrevious,
-                icon: const Icon(Icons.skip_next_rounded),
+                icon: const Icon(PhosphorIconsFill.skipForward),
               ),
               SizedBox(width: 18.width),
               SizedBox.square(
@@ -206,10 +207,10 @@ class _JuzListenSheetState extends State<_JuzListenSheet> {
                       : (_playing ? p.pause : p.play),
                   icon: Icon(
                     _error != null
-                        ? Icons.refresh_rounded
+                        ? PhosphorIconsRegular.arrowClockwise
                         : _playing
-                        ? Icons.pause_rounded
-                        : Icons.play_arrow_rounded,
+                        ? PhosphorIconsFill.pause
+                        : PhosphorIconsFill.play,
                     size: 34.radius,
                   ),
                 ),
@@ -218,7 +219,7 @@ class _JuzListenSheetState extends State<_JuzListenSheet> {
               IconButton.filledTonal(
                 tooltip: 'الآية التالية',
                 onPressed: p?.seekToNext,
-                icon: const Icon(Icons.skip_previous_rounded),
+                icon: const Icon(PhosphorIconsFill.skipBack),
               ),
             ],
           ),

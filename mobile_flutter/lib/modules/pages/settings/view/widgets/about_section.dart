@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/services/share/share_service.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
@@ -36,14 +37,14 @@ class _AboutSectionState extends State<AboutSection> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsGroupHeader(
-          icon: Icons.info_outline_rounded,
+          icon: PhosphorIconsRegular.info,
           title: 'حول التطبيق',
         ),
         SizedBox(height: 8.height),
         SettingsCard(
           children: [
             SettingsTile(
-              icon: Icons.menu_book_rounded,
+              icon: PhosphorIconsFill.books,
               iconColor: AppColors.primary,
               title: AppString.appTitle,
               subtitle: 'القرآن الكريم والسنة النبوية',
@@ -51,7 +52,7 @@ class _AboutSectionState extends State<AboutSection> {
             ),
             const SettingsDivider(),
             const SettingsTile(
-              icon: Icons.chrome_reader_mode_rounded,
+              icon: PhosphorIconsFill.bookOpenText,
               iconColor: AppColors.primary,
               title: 'مصادر المحتوى',
               subtitle:
@@ -60,7 +61,7 @@ class _AboutSectionState extends State<AboutSection> {
             const SettingsDivider(),
             Builder(
               builder: (tile) => SettingsTile(
-                icon: Icons.share_rounded,
+                icon: PhosphorIconsRegular.shareNetwork,
                 iconColor: AppColors.secondaryDark,
                 title: 'شارك التطبيق',
                 subtitle: 'الدال على الخير كفاعله',

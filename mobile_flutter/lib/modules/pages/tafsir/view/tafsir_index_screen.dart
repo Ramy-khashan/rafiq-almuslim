@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../config/routing/app_router_keys.dart';
 import '../../../../core/components/collapsing_header.dart';
@@ -49,13 +50,13 @@ class _TafsirIndexScreenState extends State<TafsirIndexScreen> {
         slivers: [
           CollapsingHeader(
             title: 'التفسير',
-            icon: Icons.chrome_reader_mode_outlined,
+            icon: PhosphorIconsRegular.bookOpenText,
             expandedHeight: 130,
             leading: IconButton(
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               onPressed: () => RouterHandler.pop(context),
               icon: const Icon(
-                Icons.arrow_back_ios_new_rounded,
+                PhosphorIconsRegular.caretLeft,
                 color: Colors.white,
               ),
             ),
@@ -169,8 +170,8 @@ class _BookOption extends StatelessWidget {
               children: [
                 Icon(
                   selected
-                      ? Icons.radio_button_checked_rounded
-                      : Icons.radio_button_off_rounded,
+                      ? PhosphorIconsFill.radioButton
+                      : PhosphorIconsRegular.circle,
                   color: selected ? AppColors.primary : palette.textSub,
                 ),
                 SizedBox(width: 12.width),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,35 +32,35 @@ class _PrayerTileData {
 const _prayerTiles = [
   _PrayerTileData(
     PrayerKind.fajr,
-    Icons.nightlight_round,
+    PhosphorIconsFill.moonStars,
     Color(0xFF8B5CF6),
     'صلاة الفجر',
     'تنبيه عند دخول وقت الفجر',
   ),
   _PrayerTileData(
     PrayerKind.dhuhr,
-    Icons.wb_sunny_rounded,
+    PhosphorIconsFill.sun,
     Color(0xFFEF9A2A),
     'صلاة الظهر',
     'تنبيه عند دخول وقت الظهر',
   ),
   _PrayerTileData(
     PrayerKind.asr,
-    Icons.wb_cloudy_outlined,
+    PhosphorIconsRegular.cloud,
     Color(0xFF0EA5E9),
     'صلاة العصر',
     'تنبيه عند دخول وقت العصر',
   ),
   _PrayerTileData(
     PrayerKind.maghrib,
-    Icons.nights_stay_outlined,
+    PhosphorIconsRegular.cloudMoon,
     Color(0xFFFF7043),
     'صلاة المغرب',
     'تنبيه عند دخول وقت المغرب',
   ),
   _PrayerTileData(
     PrayerKind.isha,
-    Icons.dark_mode_outlined,
+    PhosphorIconsRegular.moon,
     Color(0xFF5C6BC0),
     'صلاة العشاء',
     'تنبيه عند دخول وقت العشاء',
@@ -76,7 +77,7 @@ class PrayerSettingsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const SettingsGroupHeader(
-              icon: Icons.mosque_outlined,
+              icon: PhosphorIconsRegular.mosque,
               title: 'تنبيهات مواقيت الصلاة',
             )
             .animate(delay: 140.ms)
@@ -103,7 +104,7 @@ class PrayerSettingsSection extends StatelessWidget {
                 BlocSelector<SettingsCubit, SettingsState, (bool, bool)>(
                   selector: (s) => (s.azanSound, !s.busy),
                   builder: (context, v) => ToggleTile(
-                    icon: Icons.volume_up_rounded,
+                    icon: PhosphorIconsRegular.speakerHigh,
                     iconColor: AppColors.primary,
                     title: 'صوت الأذان',
                     subtitle: v.$1
@@ -148,8 +149,8 @@ class _LocationHint extends StatelessWidget {
             children: [
               Icon(
                 cairo
-                    ? Icons.location_off_outlined
-                    : Icons.info_outline_rounded,
+                    ? PhosphorIconsRegular.gpsSlash
+                    : PhosphorIconsRegular.info,
                 size: 14.radius,
                 color: color,
               ),

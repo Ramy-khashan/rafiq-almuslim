@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:hijri/hijri_calendar.dart';
 
@@ -40,23 +41,23 @@ class WorshipSettingsSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SettingsGroupHeader(
-              icon: Icons.auto_stories_outlined,
+              icon: PhosphorIconsRegular.bookOpen,
               title: 'الورد ورمضان',
             ),
             SizedBox(height: 8.height),
             SettingsCard(
               children: [
                 SettingsTile(
-                  icon: Icons.menu_book_rounded,
+                  icon: PhosphorIconsFill.books,
                   iconColor: AppColors.primary,
                   title: 'وردي اليومي',
-                  subtitle: 'مقدار الورد، الختمة، وتذكير الصبح وبالليل',
+                  subtitle: 'مقدار الورد، والختمة، والتذكير صباحًا ومساءً',
                   onTap: () =>
                       RouterHandler.navigate(context, AppRouterKeys.wird),
                 ),
                 const SettingsDivider(),
                 SettingsTile(
-                  icon: Icons.nightlight_round,
+                  icon: PhosphorIconsFill.moonStars,
                   iconColor: AppColors.secondaryDark,
                   title: 'رمضان',
                   subtitle: 'التراويح، ختمة رمضان، والتحديات اليومية',
@@ -65,7 +66,7 @@ class WorshipSettingsSection extends StatelessWidget {
                 ),
                 const SettingsDivider(),
                 SettingsTile(
-                  icon: Icons.celebration_rounded,
+                  icon: PhosphorIconsRegular.confetti,
                   iconColor: AppColors.secondaryDark,
                   title: 'المناسبات والأعياد',
                   subtitle:
@@ -79,12 +80,12 @@ class WorshipSettingsSection extends StatelessWidget {
                 ],
                 const SettingsDivider(),
                 SettingsTile(
-                  icon: Icons.calendar_month_rounded,
+                  icon: PhosphorIconsRegular.calendarBlank,
                   iconColor: AppColors.primary,
                   title: 'تعديل التاريخ الهجري',
                   subtitle:
                       '$date${adjust == 0 ? '' : ' (${adjust > 0 ? '+' : '-'}${_n(adjust.abs())} يوم)'}\n'
-                      'لو بداية رمضان أو الشهر عندك مختلفة بيوم',
+                      'إذا اختلفت بداية رمضان أو الشهر في بلدك بيوم',
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -93,14 +94,14 @@ class WorshipSettingsSection extends StatelessWidget {
                         onPressed: adjust <= -2
                             ? null
                             : () => _setAdjust(adjust - 1),
-                        icon: const Icon(Icons.remove_circle_outline),
+                        icon: const Icon(PhosphorIconsRegular.minusCircle),
                       ),
                       IconButton(
                         tooltip: 'يوم أكثر',
                         onPressed: adjust >= 2
                             ? null
                             : () => _setAdjust(adjust + 1),
-                        icon: const Icon(Icons.add_circle_outline),
+                        icon: const Icon(PhosphorIconsRegular.plusCircle),
                       ),
                     ],
                   ),
@@ -133,13 +134,13 @@ class _SeasonalIconTileState extends State<_SeasonalIconTile> {
       value: SeasonalIcon.enabled,
       activeThumbColor: AppColors.secondaryDark,
       secondary: const SettingsIconBadge(
-        icon: Icons.app_shortcut_rounded,
+        icon: PhosphorIconsRegular.appWindow,
         color: AppColors.secondaryDark,
       ),
       title: const Text('أيقونة رمضان'),
       subtitle: const Text(
-        'أيقونة التطبيق تلبس فوانيس في رمضان. بعض الموبايلات بتشيل '
-        'اختصار التطبيق من الشاشة الرئيسية لما الأيقونة تتغيّر، فتضيفه تاني من قائمة التطبيقات.',
+        'تتزيّن أيقونة التطبيق بالفوانيس في رمضان. تُزيل بعض الهواتف '
+        'اختصار التطبيق من الشاشة الرئيسية عند تغيّر الأيقونة، فأضِفه مجددًا من قائمة التطبيقات.',
       ),
       onChanged: (v) async {
         await SeasonalIcon.setEnabled(v);
@@ -203,17 +204,17 @@ class _DeveloperCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SettingsGroupHeader(
-            icon: Icons.developer_mode_rounded,
+            icon: PhosphorIconsRegular.code,
             title: 'خيارات المطوّر',
           ),
           SizedBox(height: 8.height),
           SettingsCard(
             children: [
               ListTile(
-                leading: const Icon(Icons.nightlight_round),
+                leading: const Icon(PhosphorIconsFill.moonStars),
                 title: const Text('معاينة مناسبة'),
                 subtitle: const Text(
-                  'يشغّل شكل المناسبة (رمضان، العيد، عرفة…) كأنها النهارده',
+                  'يعرض شكل المناسبة (رمضان، العيد، عرفة…) كأنها اليوم',
                 ),
                 trailing: DropdownButton<String>(
                   value: RamadanCalendar.previewOccasion,
@@ -254,10 +255,10 @@ class _DeveloperCard extends StatelessWidget {
               ],
               const SettingsDivider(),
               SettingsTile(
-                icon: Icons.notifications_active_outlined,
+                icon: PhosphorIconsRegular.bellRinging,
                 iconColor: AppColors.primary,
                 title: 'إشعار ورد تجريبي',
-                subtitle: 'يظهر دلوقتي، ولمسه يفتح شاشة الورد',
+                subtitle: 'يظهر الآن، ولمسه يفتح شاشة الورد',
                 onTap: () async {
                   final (a, b) = KhatmaService.instance.nextRange;
                   await svc.requestPermissions();
@@ -273,10 +274,10 @@ class _DeveloperCard extends StatelessWidget {
               ),
               const SettingsDivider(),
               SettingsTile(
-                icon: Icons.nightlight_outlined,
+                icon: PhosphorIconsRegular.moonStars,
                 iconColor: AppColors.secondaryDark,
                 title: 'إشعار تراويح تجريبي',
-                subtitle: 'يظهر دلوقتي، ولمسه يفتح شاشة رمضان',
+                subtitle: 'يظهر الآن، ولمسه يفتح شاشة رمضان',
                 onTap: () async {
                   await svc.requestPermissions();
                   await svc.showNow(
@@ -292,11 +293,11 @@ class _DeveloperCard extends StatelessWidget {
               const SettingsDivider(),
               if (SeasonalIcon.supported) ...[
                 SettingsTile(
-                  icon: Icons.app_shortcut_rounded,
+                  icon: PhosphorIconsRegular.appWindow,
                   iconColor: AppColors.secondaryDark,
                   title: 'طبّق أيقونة التطبيق الآن',
                   subtitle:
-                      'حسب «أيقونة رمضان» والمعاينة، وارجع للشاشة الرئيسية للموبايل تشوفها',
+                      'وفق «أيقونة رمضان» والمعاينة، ثم ارجع إلى الشاشة الرئيسية للهاتف لتراها',
                   onTap: () async {
                     await SeasonalIcon.sync();
                     if (context.mounted) {
@@ -310,10 +311,10 @@ class _DeveloperCard extends StatelessWidget {
                 const SettingsDivider(),
               ],
               SettingsTile(
-                icon: Icons.restart_alt_rounded,
+                icon: PhosphorIconsRegular.arrowCounterClockwise,
                 iconColor: AppColors.error,
                 title: 'مسح بيانات رمضان والورد',
-                subtitle: 'الختمات والتراويح والتحديات (للتجربة من الأول)',
+                subtitle: 'الختمات والتراويح والتحديات (للتجربة من البداية)',
                 onTap: () async {
                   final year = RamadanCalendar.year();
                   await PreferenceUtils.remove(StorageKey.khatma);
@@ -325,13 +326,13 @@ class _DeveloperCard extends StatelessWidget {
                   KhatmaService.instance.reload();
                   TarawihTracker.instance.revision.value++;
                   RamadanChallenges.instance.revision.value++;
-                  if (context.mounted) _toast(context, 'اتمسحت البيانات');
+                  if (context.mounted) _toast(context, 'تم مسح البيانات');
                 },
               ),
               if (!kDebugMode) ...[
                 const SettingsDivider(),
                 SettingsTile(
-                  icon: Icons.visibility_off_outlined,
+                  icon: PhosphorIconsRegular.eyeSlash,
                   iconColor: AppColors.primary,
                   title: 'إخفاء خيارات المطوّر',
                   subtitle: 'وإيقاف معاينة رمضان',

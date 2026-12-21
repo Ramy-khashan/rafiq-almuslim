@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -38,7 +39,7 @@ class SettingsScreen extends StatelessWidget {
             slivers: [
               const CollapsingHeader(
                 title: 'الإعدادات',
-                icon: Icons.settings_rounded,
+                icon: PhosphorIconsFill.gear,
                 expandedHeight: 130,
               ),
               SliverPadding(
@@ -59,7 +60,7 @@ class SettingsScreen extends StatelessWidget {
 
                     if (kDebugMode) ...[
                       const SettingsGroupHeader(
-                        icon: Icons.health_and_safety_outlined,
+                        icon: PhosphorIconsRegular.shieldCheck,
                         title: 'حالة التنبيهات',
                       ),
                       SizedBox(height: 8.height),

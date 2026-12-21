@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../config/routing/app_router_keys.dart';
 import '../models/download_models.dart';
@@ -54,8 +55,8 @@ class DownloadBanner extends StatelessWidget {
                       children: [
                         Icon(
                           failed
-                              ? Icons.cloud_off_rounded
-                              : Icons.cloud_download_rounded,
+                              ? PhosphorIconsRegular.cloudSlash
+                              : PhosphorIconsFill.cloudArrowDown,
                           color: failed ? AppColors.error : AppColors.primary,
                           size: 24.radius,
                         ),

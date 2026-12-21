@@ -86,7 +86,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             child: TextButton(
               onPressed: _navigateHome,
               child: Text(
-                'تخطي',
+                'تخطَّ',
                 style:
                     AppTextStyles.titleSmall(
                       context,

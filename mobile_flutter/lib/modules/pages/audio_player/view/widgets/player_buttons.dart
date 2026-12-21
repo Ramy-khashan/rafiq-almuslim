@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../../core/models/audio_models.dart';
@@ -87,14 +88,14 @@ class MainPlayButton extends StatelessWidget {
         ButtonState.paused => IconButton(
           tooltip: 'تشغيل',
           onPressed: onPlay,
-          icon: const Icon(Icons.play_arrow_rounded),
+          icon: const Icon(PhosphorIconsFill.play),
           iconSize: 36.radius,
           color: Colors.white,
         ),
         ButtonState.playing => IconButton(
           tooltip: 'إيقاف مؤقت',
           onPressed: onPause,
-          icon: const Icon(Icons.pause_rounded),
+          icon: const Icon(PhosphorIconsFill.pause),
           iconSize: 36.radius,
           color: Colors.white,
         ),

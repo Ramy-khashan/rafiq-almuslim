@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../config/routing/app_router_keys.dart';
 import '../../../../../core/models/color_model.dart';
@@ -81,8 +82,8 @@ class WirdHomeCard extends StatelessWidget {
                               ),
                               Icon(
                                 done
-                                    ? Icons.check_rounded
-                                    : Icons.auto_stories_rounded,
+                                    ? PhosphorIconsBold.check
+                                    : PhosphorIconsFill.bookOpen,
                                 color: done
                                     ? AppColors.secondaryDark
                                     : AppColors.primary,
@@ -121,7 +122,7 @@ class WirdHomeCard extends StatelessWidget {
                           ),
                         ),
                         Icon(
-                          Icons.arrow_forward_ios_rounded,
+                          PhosphorIconsRegular.caretRight,
                           size: 16.radius,
                           color: palette.textSub,
                         ),
@@ -155,8 +156,8 @@ class WirdHomeCard extends StatelessWidget {
                           Expanded(
                             child: Text(
                               next!.$1 == Occasion.ramadan
-                                  ? 'باقي ${_n(soon)} ${soon <= 10 ? 'أيام' : 'يوم'} على رمضان، جهّز وردك من دلوقتي'
-                                  : 'باقي ${_n(soon)} ${soon <= 10 ? 'أيام' : 'يوم'} على ${next.$1.label}',
+                                  ? 'بقي ${_n(soon)} ${soon <= 10 ? 'أيام' : 'يومًا'} على رمضان، جهّز وردك من الآن'
+                                  : 'بقي ${_n(soon)} ${soon <= 10 ? 'أيام' : 'يومًا'} على ${next.$1.label}',
                               style: TextStyle(
                                 fontFamily: AppFonts.kitab,
                                 fontSize: 15.fontSize,

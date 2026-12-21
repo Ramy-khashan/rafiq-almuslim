@@ -28,6 +28,9 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
+  # Vendored: the pub.dev release does not build on Flutter 3.44 (IconData is final).
+  phosphor_flutter:
+    path: packages/phosphor_flutter
   adhan_dart: ^2.0.1
   azan_alarm:
     path: packages/azan_alarm

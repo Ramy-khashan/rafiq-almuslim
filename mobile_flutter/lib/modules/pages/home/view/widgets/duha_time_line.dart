@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 
 import '../../../../../core/services/prayer/prayer_scheduler.dart';
@@ -63,7 +64,7 @@ class _DuhaTimeLineState extends State<DuhaTimeLine> {
       child: Row(
         children: [
           Icon(
-            Icons.wb_sunny_outlined,
+            PhosphorIconsRegular.sun,
             size: 15.radius,
             color: AppColors.secondaryLight,
           ),

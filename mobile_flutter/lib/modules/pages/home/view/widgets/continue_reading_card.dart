@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../config/routing/app_router_keys.dart';
 import '../../../../../core/data/surah_head_data.dart';
@@ -71,7 +72,7 @@ class _ContinueReadingCardState extends State<ContinueReadingCard>
                     2.height,
                   ),
                   child: Text(
-                    'كمّل من حيث توقفت',
+                    'تابع من حيث توقفت',
                     style: AppTextStyles.titleLarge(
                       context,
                       color: palette.text,
@@ -88,7 +89,7 @@ class _ContinueReadingCardState extends State<ContinueReadingCard>
                           : list[MushafReaderArgs.atPage(list, page).index]
                                 .arabicName;
                       return _Row(
-                        icon: Icons.menu_book_rounded,
+                        icon: PhosphorIconsFill.books,
                         label: 'المصحف',
                         detail: [
                           if (surah.isNotEmpty) surahTitle(surah),
@@ -101,7 +102,7 @@ class _ContinueReadingCardState extends State<ContinueReadingCard>
                   ),
                 if (learn != null)
                   _Row(
-                    icon: Icons.chrome_reader_mode_rounded,
+                    icon: PhosphorIconsFill.bookOpenText,
                     label: ReadingMode.learn.label,
                     detail: [
                       surahTitle(_surahName(learn.surah)),
@@ -120,7 +121,7 @@ class _ContinueReadingCardState extends State<ContinueReadingCard>
                   ),
                 if (tafsir != null)
                   _Row(
-                    icon: Icons.auto_stories_rounded,
+                    icon: PhosphorIconsFill.bookOpen,
                     label: ReadingMode.tafsir.label,
                     detail: [
                       TafsirBooks.byId(tafsir.bookId).name,
@@ -204,7 +205,7 @@ class _Row extends StatelessWidget {
               ),
             ),
             Icon(
-              Icons.arrow_forward_ios_rounded,
+              PhosphorIconsRegular.caretRight,
               size: 16.radius,
               color: palette.textSub,
             ),

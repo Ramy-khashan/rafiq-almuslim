@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:intl/intl.dart' as intl;
 
 import '../../../../../core/components/foreground_ticker.dart';
@@ -62,7 +63,7 @@ class _NextPrayerCountdownState extends State<NextPrayerCountdown>
       child: Row(
         children: [
           Icon(
-            Icons.access_time_rounded,
+            PhosphorIconsRegular.clock,
             color: Colors.white70,
             size: 20.radius,
           ),

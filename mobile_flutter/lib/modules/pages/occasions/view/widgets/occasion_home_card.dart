@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../config/routing/app_router_keys.dart';
 import '../../../../../core/repository/package_handler/router_handler.dart';
@@ -41,7 +42,7 @@ class OccasionHomeCard extends StatelessWidget {
               foregroundColor: RamadanColors.night,
             ),
             icon: Icon(
-              o.isEid ? Icons.celebration_rounded : Icons.auto_awesome,
+              o.isEid ? PhosphorIconsRegular.confetti : PhosphorIconsFill.sparkle,
             ),
             label: Text(
               o.isEid ? 'صلاة العيد والتكبير والسنن' : 'سنن ${o.label}',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/components/error_retry_view.dart';
@@ -91,7 +92,7 @@ class _Preparing extends StatelessWidget {
             ),
             SizedBox(height: 18.height),
             Text(
-              'جاري تجهيز الآيات ${convertToArabic('$done')} من ${convertToArabic('$total')}',
+              'جارٍ تجهيز الآيات ${convertToArabic('$done')} من ${convertToArabic('$total')}',
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
                 fontSize: 17.fontSize,
@@ -100,7 +101,7 @@ class _Preparing extends StatelessWidget {
             ),
             SizedBox(height: 6.height),
             Text(
-              'بتتحمّل مرة واحدة وتشتغل بعد كده من غير إنترنت',
+              'تُحمَّل مرة واحدة، ثم تعمل بعد ذلك دون إنترنت',
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
@@ -228,7 +229,7 @@ class _Player extends StatelessWidget {
                 Text(
                   state.allMemorized(settings.ayahCount)
                       ? 'ما شاء الله! حفظت كل الآيات 🌟'
-                      : 'ما شاء الله! خلصت المقطع 🌟',
+                      : 'ما شاء الله! أتممت المقطع 🌟',
                   style: TextStyle(
                     fontFamily: AppFonts.kitab,
                     fontSize: 18.fontSize,
@@ -247,7 +248,7 @@ class _Player extends StatelessWidget {
                     onPressed: step.ayah > settings.from
                         ? () => cubit.skipAyah(-1)
                         : null,
-                    icon: const Icon(Icons.skip_next_rounded),
+                    icon: const Icon(PhosphorIconsFill.skipForward),
                   ),
                   SizedBox(width: 24.width),
                   SizedBox.square(
@@ -262,10 +263,10 @@ class _Player extends StatelessWidget {
                       onPressed: cubit.togglePlay,
                       icon: Icon(
                         state.playing
-                            ? Icons.pause_rounded
+                            ? PhosphorIconsFill.pause
                             : state.finished
-                            ? Icons.replay_rounded
-                            : Icons.play_arrow_rounded,
+                            ? PhosphorIconsRegular.arrowCounterClockwise
+                            : PhosphorIconsFill.play,
                       ),
                     ),
                   ),
@@ -276,7 +277,7 @@ class _Player extends StatelessWidget {
                     onPressed: step.ayah < settings.to
                         ? () => cubit.skipAyah(1)
                         : null,
-                    icon: const Icon(Icons.skip_previous_rounded),
+                    icon: const Icon(PhosphorIconsFill.skipBack),
                   ),
                 ],
               ),
@@ -293,13 +294,13 @@ class _Player extends StatelessWidget {
                             backgroundColor: AppColors.secondary,
                             foregroundColor: AppColors.primaryDark,
                           ),
-                          icon: const Icon(Icons.all_inclusive_rounded),
-                          label: const Text('وقّف التكرار المستمر'),
+                          icon: const Icon(PhosphorIconsRegular.infinity),
+                          label: const Text('أوقف التكرار المستمر'),
                         )
                       : OutlinedButton.icon(
                           onPressed: cubit.toggleLock,
-                          icon: const Icon(Icons.all_inclusive_rounded),
-                          label: const Text('كرّر الآية دي بلا حد'),
+                          icon: const Icon(PhosphorIconsRegular.infinity),
+                          label: const Text('كرّر هذه الآية بلا حد'),
                         ),
                   FilledButton.icon(
                     onPressed: cubit.markMemorized,
@@ -307,7 +308,7 @@ class _Player extends StatelessWidget {
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
                     ),
-                    icon: const Icon(Icons.check_circle_rounded),
+                    icon: const Icon(PhosphorIconsFill.checkCircle),
                     label: const Text('حفظتها، التالية'),
                   ),
                 ],

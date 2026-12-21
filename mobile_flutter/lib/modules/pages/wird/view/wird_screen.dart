@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../../config/routing/app_router_keys.dart';
@@ -219,7 +220,7 @@ class _ProgressCard extends StatelessWidget {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: Text(
-              'وصلت لصفحة ${_n(khatma.nextPage)} من ${_n(Mushaf.pages)}',
+              'وصلت إلى صفحة ${_n(khatma.nextPage)} من ${_n(Mushaf.pages)}',
               style: TextStyle(
                 fontFamily: AppFonts.kitab,
                 fontSize: 13.fontSize,
@@ -294,7 +295,7 @@ class _TodayCard extends StatelessWidget {
           SizedBox(height: 6.height),
           Text(
             done
-                ? 'تقبّل الله. لو حابب تزيد، ده الورد اللي بعده (اختياري):'
+                ? 'تقبّل الله. إن أردت الزيادة، فهذا الورد التالي (اختياري):'
                 : 'من صفحة ${_n(a)} إلى ${_n(b)} • ${_n(pages)} ${pages == 1 ? 'صفحة' : 'صفحات'}',
             style: TextStyle(
               fontFamily: AppFonts.kitab,
@@ -325,7 +326,7 @@ class _TodayCard extends StatelessWidget {
               backgroundColor: AppColors.primary,
               minimumSize: Size.fromHeight(50.radius),
             ),
-            icon: const Icon(Icons.menu_book_rounded),
+            icon: const Icon(PhosphorIconsFill.books),
             label: Text(
               done ? 'اقرأ وردًا إضافيًا' : 'اقرأ وردك',
               style: TextStyle(
@@ -342,7 +343,7 @@ class _TodayCard extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 minimumSize: Size.fromHeight(46.radius),
               ),
-              child: const Text('قرأته من مصحفي، علّم عليه'),
+              child: const Text('قرأته من مصحفي، سجّل إتمامه'),
             ),
           ],
         ],
@@ -401,7 +402,7 @@ class RamadanGoalCard extends StatelessWidget {
           SizedBox(height: 6.height),
           Text(
             goal == 0
-                ? 'حدد كام ختمة عاوز تختمها في رمضان، والتطبيق يحسبلك الورد اليومي.'
+                ? 'حدّد عدد الختمات التي تريد إتمامها في رمضان، وسيحسب التطبيق وردك اليومي.'
                 : 'قرأت ${_n(read)} من ${_n(target)} صفحة • ختمت ${_n(khatma.ramadanKhatmas)} من ${_n(goal)}',
             style: TextStyle(
               fontFamily: AppFonts.kitab,
@@ -423,7 +424,7 @@ class RamadanGoalCard extends StatelessWidget {
             if (khatma.ramadanDailyTarget > 0) ...[
               SizedBox(height: 6.height),
               Text(
-                'وردك اليومي عشان توصل: ${_n(khatma.ramadanDailyTarget)} صفحة',
+                'وردك اليومي لبلوغ هدفك: ${_n(khatma.ramadanDailyTarget)} صفحة',
                 style: TextStyle(
                   fontFamily: AppFonts.kitab,
                   fontSize: 13.fontSize,

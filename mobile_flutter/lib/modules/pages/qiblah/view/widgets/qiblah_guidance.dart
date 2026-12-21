@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/models/color_model.dart';
@@ -65,16 +66,16 @@ class _DirectionCard extends StatelessWidget {
     final String title;
     final String subtitle;
     if (off == null) {
-      icon = Icons.my_location_rounded;
+      icon = PhosphorIconsRegular.crosshair;
       title = state.hasHeading ? 'جارٍ تحديد موقعك' : 'جارٍ قراءة البوصلة';
       subtitle = 'لحظات وتظهر القبلة على البوصلة';
     } else if (aligned) {
-      icon = Icons.check_circle_rounded;
+      icon = PhosphorIconsFill.checkCircle;
       title = 'أنت الآن باتجاه القبلة';
       subtitle = 'تقبّل الله منك';
     } else {
       final deg = convertToArabic(off.abs().round().toString());
-      icon = off > 0 ? Icons.rotate_right_rounded : Icons.rotate_left_rounded;
+      icon = off > 0 ? PhosphorIconsRegular.arrowClockwise : PhosphorIconsRegular.arrowCounterClockwise;
       title = off > 0 ? 'استدر يمينًا $deg°' : 'استدر يسارًا $deg°';
       subtitle = 'حتى يلتقي المؤشر الذهبي بالكعبة';
     }
@@ -166,7 +167,7 @@ class _CalibrationBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.all_inclusive_rounded, color: fg, size: 24.radius),
+          Icon(PhosphorIconsRegular.infinity, color: fg, size: 24.radius),
           SizedBox(width: 10.width),
           Expanded(
             child: Text(

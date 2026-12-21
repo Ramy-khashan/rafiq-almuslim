@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../../core/components/app_card.dart';
@@ -50,7 +51,7 @@ class ReciterCard extends StatelessWidget {
                         turns: isExpanded ? 0.5 : 0,
                         duration: const Duration(milliseconds: 280),
                         child: Icon(
-                          Icons.keyboard_arrow_down_rounded,
+                          PhosphorIconsRegular.caretDown,
                           color: isExpanded ? AppColors.primary : Colors.grey,
                           size: 26.radius,
                         ),
@@ -64,7 +65,7 @@ class ReciterCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12.radius),
                         ),
                         child: Icon(
-                          Icons.record_voice_over_rounded,
+                          PhosphorIconsRegular.userSound,
                           color: AppColors.primary,
                           size: 22.radius,
                         ),
@@ -130,7 +131,7 @@ class _MoshafList extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      Icons.play_circle_outline_rounded,
+                      PhosphorIconsRegular.playCircle,
                       color: Colors.white70,
                       size: 20.radius,
                     ),

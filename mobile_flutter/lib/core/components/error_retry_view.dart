@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/color_model.dart';
 import '../utils/functions/responsive.dart';
@@ -9,7 +10,7 @@ class ErrorRetryView extends StatelessWidget {
     super.key,
     required this.message,
     this.onRetry,
-    this.icon = Icons.wifi_off_rounded,
+    this.icon = PhosphorIconsRegular.wifiSlash,
     this.buttonLabel = 'إعادة المحاولة',
     this.iconColor,
     this.iconSize = 48,
@@ -42,7 +43,7 @@ class ErrorRetryView extends StatelessWidget {
               SizedBox(height: 20.height),
               ElevatedButton.icon(
                 onPressed: onRetry,
-                icon: const Icon(Icons.refresh_rounded),
+                icon: const Icon(PhosphorIconsRegular.arrowClockwise),
                 label: Text(buttonLabel),
               ),
             ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/components/collapsing_header.dart';
 import '../../../../core/data/surah_head_data.dart';
@@ -34,7 +35,7 @@ class QuranIndexScreen extends StatelessWidget {
               tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               onPressed: () => RouterHandler.pop(context),
               icon: const Icon(
-                Icons.arrow_back_ios_new_rounded,
+                PhosphorIconsRegular.caretLeft,
                 color: Colors.white,
               ),
             ),

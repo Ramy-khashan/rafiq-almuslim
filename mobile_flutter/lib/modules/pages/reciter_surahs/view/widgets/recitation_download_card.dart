@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/components/confirm_dialog.dart';
 import '../../../../../core/models/color_model.dart';
@@ -80,14 +81,14 @@ class _RecitationDownloadCardState extends State<RecitationDownloadCard> {
         if (running) {
           action = _Button(
             label: 'إيقاف',
-            icon: Icons.stop_rounded,
+            icon: PhosphorIconsFill.stop,
             onTap: () => _repo.cancelRecitation(info.reciterId, info.moshafId),
             outlined: true,
           );
         } else if (complete) {
           action = _Button(
             label: 'حذف',
-            icon: Icons.delete_outline_rounded,
+            icon: PhosphorIconsRegular.trash,
             onTap: _delete,
             outlined: true,
             color: AppColors.error,
@@ -95,7 +96,7 @@ class _RecitationDownloadCardState extends State<RecitationDownloadCard> {
         } else {
           action = _Button(
             label: have > 0 ? 'إكمال التحميل' : 'تحميل الكل',
-            icon: Icons.download_rounded,
+            icon: PhosphorIconsRegular.downloadSimple,
             onTap: _start,
           );
         }
@@ -122,8 +123,8 @@ class _RecitationDownloadCardState extends State<RecitationDownloadCard> {
                     ),
                     child: Icon(
                       complete
-                          ? Icons.offline_pin_rounded
-                          : Icons.cloud_download_rounded,
+                          ? PhosphorIconsFill.checkCircle
+                          : PhosphorIconsFill.cloudArrowDown,
                       color: AppColors.primary,
                       size: 24.radius,
                     ),

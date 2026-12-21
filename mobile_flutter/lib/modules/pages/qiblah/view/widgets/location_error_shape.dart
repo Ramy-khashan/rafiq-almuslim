@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../../core/models/color_model.dart';
@@ -14,7 +15,7 @@ class LocationErrorWidget extends StatelessWidget {
     required this.title,
     required this.message,
     this.buttonLabel,
-    this.buttonIcon = Icons.refresh_rounded,
+    this.buttonIcon = PhosphorIconsRegular.arrowClockwise,
     this.callback,
   });
 

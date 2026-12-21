@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/components/collapsing_header.dart';
 import '../../../../core/data/azkar_data.dart';
@@ -35,7 +36,7 @@ class AzkarScreen extends StatelessWidget {
         slivers: [
           const CollapsingHeader(
             title: 'الأذكار',
-            icon: Icons.auto_stories_outlined,
+            icon: PhosphorIconsRegular.bookOpen,
           ),
           SliverPadding(
             padding: context.contentPadding(

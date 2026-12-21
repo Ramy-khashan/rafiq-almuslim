@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -49,7 +50,7 @@ class QiblahInfoPanel extends StatelessWidget {
                 child: Row(
                   children: [
                     _Stat(
-                      icon: Icons.explore_rounded,
+                      icon: PhosphorIconsFill.compass,
                       label: 'اتجاه القبلة',
                       value: q == null
                           ? '—'
@@ -60,14 +61,14 @@ class QiblahInfoPanel extends StatelessWidget {
                     ),
                     const _Divider(),
                     _Stat(
-                      icon: Icons.mosque_rounded,
+                      icon: PhosphorIconsFill.mosque,
                       label: 'المسافة إلى الكعبة',
                       value: _distance(s.distanceKm),
                       caption: s.distanceKm == null ? 'جارٍ الحساب' : 'تقريبًا',
                     ),
                     const _Divider(),
                     _Stat(
-                      icon: Icons.track_changes_rounded,
+                      icon: PhosphorIconsRegular.target,
                       label: 'دقة البوصلة',
                       value: _accuracyLabel(s),
                       caption: s.compassAccuracy == null

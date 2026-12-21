@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../../../../core/components/app_card.dart';
@@ -65,7 +66,7 @@ class ReciterSurahTile extends StatelessWidget {
               shape: BoxShape.circle,
             ),
             child: Icon(
-              Icons.play_arrow_rounded,
+              PhosphorIconsFill.play,
               color: AppColors.primary,
               size: 24.radius,
             ),

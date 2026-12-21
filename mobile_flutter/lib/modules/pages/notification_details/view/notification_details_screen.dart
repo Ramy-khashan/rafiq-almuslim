@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -194,7 +195,7 @@ class NotificationDetailsScreen extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => _copy(context),
-                    icon: const Icon(Icons.copy_rounded),
+                    icon: const Icon(PhosphorIconsRegular.copy),
                     label: const Text('نسخ'),
                   ),
                 ),
@@ -202,7 +203,7 @@ class NotificationDetailsScreen extends StatelessWidget {
                 Expanded(
                   child: OutlinedButton.icon(
                     onPressed: () => _share(context),
-                    icon: const Icon(Icons.share_rounded),
+                    icon: const Icon(PhosphorIconsRegular.shareNetwork),
                     label: const Text('مشاركة'),
                   ),
                 ),

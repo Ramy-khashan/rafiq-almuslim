@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../core/models/color_model.dart';
 import '../../../../core/utils/constant/app_colors.dart';
@@ -161,7 +162,7 @@ class _HifzSetupSheetState extends State<_HifzSetupSheet> {
           ),
           SizedBox(height: 4.height),
           Text(
-            'كل آية تتكرر لحد ما تتحفظ، وبعدها اللي بعدها',
+            'تتكرر كل آية حتى تحفظها، ثم تنتقل إلى الآية التي تليها',
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppFonts.kitab,
@@ -246,7 +247,7 @@ class _HifzSetupSheetState extends State<_HifzSetupSheet> {
               backgroundColor: AppColors.primary,
               minimumSize: Size.fromHeight(52.radius),
             ),
-            icon: const Icon(Icons.play_arrow_rounded),
+            icon: const Icon(PhosphorIconsFill.play),
             label: Text(
               'ابدأ الحفظ',
               style: TextStyle(

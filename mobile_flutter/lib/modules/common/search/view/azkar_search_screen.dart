@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 
@@ -80,7 +81,7 @@ class _AzkarSearchScreenState extends State<AzkarSearchScreen> {
       ),
       body: _query.isEmpty
           ? SearchMessage(
-              icon: Icons.manage_search_rounded,
+              icon: PhosphorIconsRegular.listMagnifyingGlass,
               title: 'ابحث عن ذكر أو دعاء',
               subtitle: partial
                   ? 'البحث في عناوين الأبواب كلها، وفي نصوص ${convertToArabic(stored.toString())} باب محفوظ. حمّل «الأذكار والأدعية» من التنزيلات للبحث في كل النصوص.'
@@ -88,7 +89,7 @@ class _AzkarSearchScreenState extends State<AzkarSearchScreen> {
             )
           : _titles.isEmpty && _texts.isEmpty
           ? const SearchMessage(
-              icon: Icons.search_off_rounded,
+              icon: PhosphorIconsRegular.magnifyingGlassMinus,
               title: 'لا توجد نتائج',
               subtitle: 'جرّب كلمة أخرى.',
             )
@@ -108,7 +109,7 @@ class _AzkarSearchScreenState extends State<AzkarSearchScreen> {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.bookmark_rounded,
+                            PhosphorIconsFill.bookmarkSimple,
                             color: AppColors.primary,
                             size: 20.radius,
                           ),
@@ -126,7 +127,7 @@ class _AzkarSearchScreenState extends State<AzkarSearchScreen> {
                             ),
                           ),
                           Icon(
-                            Icons.arrow_forward_ios_rounded,
+                            PhosphorIconsRegular.caretRight,
                             size: 14.radius,
                             color: palette.textSub,
                           ),

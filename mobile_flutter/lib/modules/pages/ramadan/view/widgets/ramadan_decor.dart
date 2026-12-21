@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart' as intl;
@@ -173,7 +174,7 @@ class RamadanBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final year = RamadanCalendar.year();
     final subtitle = inRamadan
-        ? 'اليوم ${_n(day)} من رمضان • ${RamadanCalendar.isLastTen(day) ? 'العشر الأواخر' : 'باقي ${_n(RamadanCalendar.days - day)} يوم'}'
+        ? 'اليوم ${_n(day)} من رمضان • ${RamadanCalendar.isLastTen(day) ? 'العشر الأواخر' : 'بقي ${_n(RamadanCalendar.days - day)} يوم'}'
         : 'استعد لرمضان';
     return ClipRRect(
       borderRadius: BorderRadius.circular(24.radius),
@@ -377,22 +378,22 @@ class _RamadanHomeCardState extends State<RamadanHomeCard>
               children: [
                 chip(
                   tarawihDone
-                      ? Icons.check_circle_rounded
-                      : Icons.nightlight_round,
+                      ? PhosphorIconsFill.checkCircle
+                      : PhosphorIconsFill.moonStars,
                   tarawihDone ? 'صلّيت التراويح' : 'تراويح الليلة',
                   () => RouterHandler.navigate(context, AppRouterKeys.ramadan),
                 ),
                 SizedBox(width: 8.width),
                 chip(
                   wirdDone
-                      ? Icons.check_circle_rounded
-                      : Icons.menu_book_rounded,
+                      ? PhosphorIconsFill.checkCircle
+                      : PhosphorIconsFill.books,
                   wirdDone ? 'أتممت وردك' : 'ورد اليوم',
                   () => RouterHandler.navigate(context, AppRouterKeys.wird),
                 ),
                 SizedBox(width: 8.width),
                 chip(
-                  Icons.emoji_events_rounded,
+                  PhosphorIconsFill.trophy,
                   'تحديات ${_n(RamadanChallenges.instance.pointsOn(day))} نقطة',
                   () => RouterHandler.navigate(context, AppRouterKeys.ramadan),
                 ),
@@ -432,7 +433,7 @@ Future<void> maybeGreetRamadan(BuildContext context) async {
           children: [
             Text(
               '﴿شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ﴾\n'
-              'جهّزنالك ختمة رمضان، ومتابعة التراويح، وتحديات يومية. '
+              'جهّزنا لك ختمة رمضان، ومتابعة التراويح، وتحديات يومية. '
               'كل عام وأنت بخير 🌙',
               style: TextStyle(
                 fontFamily: AppFonts.kitab,

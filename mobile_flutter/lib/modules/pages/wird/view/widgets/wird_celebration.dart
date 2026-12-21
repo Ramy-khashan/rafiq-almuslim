@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/services/worship/khatma_service.dart';
@@ -20,7 +21,7 @@ Future<void> showWirdCelebration(BuildContext context, WirdResult r) {
             'واصل على بركة الله.\n\n'
             '«اللهم ارحمني بالقرآن، واجعله لي إمامًا ونورًا وهدًى ورحمة»'
       : 'قرأت ${n(r.pages)} ${r.pages == 1 ? 'صفحة' : 'صفحات'} اليوم، '
-            'ودي ${n(r.streak)} ${r.streak == 1 ? 'يوم' : 'أيام'} متواصلة. '
+            'وهذا اليوم ${n(r.streak)} ${r.streak == 1 ? 'يوم' : 'أيام'} متواصلة. '
             '«أحبّ الأعمال إلى الله أدومها وإن قلّ».';
   return showDialog<void>(
     context: context,
@@ -28,8 +29,8 @@ Future<void> showWirdCelebration(BuildContext context, WirdResult r) {
       backgroundColor: palette.surface,
       icon: Icon(
         r.finishedKhatma
-            ? Icons.emoji_events_rounded
-            : Icons.check_circle_rounded,
+            ? PhosphorIconsFill.trophy
+            : PhosphorIconsFill.checkCircle,
         color: AppColors.secondary,
         size: 56.radius,
       ),

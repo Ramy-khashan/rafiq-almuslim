@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart' as intl;
@@ -48,7 +49,7 @@ class HeaderDates extends StatelessWidget {
           selector: (s) => s.hasTimes,
           builder: (context, hasTimes) => hasTimes
               ? IconCircleButton(
-                  icon: Icons.my_location_rounded,
+                  icon: PhosphorIconsRegular.crosshair,
                   onTap: HomeCubit.get(context).updateLocation,
                   tooltip: 'تحديث الموقع',
                 )

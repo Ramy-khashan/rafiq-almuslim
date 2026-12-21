@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import 'package:flutter/material.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -171,7 +172,7 @@ class _TafsirReaderScreenState extends State<TafsirReaderScreen> {
         actions: [
           PopupMenuButton<TafsirBook>(
             tooltip: 'كتاب التفسير',
-            icon: Icon(Icons.chrome_reader_mode_rounded, color: fg),
+            icon: Icon(PhosphorIconsFill.bookOpenText, color: fg),
             onSelected: _select,
             itemBuilder: (_) => [
               for (final b in TafsirBooks.all)
@@ -452,7 +453,7 @@ class _AyahTafsirCardState extends State<_AyahTafsirCard> {
                       widget.onRetry(widget.ayah);
                       setState(() => _tafsir = widget.tafsir(widget.ayah));
                     },
-                    icon: const Icon(Icons.refresh_rounded),
+                    icon: const Icon(PhosphorIconsRegular.arrowClockwise),
                     label: const Text('تعذّر التحميل، اضغط للمحاولة مرة أخرى'),
                   );
                 }

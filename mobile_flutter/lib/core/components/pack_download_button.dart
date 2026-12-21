@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:flutter/material.dart';
 
 import '../models/download_models.dart';
@@ -50,7 +51,7 @@ class PackDownloadButton extends StatelessWidget {
                   ),
                   if (onCancel != null)
                     Icon(
-                      Icons.close_rounded,
+                      PhosphorIconsRegular.x,
                       size: 13.radius,
                       color: AppColors.primary,
                     ),
@@ -63,7 +64,7 @@ class PackDownloadButton extends StatelessWidget {
               child: Padding(
                 padding: EdgeInsets.all(12.radius),
                 child: Icon(
-                  Icons.offline_pin_rounded,
+                  PhosphorIconsFill.checkCircle,
                   size: icon,
                   color: AppColors.secondaryDark,
                 ),
@@ -74,7 +75,7 @@ class PackDownloadButton extends StatelessWidget {
               tooltip: p.message ?? 'إعادة المحاولة',
               onPressed: onDownload,
               icon: Icon(
-                Icons.refresh_rounded,
+                PhosphorIconsRegular.arrowClockwise,
                 size: icon,
                 color: AppColors.error,
               ),
@@ -92,7 +93,7 @@ class PackDownloadButton extends StatelessWidget {
                 }
               },
               icon: Icon(
-                Icons.download_for_offline_outlined,
+                PhosphorIconsRegular.arrowCircleDown,
                 color: AppColors.primary,
                 size: icon + 2,
               ),

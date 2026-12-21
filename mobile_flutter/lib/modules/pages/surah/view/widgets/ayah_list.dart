@@ -66,10 +66,10 @@ class _AyahListState extends State<AyahList> {
       SnackBar(
         behavior: SnackBarBehavior.floating,
         content: Text(
-          'كمّلت من حيث توقفت: آية ${convertToArabic('${_cubit.startAyah}')}',
+          'تابعت من حيث توقفت: آية ${convertToArabic('${_cubit.startAyah}')}',
         ),
         action: SnackBarAction(
-          label: 'من الأول',
+          label: 'من البداية',
           onPressed: () {
             if (_scroll.isAttached) _scroll.jumpTo(index: 0);
           },
