@@ -26,6 +26,7 @@ class AzkarTile extends StatelessWidget {
   /// Topic icon from words in the category title; hands in dua otherwise.
   static FaIconData iconFor(String title) {
     bool has(List<String> words) => words.any(title.contains);
+    if (has(['أذكار المساء'])) return FontAwesomeIcons.solidMoon;
     if (has(['الصباح', 'المساء', 'الاستيقاظ'])) {
       return FontAwesomeIcons.solidSun;
     }
@@ -33,7 +34,19 @@ class AzkarTile extends StatelessWidget {
       return FontAwesomeIcons.solidMoon;
     }
     // Before prayer words: «الدعاء للميت في الصلاة عليه» is about the deceased.
-    if (has(['المريض', 'الميت', 'الجنازة', 'القبر', 'التعزية', 'المصيبة'])) {
+    if (has([
+      'المريض',
+      'للمريض',
+      'الميت',
+      'للميت',
+      'للفرط',
+      'المحتضر',
+      'الجنازة',
+      'القبر',
+      'القبور',
+      'التعزية',
+      'مصيبة',
+    ])) {
       return FontAwesomeIcons.handHoldingHeart;
     }
     if (has(['المسجد', 'الآذان', 'الأذان'])) return FontAwesomeIcons.mosque;

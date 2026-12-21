@@ -10,6 +10,7 @@ import 'package:timezone/timezone.dart' as tz;
 import '../../utils/constant/app_colors.dart';
 import '../../utils/constant/storage_key.dart';
 import '../../utils/functions/shared_preferance_utils.dart';
+import 'notification_router.dart';
 
 // ─── Channel IDs ─────────────────────────────────────────────────────────────
 const kAzkarChannelId = 'azkar_channel';
@@ -29,6 +30,19 @@ const kIosAzanSound = 'azan.caf';
 const kAzkarIdBase = 100; // 100..105
 const kAzkarSlots = 6;
 const kFridayIds = [300, 301];
+
+/// Daily wird and Ramadan reminders.
+const kWorshipChannelId = 'worship_channel';
+
+/// Wird: `400 + day*2 + slot` (slot 0 morning, 1 evening), days 0..3.
+const kWirdIdBase = 400;
+
+/// Tarawih: `420 + day`, days 0..3.
+const kTarawihIdBase = 420;
+const kWorshipDays = 4;
+
+/// Eid / Arafah / Ashura / new year: `440 + day*2 + slot`, days 0..3.
+const kOccasionIdBase = 440;
 
 class NotificationService {
   NotificationService._internal();
@@ -71,7 +85,16 @@ class NotificationService {
         android: androidInit,
         iOS: iosInit,
       ),
+      onDidReceiveNotificationResponse: (r) =>
+          NotificationRouter.handle(r.payload),
     );
+    // A tap on one of our notifications launched the app.
+    try {
+      final launch = await _plugin.getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp ?? false) {
+        NotificationRouter.handle(launch!.notificationResponse?.payload);
+      }
+    } catch (_) {}
 
     await _createChannels();
 
@@ -160,6 +183,14 @@ class NotificationService {
   Future<void> _createChannels() async {
     final android = _android;
     if (android == null) return;
+    await android.createNotificationChannel(
+      const AndroidNotificationChannel(
+        kWorshipChannelId,
+        'الورد ورمضان',
+        description: 'تذكير بالورد اليومي وبصلاة التراويح',
+        importance: Importance.high,
+      ),
+    );
     await android.createNotificationChannel(
       const AndroidNotificationChannel(
         kPrayerAzanChannelId,
@@ -287,8 +318,15 @@ class NotificationService {
     required String body,
     required tz.TZDateTime when,
     required NotificationDetails details,
+    required NotificationKind kind,
     DateTimeComponents? match,
   }) async {
+    // Tapping it opens the notification's text (see NotificationRouter).
+    final payload = NotificationPayload(
+      kind: kind,
+      title: title,
+      body: body,
+    ).encode();
     var mode = AndroidScheduleMode.exactAllowWhileIdle;
     if (Platform.isAndroid) {
       try {
@@ -307,6 +345,7 @@ class NotificationService {
       notificationDetails: details,
       androidScheduleMode: m,
       matchDateTimeComponents: match,
+      payload: payload,
     );
     try {
       await go(mode);
@@ -339,6 +378,7 @@ class NotificationService {
       body: body,
       when: tzDate,
       details: _prayerDetails(body, azanSound),
+      kind: NotificationKind.prayer,
     );
   }
 
@@ -364,6 +404,7 @@ class NotificationService {
         'تنبيه قبل دخول وقت الصلاة',
         body,
       ),
+      kind: NotificationKind.pre,
     );
   }
 
@@ -395,6 +436,7 @@ class NotificationService {
           'إشعارات الأذكار اليومية',
           body,
         ),
+        kind: NotificationKind.azkar,
         match: DateTimeComponents.time,
       );
     }
@@ -435,6 +477,7 @@ class NotificationService {
       body: salahBody,
       when: day,
       details: details(salahBody),
+      kind: NotificationKind.friday,
       match: DateTimeComponents.dayOfWeekAndTime,
     );
     await _zoned(
@@ -443,6 +486,7 @@ class NotificationService {
       body: kahfBody,
       when: day.add(const Duration(minutes: 5)),
       details: details(kahfBody),
+      kind: NotificationKind.kahf,
       match: DateTimeComponents.dayOfWeekAndTime,
     );
   }
@@ -451,6 +495,57 @@ class NotificationService {
     for (final id in kFridayIds) {
       await _plugin.cancel(id: id);
     }
+  }
+
+  // ── Wird / Ramadan reminders ──────────────────────────────────────────────
+
+  NotificationDetails _worshipDetails(String body) => _simpleDetails(
+    kWorshipChannelId,
+    'الورد ورمضان',
+    'تذكير بالورد اليومي وبصلاة التراويح',
+    body,
+  );
+
+  /// One reminder at [when]; past times are ignored.
+  Future<void> scheduleReminder({
+    required int id,
+    required String title,
+    required String body,
+    required DateTime when,
+    required NotificationKind kind,
+  }) async {
+    await _ensureInit();
+    final at = tz.TZDateTime.from(when, tz.local);
+    if (!at.isAfter(tz.TZDateTime.now(tz.local))) return;
+    await _zoned(
+      id: id,
+      title: title,
+      body: body,
+      when: at,
+      details: _worshipDetails(body),
+      kind: kind,
+    );
+  }
+
+  /// Shows a reminder now (developer preview of the real notifications).
+  Future<void> showNow({
+    required int id,
+    required String title,
+    required String body,
+    required NotificationKind kind,
+  }) async {
+    await _ensureInit();
+    await _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: _worshipDetails(body),
+      payload: NotificationPayload(
+        kind: kind,
+        title: title,
+        body: body,
+      ).encode(),
+    );
   }
 
   // ── Pending / cancel helpers ───────────────────────────────────────────────

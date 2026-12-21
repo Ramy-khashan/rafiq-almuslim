@@ -7,6 +7,7 @@ import '../../data/azkar_data.dart';
 import '../../utils/constant/storage_key.dart';
 import '../../utils/functions/shared_preferance_utils.dart';
 import '../notification/notification_services.dart';
+import '../worship/worship_reminders.dart';
 import 'azan_settings.dart';
 import 'azan_voices.dart';
 import 'prayer_method.dart';
@@ -329,6 +330,9 @@ class PrayerScheduler {
     } catch (e) {
       debugPrint('PrayerScheduler: azkar/friday failed: $e');
     }
+
+    // 4. Daily wird and Ramadan reminders.
+    await WorshipReminders.reschedule(repo: repo);
 
     await _recordSchedule(through);
   }

@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../core/components/favorite_button.dart';
 import '../../../../../core/components/share/share_sheet.dart';
+import '../../../../../core/services/favorites/favorites.dart';
+import '../../../../../core/utils/functions/convert_to_arabic.dart';
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/models/quran_models.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
 import '../../../../../core/utils/constant/app_fonts.dart';
 import '../../../../../core/utils/functions/responsive.dart';
 import '../../controller/surah_cubit.dart';
+import 'tafsir_sheet.dart';
+import '../../../../../core/utils/functions/surah_title.dart';
 
 /// What every ayah card shows; computed once per list build.
 class AyahDisplayOptions {
@@ -67,9 +72,28 @@ class AyahCard extends StatelessWidget {
         children: [
           _AyahHeader(
             index: index,
+            favorite: () {
+              final cubit = SurahCubit.get(context);
+              return Favorite(
+                kind: FavoriteKind.ayah,
+                key: '${cubit.surahNumber}:${index + 1}',
+                title:
+                    '${surahTitle(cubit.surahName)} - آية ${convertToArabic('${index + 1}')}',
+                text: ayah.textAr,
+                surah: cubit.surahNumber,
+                ayah: index + 1,
+              );
+            },
             radius: radius,
             onPlay: onPlay,
             onShare: onShare,
+            onTafsir: () => showTafsirSheet(
+              context,
+              surah: SurahCubit.get(context).surahNumber,
+              ayah: index + 1,
+              ayahText: ayah.textAr,
+              surahName: SurahCubit.get(context).surahName,
+            ),
           ),
           Padding(
             padding: EdgeInsets.fromLTRB(
@@ -93,7 +117,7 @@ class AyahCard extends StatelessWidget {
           ),
           if (options.showTafseer)
             _Extra(
-              text: "التفسير :\n${ayah.tafser}",
+              text: "التفسير (المنتخب):\n${ayah.tafser}",
               selectable: true,
               direction: TextDirection.rtl,
               style: TextStyle(
@@ -133,12 +157,16 @@ class _AyahHeader extends StatelessWidget {
     required this.radius,
     required this.onPlay,
     required this.onShare,
+    required this.onTafsir,
+    required this.favorite,
   });
 
   final int index;
+  final Favorite Function() favorite;
   final double radius;
   final VoidCallback onPlay;
   final VoidCallback onShare;
+  final VoidCallback onTafsir;
 
   @override
   Widget build(BuildContext context) {
@@ -176,6 +204,16 @@ class _AyahHeader extends StatelessWidget {
             ),
           ),
           const Spacer(),
+          FavoriteButton(favorite: favorite, color: context.palette.primary),
+          IconButton(
+            tooltip: 'التفسير',
+            onPressed: onTafsir,
+            icon: Icon(
+              Icons.menu_book_rounded,
+              color: context.palette.primary,
+              size: 22.radius,
+            ),
+          ),
           ShareIconButton(onPressed: onShare),
           BlocSelector<SurahCubit, SurahState, bool>(
             selector: (s) => s.isPlaying && s.playingAyah == index,

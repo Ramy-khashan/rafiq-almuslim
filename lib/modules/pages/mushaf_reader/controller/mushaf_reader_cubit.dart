@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../core/services/reading/reading_positions.dart';
 import '../../../../core/utils/constant/storage_key.dart';
 import '../../../../core/utils/functions/safe_cubit.dart';
 import '../../../../core/utils/functions/shared_preferance_utils.dart';
@@ -21,6 +22,7 @@ class MushafReaderCubit extends SafeCubit<MushafReaderState>
     required this.firstPage,
     required this.lastPage,
     int? initialPage,
+    this.spansSurahs = false,
   }) : super(
          MushafReaderState(
            selectedPage: (initialPage ?? firstPage).clamp(firstPage, lastPage),
@@ -35,6 +37,10 @@ class MushafReaderCubit extends SafeCubit<MushafReaderState>
   @override
   final int firstPage;
   final int lastPage;
+
+  /// The pages are a range across surahs (wird / juz), not one surah's.
+  @override
+  final bool spansSurahs;
 
   int get pageCount => lastPage - firstPage + 1;
 

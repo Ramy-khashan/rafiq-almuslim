@@ -13,7 +13,15 @@ class EndPoints {
   static String quranEdition(String edition) => '$quranApi/quran/$edition';
   static const String editionArabic = 'quran-uthmani';
   static const String editionEnglish = 'en.sahih';
-  static const String editionTafseer = 'ar.muyassar';
+
+  // ── Tafsir (Quranpedia) ───────────────────────────────────────────────────
+  static const String quranpedia = 'https://quranpedia.net';
+  static String tafsirAyah(int book, int surah, int ayah) =>
+      '$quranpedia/api/v1/ayah/$surah/$ayah/book/$book';
+
+  /// The whole book: `{ayahs: [{surah, ayah, content: [{text}]}]}`, gzipped.
+  static String tafsirBook(int book) =>
+      '$quranpedia/dumps/tafsir-book-$book.json.gz';
 
   /// Per-ayah recitation, addressed by the global ayah number (1..6236).
   static String ayahAudio(int globalAyah) =>

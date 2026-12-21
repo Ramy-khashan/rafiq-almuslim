@@ -26,7 +26,7 @@
        <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:launchMode="singleTop"
+            android:launchMode="singleTask"
             android:theme="@style/LaunchTheme"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
             android:hardwareAccelerated="true"
@@ -36,10 +36,12 @@
                  while the Flutter UI initializes. After that, this theme continues
                  to determine the Window background behind the Flutter UI. -->
 
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
-            </intent-filter>
+            <!-- singleTask: one instance only. Opening from the Play Store and
+                 then from the icon could otherwise start a second activity on
+                 the shared (audio_service) Flutter engine: a black screen. -->
+            <!-- The launcher entries are LauncherActivity and the RamadanIcon
+                 alias below, so the icon can change for Ramadan (see
+                 SeasonalIcon in Dart). -->
             <!-- Share link (AppLinks.landingPage): opens the app when installed.
                  Uncomment and set the host once share_landing/ is hosted.
             <intent-filter android:autoVerify="true">
@@ -52,6 +54,34 @@
             <!-- Links only open the app; go_router must not route their path. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>
         </activity>
+        <!-- Launcher icons: one entry is enabled at a time. The usual icon is
+             a real activity (flutter run needs one) that opens MainActivity. -->
+        <activity
+            android:name=".LauncherActivity"
+            android:enabled="true"
+            android:exported="true"
+            android:noHistory="true"
+            android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity-alias
+            android:name=".RamadanIcon"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_ramadan"
+            android:roundIcon="@mipmap/ic_launcher_ramadan_round">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity-alias>
         <service
             android:name="com.ryanheise.audioservice.AudioService"
             android:foregroundServiceType="mediaPlayback"

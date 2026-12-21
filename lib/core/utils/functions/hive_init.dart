@@ -18,7 +18,7 @@ class HiveInit {
   HiveInit._();
 
   /// Bump when the shape of cached content changes; boxes are cleared once.
-  static const int contentVersion = 2;
+  static const int contentVersion = 3;
 
   static bool _ready = false;
 
@@ -65,15 +65,17 @@ class HiveInit {
     }
   }
 
-  /// Clears Quran/Azkar boxes cached by older builds (different source and
-  /// language) exactly once. Requires [PreferenceUtils.init] to have run.
+  /// Clears content cached by older builds exactly once: v2 changed the
+  /// Quran/Azkar sources and language, v3 the Quran pack's tafsir (المنتخب).
+  /// Requires [PreferenceUtils.init] to have run.
   static Future<void> migrateIfNeeded() async {
-    if (PreferenceUtils.getInt(StorageKey.contentVersion) >= contentVersion) {
-      return;
+    final from = PreferenceUtils.getInt(StorageKey.contentVersion);
+    if (from >= contentVersion) return;
+    if (from < 2) {
+      await Hive.box(AppString.azkarHiveBox).clear();
+      await PreferenceUtils.setBool(StorageKey.azkarDataReady, false);
     }
-    await Hive.box(AppString.azkarHiveBox).clear();
     await Hive.lazyBox(AppString.quranHiveBox).clear();
-    await PreferenceUtils.setBool(StorageKey.azkarDataReady, false);
     await PreferenceUtils.setBool(StorageKey.quranDataReady, false);
     await PreferenceUtils.setInt(StorageKey.contentVersion, contentVersion);
   }

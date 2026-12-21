@@ -23,13 +23,34 @@ class MushafAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight + 3);
 
+  /// The opened surah while [page] is one of its pages, else the surah that
+  /// starts last on or before [page].
+  int _surahAt(int page) {
+    final own = surahs[index].pages;
+    if (page >= (own.first as int) && page <= (own.last as int)) return index;
+    final i = surahs.lastIndexWhere((s) => (s.pages.first as int) <= page);
+    return i < 0 ? index : i;
+  }
+
   @override
   Widget build(BuildContext context) {
     final bool isDark = Theme.brightnessOf(context) == Brightness.dark;
     final cubit = MushafReaderCubit.get(context);
     final repo = sl<MushafPageRepository>();
     return GradientAppBar(
-      title: surahs[index].arabicName,
+      // Across surahs (wird / juz) the title follows the page shown.
+      titleWidget: BlocSelector<MushafReaderCubit, MushafReaderState, int>(
+        selector: (s) => s.selectedPage,
+        builder: (context, page) => Text(
+          surahs[_surahAt(page)].arabicName,
+          style: TextStyle(
+            fontSize: 30.fontSize,
+            letterSpacing: 1.2,
+            color: isDark ? Colors.white : AppColors.primaryDark,
+            fontFamily: AppFonts.kitab,
+          ),
+        ),
+      ),
       leadingIconColor: isDark ? Colors.white : AppColors.primaryDark,
       titleStyle: TextStyle(
         fontSize: 30.fontSize,

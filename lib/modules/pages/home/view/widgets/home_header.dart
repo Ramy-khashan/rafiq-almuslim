@@ -6,8 +6,11 @@ import '../../../../../core/models/color_model.dart';
 import '../../../../../core/utils/constant/app_assets.dart';
 import '../../../../../core/utils/constant/app_colors.dart';
 import '../../../../../core/utils/functions/responsive.dart';
+import '../../../../../core/services/worship/ramadan_calendar.dart';
+import '../../../ramadan/view/widgets/ramadan_decor.dart';
 import '../../controller/home_cubit.dart';
 import 'clock_text.dart';
+import 'duha_time_line.dart';
 import 'enable_prayer_times.dart';
 import 'header_dates.dart';
 import 'next_prayer_countdown.dart';
@@ -46,6 +49,20 @@ class HomeHeader extends StatelessWidget {
                 ),
               ),
             ),
+            // Lanterns and a crescent through Ramadan.
+            if (RamadanCalendar.isRamadan())
+              const Positioned.fill(
+                child: Opacity(
+                  opacity: 0.55,
+                  // Clear of the location button (left) and the dates (right).
+                  child: CustomPaint(
+                    painter: RamadanSkyPainter(
+                      lanternX: [0.3, 0.42],
+                      crescent: false,
+                    ),
+                  ),
+                ),
+              ),
             PositionedDirectional(
               top: -40.radius,
               start: -40.radius,
@@ -119,6 +136,9 @@ class _PrayerSection extends StatelessWidget {
             const RepaintBoundary(child: NextPrayerCountdown()),
             SizedBox(height: 12.height),
             PrayerTimesRow(times: state.prayTimes),
+            // Duha on the side, apart from the five prayers.
+            SizedBox(height: 10.height),
+            const DuhaTimeLine(),
             if (state.usingDefaultLocation) ...[
               SizedBox(height: 10.height),
               const DefaultLocationHint(),

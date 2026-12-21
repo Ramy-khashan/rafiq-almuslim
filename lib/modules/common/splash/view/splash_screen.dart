@@ -11,6 +11,9 @@ import '../../../../core/utils/constant/app_text_styles.dart';
 import '../../../../core/utils/constant/storage_key.dart';
 import '../../../../core/utils/functions/responsive.dart';
 import '../../../../core/utils/functions/shared_preferance_utils.dart';
+import '../../../../core/services/worship/islamic_occasions.dart';
+import '../../../pages/occasions/view/widgets/occasion_decor.dart';
+import '../../../pages/ramadan/view/widgets/ramadan_decor.dart';
 import 'widgets/splash_decorations.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -54,18 +57,53 @@ class _SplashScreenState extends State<SplashScreen> {
     // Decorations follow the short side so tablets / landscape stay balanced.
     final side = MediaQuery.sizeOf(context).shortestSide;
     final logo = 170.radius;
+    // Ramadan and the Eids get their night sky, lanterns / flags and title.
+    final occasion = IslamicOccasions.on()?.occasion;
+    final festive = occasion == Occasion.ramadan || (occasion?.isEid ?? false);
+    final title = !festive
+        ? 'القرآن الكريم'
+        : occasion == Occasion.ramadan
+        ? 'رمضان كريم'
+        : 'عيد ${occasion!.label} مبارك';
     return Scaffold(
       body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF033F40), Color(0xFF045C5D), Color(0xFF3FA7A8)],
-            stops: [0.0, 0.55, 1.0],
-          ),
+        decoration: BoxDecoration(
+          gradient: festive
+              ? RamadanColors.gradient
+              : const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFF033F40),
+                    Color(0xFF045C5D),
+                    Color(0xFF3FA7A8),
+                  ],
+                  stops: [0.0, 0.55, 1.0],
+                ),
         ),
         child: Stack(
           children: [
+            if (festive)
+              // The lanterns (or Eid flags) come down as the month begins.
+              Positioned.fill(
+                child:
+                    CustomPaint(
+                          painter: occasion == Occasion.ramadan
+                              ? RamadanSkyPainter(
+                                  lanternX: const [0.1, 0.24, 0.38],
+                                  bandHeight: side * 0.75,
+                                )
+                              : EidSkyPainter(bandHeight: side * 0.6),
+                        )
+                        .animate()
+                        .fade(duration: 900.ms)
+                        .slideY(
+                          begin: -0.08,
+                          end: 0,
+                          duration: 1200.ms,
+                          curve: Curves.easeOutBack,
+                        ),
+              ),
             Positioned(
               top: -side * 0.4,
               left: -side * 0.4,
@@ -113,7 +151,7 @@ class _SplashScreenState extends State<SplashScreen> {
                         .fade(duration: 500.ms),
                     SizedBox(height: 32.height),
                     Text(
-                          'القرآن الكريم',
+                          title,
                           style: AppTextStyles.displayLarge(
                             context,
                             color: Colors.white,
@@ -145,7 +183,8 @@ class _SplashScreenState extends State<SplashScreen> {
                           curve: Curves.easeOut,
                         ),
                     Text(
-                          'وَ کانَ فَضْلُ اللّهِ عَلَیْکَ عَظیماً',
+                          IslamicOccasions.verse(occasion) ??
+                              'وَ کانَ فَضْلُ اللّهِ عَلَیْکَ عَظیماً',
 
                           style: AppTextStyles.arabicVerse(
                             context,

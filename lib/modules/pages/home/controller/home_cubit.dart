@@ -51,6 +51,12 @@ class HomeCubit extends SafeCubit<HomeState>
       routeName: AppRouterKeys.quranIndex,
     ),
     FeatureModel(
+      name: "التفسير",
+      subtitle: "ثمانية تفاسير من علماء مصر والأزهر",
+      icon: FontAwesomeIcons.bookOpen,
+      routeName: AppRouterKeys.tafsir,
+    ),
+    FeatureModel(
       name: "سماع القرآن",
       subtitle: "تلاوات القرّاء كاملة",
       icon: FontAwesomeIcons.solidHeadphones,
@@ -61,6 +67,12 @@ class HomeCubit extends SafeCubit<HomeState>
       subtitle: "اتجاه الكعبة من مكانك",
       icon: FontAwesomeIcons.kaaba,
       routeName: AppRouterKeys.qiblah,
+    ),
+    FeatureModel(
+      name: "المفضلة",
+      subtitle: "آيات وأحاديث وأذكار حفظتها",
+      icon: FontAwesomeIcons.solidHeart,
+      routeName: AppRouterKeys.favorites,
     ),
   ];
 

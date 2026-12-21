@@ -13,4 +13,11 @@ class AppRouterKeys {
   static const String qiblah = 'qiblah';
   static const String azkarDetails = 'azkar_details';
   static const String hadithDetails = 'hadith_details';
+  static const String hifz = 'hifz';
+  static const String tafsir = 'tafsir';
+  static const String tafsirReader = 'tafsir_reader';
+  static const String wird = 'wird';
+  static const String ramadan = 'ramadan';
+  static const String occasions = 'occasions';
+  static const String favorites = 'favorites';
 }

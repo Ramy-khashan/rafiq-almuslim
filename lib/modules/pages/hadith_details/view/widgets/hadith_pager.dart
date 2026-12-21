@@ -3,7 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../../core/components/arrow_moving.dart';
 import '../../../../../core/components/loading_item.dart';
+import '../../../../../core/components/favorite_button.dart';
 import '../../../../../core/components/share/share_sheet.dart';
+import '../../../../../core/services/favorites/favorites.dart';
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/models/hadith_models.dart';
 import '../../../../../core/services/share/share_content.dart';
@@ -103,6 +105,19 @@ class HadithPage extends StatelessWidget {
                     number: hadith.number,
                   ),
                 ),
+              ),
+              FavoriteButton(
+                color: context.palette.primary,
+                favorite: () {
+                  final cubit = HadithDetailsCubit.get(context);
+                  return Favorite(
+                    kind: FavoriteKind.hadith,
+                    key: '${cubit.slug}:${hadith.number}',
+                    title:
+                        '${cubit.bookName} - حديث رقم ${convertToArabic('${hadith.number}')}',
+                    text: hadith.arab ?? '',
+                  );
+                },
               ),
               const Spacer(),
               CircleAvatar(

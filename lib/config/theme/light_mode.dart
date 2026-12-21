@@ -42,7 +42,7 @@ ThemeData light() {
         textStyle: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w700,
-        fontFamily: AppFonts.kitab,
+          fontFamily: AppFonts.kitab,
         ),
       ),
     ),

@@ -2,21 +2,25 @@ import 'package:flutter/foundation.dart';
 
 import '../../connection/concept/end_points.dart';
 import '../../connection/interfaces/api_consumer.dart';
+import '../../data/tafsir_books.dart';
 import '../../models/quran_models.dart';
+import '../../utils/functions/tafsir_text.dart';
+import '../tafsir/tafsir_repository.dart';
 
-/// Fetches the whole Quran text pack: three requests (one per edition)
-/// instead of thousands of per-ayah calls.
+/// Fetches the whole Quran text pack: three requests (two editions and one
+/// tafsir book) instead of thousands of per-ayah calls.
 ///
 /// * `quran-uthmani` -> Arabic text
 /// * `en.sahih`      -> English translation
-/// * `ar.muyassar`   -> Arabic tafseer (Al-Muyassar)
+/// * المنتخب (Quranpedia dump) -> the short Arabic tafsir under each ayah
 ///
 /// Recitation URLs are computed from the global ayah number, no request.
 class QuranImpl {
   final ApiConsumer dio;
-  QuranImpl({required this.dio});
+  final TafsirRepository tafsir;
+  QuranImpl({required this.dio, required this.tafsir});
 
-  /// [onStep] is called with the number of editions fetched so far (1..3).
+  /// [onStep] is called with the number of parts fetched so far (1..3).
   /// Returns a map from surah number (1-based) to its ayahs.
   Future<Map<int, List<QuranModel>>> fetchWholeQuran({
     void Function(int step)? onStep,
@@ -25,10 +29,14 @@ class QuranImpl {
     onStep?.call(1);
     final en = await _edition(EndPoints.editionEnglish);
     onStep?.call(2);
-    final tafseer = await _edition(EndPoints.editionTafseer);
+    // Also fills the tafsir sheet's cache for this book.
+    if (!tafsir.isDownloaded(TafsirBooks.muntakhab.id)) {
+      await tafsir.downloadBook(TafsirBooks.muntakhab.id);
+    }
+    final tafseer = await tafsir.allOf(TafsirBooks.muntakhab.id);
     onStep?.call(3);
 
-    if (ar.length != en.length || ar.length != tafseer.length) {
+    if (ar.length != en.length) {
       throw const FormatException('Quran editions have different surah counts');
     }
 
@@ -36,8 +44,7 @@ class QuranImpl {
     for (var s = 0; s < ar.length; s++) {
       final aAr = _ayahs(ar[s]);
       final aEn = _ayahs(en[s]);
-      final aTf = _ayahs(tafseer[s]);
-      if (aAr.length != aEn.length || aAr.length != aTf.length) {
+      if (aAr.length != aEn.length) {
         throw FormatException('Ayah count mismatch in surah ${s + 1}');
       }
       final list = <QuranModel>[];
@@ -49,7 +56,7 @@ class QuranImpl {
             textEn: _clean(aEn[i]['text']),
             audio: EndPoints.ayahAudio(global),
             audioFile: '',
-            tafser: _clean(aTf[i]['text']),
+            tafser: tafsirPlainText(tafseer['${s + 1}:${i + 1}'] ?? ''),
           ),
         );
       }

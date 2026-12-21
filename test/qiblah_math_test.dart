@@ -5,9 +5,18 @@ void main() {
   // Reference bearings (true north) from standard qiblah tables.
   test('bearing to the Kaaba', () {
     expect(QiblahMath.bearing(30.0444, 31.2357), closeTo(136.1, 0.3)); // Cairo
-    expect(QiblahMath.bearing(51.5074, -0.1278), closeTo(118.99, 0.3)); // London
-    expect(QiblahMath.bearing(40.7128, -74.0060), closeTo(58.48, 0.3)); // New York
-    expect(QiblahMath.bearing(-6.2088, 106.8456), closeTo(295.15, 0.3)); // Jakarta
+    expect(
+      QiblahMath.bearing(51.5074, -0.1278),
+      closeTo(118.99, 0.3),
+    ); // London
+    expect(
+      QiblahMath.bearing(40.7128, -74.0060),
+      closeTo(58.48, 0.3),
+    ); // New York
+    expect(
+      QiblahMath.bearing(-6.2088, 106.8456),
+      closeTo(295.15, 0.3),
+    ); // Jakarta
   });
 
   test('distance to the Kaaba', () {

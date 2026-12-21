@@ -5,7 +5,8 @@ enum ShareKind {
   ayah('آية قرآنية'),
   ayahs('آيات قرآنية'),
   hadith('حديث شريف'),
-  zikr('ذِكر');
+  zikr('ذِكر'),
+  tafsir('تفسير');
 
   const ShareKind(this.label);
 

@@ -66,13 +66,12 @@ class _AzkarSearchScreenState extends State<AzkarSearchScreen> {
 
     final palette = context.palette;
     final stored = AzkarSearch.storedCategories();
-    final partial = stored < AzkarData.azkarData.length;
+    final partial = stored < AzkarData.categoryCount;
     return Scaffold(
       backgroundColor: palette.scaffold,
       appBar: GradientAppBar(
-      leadingIconColor: isDark ? Colors.white : AppColors.primaryDark,
+        leadingIconColor: isDark ? Colors.white : AppColors.primaryDark,
         titleWidget: SearchField(
-
           controller: _controller,
           hint: 'ابحث في الأذكار والأدعية…',
           onChanged: _onChanged,

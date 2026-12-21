@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
+import '../../../../../core/components/favorite_button.dart';
 import '../../../../../core/components/share/share_sheet.dart';
+import '../../../../../core/services/favorites/favorites.dart';
 import '../../../../../core/models/color_model.dart';
 import '../../../../../core/services/share/share_content.dart';
 import '../../../../../core/utils/constant/app_fonts.dart';
@@ -35,25 +37,27 @@ class ZikrPage extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  BlocSelector<AzkarDetailsCubit, AzkarDetailsState, bool>(
-                    selector: (s) => s.playingIndex == index,
-                    builder: (context, playing) => IconButton(
-                      tooltip: playing ? 'إيقاف' : 'استماع',
-                      onPressed: () => cubit.togglePlay(index),
-                      icon: CircleAvatar(
-                        radius: 20.radius,
-                        child: FaIcon(
-                          playing
-                              ? FontAwesomeIcons.pause
-                              : FontAwesomeIcons.play,
-                          size: 16.radius,
+                  // Evening wording has no recording of its own.
+                  if (zikr.aUDIO?.trim().isNotEmpty ?? false)
+                    BlocSelector<AzkarDetailsCubit, AzkarDetailsState, bool>(
+                      selector: (s) => s.playingIndex == index,
+                      builder: (context, playing) => IconButton(
+                        tooltip: playing ? 'إيقاف' : 'استماع',
+                        onPressed: () => cubit.togglePlay(index),
+                        icon: CircleAvatar(
+                          radius: 20.radius,
+                          child: FaIcon(
+                            playing
+                                ? FontAwesomeIcons.pause
+                                : FontAwesomeIcons.play,
+                            size: 16.radius,
+                          ),
                         ),
                       ),
                     ),
-                  ),
                   Expanded(
                     child: Text(
-                      "( قم بتكرار عدد ${convertToArabic(cubit.targetOf(index).toString())} مره )",
+                      _repeatLabel(cubit.targetOf(index)),
                       style: TextStyle(
                         fontSize: 14.fontSize,
                         fontFamily: AppFonts.kitab,
@@ -62,6 +66,15 @@ class ZikrPage extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         color: palette.text,
                       ),
+                    ),
+                  ),
+                  FavoriteButton(
+                    color: palette.primary,
+                    favorite: () => Favorite(
+                      kind: FavoriteKind.zikr,
+                      key: '${cubit.id}:${zikr.iD ?? index}',
+                      title: cubit.title,
+                      text: arabic,
                     ),
                   ),
                   ShareIconButton(
@@ -109,4 +122,12 @@ class ZikrPage extends StatelessWidget {
       ],
     );
   }
+}
+
+/// "تُقال مرة واحدة" / "كرّرها ٣ مرات" / "كرّرها ١٠٠ مرة".
+String _repeatLabel(int n) {
+  if (n <= 1) return '( تُقال مرة واحدة )';
+  if (n == 2) return '( كرّرها مرتين )';
+  final unit = n >= 3 && n <= 10 ? 'مرات' : 'مرة';
+  return '( كرّرها ${convertToArabic('$n')} $unit )';
 }

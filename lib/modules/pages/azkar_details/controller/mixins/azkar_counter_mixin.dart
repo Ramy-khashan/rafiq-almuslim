@@ -3,7 +3,10 @@ part of '../azkar_details_cubit.dart';
 /// Repetition counters, one per zikr, capped at the zikr's REPEAT count.
 mixin AzkarCounterMixin on SafeCubit<AzkarDetailsState> {
   /// How many times the zikr at [index] should be said.
-  int targetOf(int index) => state.azkar[index].rEPEAT ?? 1;
+  int targetOf(int index) {
+    final z = state.azkar[index];
+    return zikrRepeat(z.rEPEAT, z.aRABICTEXT);
+  }
 
   bool isComplete(int index) => state.counters[index] >= targetOf(index);
 

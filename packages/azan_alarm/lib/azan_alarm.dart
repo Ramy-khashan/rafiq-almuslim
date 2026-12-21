@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -107,4 +108,27 @@ class AzanAlarm {
   /// True when the device has an Arabic text-to-speech voice.
   static Future<bool> arabicVoiceAvailable() async =>
       await _call<bool>('arabicVoiceAvailable') ?? false;
+
+  static StreamController<Map<dynamic, dynamic>>? _taps;
+
+  /// Taps on an alarm's notification while the app is running:
+  /// `{kind, title, body}`.
+  static Stream<Map<dynamic, dynamic>> get taps {
+    final existing = _taps;
+    if (existing != null) return existing.stream;
+    final c = StreamController<Map<dynamic, dynamic>>.broadcast();
+    _taps = c;
+    if (supported) {
+      _ch.setMethodCallHandler((call) async {
+        if (call.method == 'tapped' && call.arguments is Map) {
+          c.add(call.arguments as Map);
+        }
+      });
+    }
+    return c.stream;
+  }
+
+  /// The alarm notification tap that launched the app, once; else null.
+  static Future<Map<dynamic, dynamic>?> takeLaunchTap() =>
+      _call<Map<dynamic, dynamic>>('takeLaunchTap');
 }

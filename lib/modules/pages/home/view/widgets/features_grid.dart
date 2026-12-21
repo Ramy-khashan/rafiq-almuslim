@@ -9,7 +9,7 @@ import 'feature_card.dart';
 import 'section_title.dart';
 
 /// Feature shortcuts as a small bento grid: the Mushaf as a full-width tile,
-/// the other features in one row of equal tiles beneath it.
+/// the other features in rows of two equal tiles beneath it.
 class FeaturesGrid extends StatelessWidget {
   const FeaturesGrid({super.key});
 
@@ -23,22 +23,27 @@ class FeaturesGrid extends StatelessWidget {
       children: [
         HeroFeatureTile(feature: features.first, onTap: () => open(0)),
         SizedBox(height: gap),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (var i = 1; i < features.length; i++) ...[
-                if (i > 1) SizedBox(width: gap),
-                Expanded(
-                  child: FeatureTile(
-                    feature: features[i],
-                    onTap: () => open(i),
+        // The other features two to a row.
+        for (var row = 1; row < features.length; row += 2) ...[
+          if (row > 1) SizedBox(height: gap),
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                // A last tile on its own takes the whole row.
+                for (var i = row; i < row + 2 && i < features.length; i++) ...[
+                  if (i > row) SizedBox(width: gap),
+                  Expanded(
+                    child: FeatureTile(
+                      feature: features[i],
+                      onTap: () => open(i),
+                    ),
                   ),
-                ),
+                ],
               ],
-            ],
+            ),
           ),
-        ),
+        ],
       ],
     );
 

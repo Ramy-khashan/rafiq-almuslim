@@ -43,7 +43,7 @@ ThemeData dark() {
         textStyle: const TextStyle(
           fontSize: 18,
           fontWeight: FontWeight.w700,
-        fontFamily: AppFonts.kitab,
+          fontFamily: AppFonts.kitab,
         ),
       ),
     ),
@@ -67,6 +67,6 @@ ThemeData dark() {
       space: 1,
       thickness: 1,
     ),
-    fontFamily:AppFonts.kitab,
+    fontFamily: AppFonts.kitab,
   );
 }

@@ -10,16 +10,21 @@ import '../controller/mushaf_reader_cubit.dart';
 import 'widgets/mushaf_app_bar.dart';
 import 'widgets/mushaf_drawer.dart';
 import 'widgets/mushaf_page.dart';
+import 'widgets/wird_done_bar.dart';
 
 /// Mushaf page reader. Its [MushafReaderCubit] is provided by the route.
 class MushafReaderScreen extends StatefulWidget {
   final List<FullQuranModel> surah;
   final int index;
 
+  /// Reading the daily wird: shows [WirdDoneBar].
+  final bool wird;
+
   const MushafReaderScreen({
     super.key,
     required this.surah,
     required this.index,
+    this.wird = false,
   });
 
   /// Opens the reader at [page], picking the surah that starts on / contains it.
@@ -62,6 +67,7 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
       backgroundColor: context.palette.scaffold,
       endDrawer: SurahDrawer(surah: widget.surah, index: widget.index),
       appBar: MushafAppBar(surahs: widget.surah, index: widget.index),
+      bottomNavigationBar: widget.wird ? const WirdDoneBar() : null,
       body: SafeArea(
         child: ColoredBox(
           color: context.isDarkTheme

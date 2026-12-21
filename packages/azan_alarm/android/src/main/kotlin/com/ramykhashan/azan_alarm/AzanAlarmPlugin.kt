@@ -1,17 +1,29 @@
 package com.ramykhashan.azan_alarm
 
 import android.content.Context
+import android.content.Intent
 import io.flutter.embedding.engine.plugins.FlutterPlugin
+import io.flutter.embedding.engine.plugins.activity.ActivityAware
+import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
+import io.flutter.plugin.common.PluginRegistry
 
 /**
  * Registered in every Flutter engine (the app and the WorkManager background
  * isolate), so prayer alarms can be rescheduled from both.
  */
-class AzanAlarmPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
+class AzanAlarmPlugin :
+    FlutterPlugin,
+    MethodChannel.MethodCallHandler,
+    ActivityAware,
+    PluginRegistry.NewIntentListener {
     private lateinit var channel: MethodChannel
     private lateinit var ctx: Context
+    private var activity: ActivityPluginBinding? = null
+
+    /** The notification tap that launched the activity, until Dart takes it. */
+    private var launchTap: Map<String, String>? = null
 
     override fun onAttachedToEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         ctx = binding.applicationContext
@@ -21,6 +33,45 @@ class AzanAlarmPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
 
     override fun onDetachedFromEngine(binding: FlutterPlugin.FlutterPluginBinding) {
         channel.setMethodCallHandler(null)
+    }
+
+    // ── Notification taps (only the app's engine has an activity) ──────────
+
+    override fun onAttachedToActivity(binding: ActivityPluginBinding) {
+        activity = binding
+        binding.addOnNewIntentListener(this)
+        launchTap = takeTap(binding.activity.intent)
+    }
+
+    override fun onDetachedFromActivityForConfigChanges() = onDetachedFromActivity()
+
+    override fun onReattachedToActivityForConfigChanges(binding: ActivityPluginBinding) {
+        activity = binding
+        binding.addOnNewIntentListener(this)
+    }
+
+    override fun onDetachedFromActivity() {
+        activity?.removeOnNewIntentListener(this)
+        activity = null
+    }
+
+    override fun onNewIntent(intent: Intent): Boolean {
+        takeTap(intent)?.let { channel.invokeMethod("tapped", it) }
+        return false
+    }
+
+    /** Reads and removes the tap extras, so a recreated activity won't reopen it. */
+    private fun takeTap(intent: Intent?): Map<String, String>? {
+        val title = intent?.getStringExtra(AzanNotifier.EXTRA_TAP_TITLE) ?: return null
+        val tap = mapOf(
+            "kind" to (intent.getStringExtra(AzanNotifier.EXTRA_TAP_KIND) ?: ""),
+            "title" to title,
+            "body" to (intent.getStringExtra(AzanNotifier.EXTRA_TAP_BODY) ?: ""),
+        )
+        intent.removeExtra(AzanNotifier.EXTRA_TAP_KIND)
+        intent.removeExtra(AzanNotifier.EXTRA_TAP_TITLE)
+        intent.removeExtra(AzanNotifier.EXTRA_TAP_BODY)
+        return tap
     }
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
@@ -54,6 +105,10 @@ class AzanAlarmPlugin : FlutterPlugin, MethodChannel.MethodCallHandler {
                     result.success(null)
                 }
                 "isPreviewPlaying" -> result.success(AzanPlayer.isPlaying)
+                "takeLaunchTap" -> {
+                    result.success(launchTap)
+                    launchTap = null
+                }
                 "arabicVoiceAvailable" -> AzanSpeaker.arabicAvailable(ctx) { result.success(it) }
                 else -> result.notImplemented()
             }

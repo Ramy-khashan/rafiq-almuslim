@@ -19,6 +19,7 @@ import 'widgets/dedication_card.dart';
 import 'widgets/downloads_section.dart';
 import 'widgets/prayer_settings_section.dart';
 import 'widgets/settings_card.dart';
+import 'widgets/worship_settings_section.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -52,6 +53,9 @@ class SettingsScreen extends StatelessWidget {
                     SizedBox(height: 24.height),
                     const PrayerSettingsSection(),
                     SizedBox(height: 24.height),
+                    const WorshipSettingsSection(),
+                    SizedBox(height: 24.height),
+                    const DeveloperSection(),
 
                     if (kDebugMode) ...[
                       const SettingsGroupHeader(

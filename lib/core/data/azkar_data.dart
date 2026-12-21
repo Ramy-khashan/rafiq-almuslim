@@ -1,6 +1,11 @@
 import '../models/azkar_models.dart';
+import 'morning_evening_azkar.dart';
 
 class AzkarData {
+  /// Hisn al-Muslim categories (the evening list is built from the morning
+  /// one, see [MorningEveningAzkar]).
+  static const int categoryCount = 132;
+
   static List<AzkarItemModel> azkarData = [
     AzkarItemModel(id: 1, title: "أذكار الاستيقاظ من النوم"),
     AzkarItemModel(id: 2, title: "دعاء ُلبْس الثوب"),
@@ -28,7 +33,8 @@ class AzkarData {
     AzkarItemModel(id: 24, title: "الدعاء بعد التشهد الأخير قبل السلام"),
     AzkarItemModel(id: 25, title: "الأذكار بعد السلام من الصلاة"),
     AzkarItemModel(id: 26, title: "دعاء صلاة الاستخارة"),
-    AzkarItemModel(id: 27, title: "أذكار الصباح والمساء"),
+    AzkarItemModel(id: MorningEveningAzkar.morningId, title: "أذكار الصباح"),
+    AzkarItemModel(id: MorningEveningAzkar.eveningId, title: "أذكار المساء"),
     AzkarItemModel(id: 28, title: "أذكار النوم"),
     AzkarItemModel(id: 29, title: "الدعاء إذا تقلب ليلا"),
     AzkarItemModel(id: 30, title: "دعاء الفزع في النوم و من بُلِيَ بالوحشة"),

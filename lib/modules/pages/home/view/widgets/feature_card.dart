@@ -12,7 +12,11 @@ import '../../../../../core/utils/functions/responsive.dart';
 /// The main shortcut (the Mushaf), full width: teal tile with a faint gold
 /// eight-point-star pattern and the glyph in a gold ring.
 class HeroFeatureTile extends StatelessWidget {
-  const HeroFeatureTile({super.key, required this.feature, required this.onTap});
+  const HeroFeatureTile({
+    super.key,
+    required this.feature,
+    required this.onTap,
+  });
 
   final FeatureModel feature;
   final VoidCallback onTap;
@@ -229,7 +233,11 @@ class _StarPatternPainter extends CustomPainter {
     const half = cell * 0.3;
     var row = 0;
     for (var y = 0.0; y < size.height + cell; y += cell, row++) {
-      for (var x = row.isOdd ? cell / 2 : 0.0; x < size.width + cell; x += cell) {
+      for (
+        var x = row.isOdd ? cell / 2 : 0.0;
+        x < size.width + cell;
+        x += cell
+      ) {
         for (final a in const [0.0, math.pi / 4]) {
           canvas.save();
           canvas.translate(x, y);

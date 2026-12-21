@@ -29,6 +29,29 @@ class StorageKey {
   static const String preAlertMinutes = "pre_alert_minutes";
   static const String preAlertVoice = "pre_alert_voice";
 
+  static const String hifzSettings = "hifz_settings";
+  static const String tafsirBook = "tafsir_book";
+
+  // Hijri date, Ramadan and the developer preview.
+  static const String hijriAdjust = "hijri_adjust";
+  static const String devOccasion = "dev_occasion";
+  static const String devRamadanDay = "dev_ramadan_day";
+  static const String devUnlocked = "dev_unlocked";
+  static const String ramadanGreetedYear = "ramadan_greeted_year";
+  static String occasionGreeted(String occasion) => "greeted_$occasion";
+  static const String seasonalIcon = "seasonal_icon";
+
+  // Daily wird / khatma (one JSON record) and its reminders.
+  static const String khatma = "khatma_state";
+  static const String wirdRemindersOn = "wird_reminders_on";
+  static const String wirdMorningMinutes = "wird_morning_minutes";
+  static const String wirdEveningMinutes = "wird_evening_minutes";
+
+  // Ramadan records, keyed by Hijri year: tarawih nights and challenges.
+  static String tarawih(int year) => "tarawih_$year";
+  static String ramadanChallenges(int year) => "ramadan_challenges_$year";
+  static const String tarawihReminderOn = "tarawih_reminder_on";
+
   static const String batteryPromptAt = "battery_prompt_at";
   static const String lastPrayerRefresh = "last_prayer_refresh";
 
@@ -48,4 +71,6 @@ class StorageKey {
   static const String lastReadSurahIndex = "last_read_surah_index";
   static const String lastReadPage = "last_read_page";
   static const String mushafBookmarks = "mushaf_bookmarks";
+  static const String readingPositions = "reading_positions";
+  static const String favorites = "favorites";
 }

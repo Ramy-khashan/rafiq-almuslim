@@ -22,6 +22,10 @@ object AzanNotifier {
 
     private const val COLOR = 0xFF045C5D.toInt()
 
+    const val EXTRA_TAP_KIND = "azan_alarm.tap_kind"
+    const val EXTRA_TAP_TITLE = "azan_alarm.tap_title"
+    const val EXTRA_TAP_BODY = "azan_alarm.tap_body"
+
     fun ensureChannels(ctx: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val nm = ctx.getSystemService(NotificationManager::class.java)
@@ -73,7 +77,7 @@ object AzanNotifier {
                 ).build(),
             )
         } else {
-            openApp(ctx, a.id)?.let { b.setContentIntent(it) }
+            openApp(ctx, a)?.let { b.setContentIntent(it) }
         }
         return b.build()
     }
@@ -104,11 +108,15 @@ object AzanNotifier {
     private fun appDrawable(ctx: Context, name: String): Int? =
         ctx.resources.getIdentifier(name, "drawable", ctx.packageName).takeIf { it != 0 }
 
-    private fun openApp(ctx: Context, id: Int): PendingIntent? {
+    /** Opens the app on this alert's content (see [AzanAlarmPlugin]). */
+    private fun openApp(ctx: Context, a: AzanAlarm): PendingIntent? {
         val launch = ctx.packageManager.getLaunchIntentForPackage(ctx.packageName) ?: return null
         launch.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        launch.putExtra(EXTRA_TAP_KIND, a.kind)
+            .putExtra(EXTRA_TAP_TITLE, a.title)
+            .putExtra(EXTRA_TAP_BODY, a.body)
         return PendingIntent.getActivity(
-            ctx, id, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ctx, a.id, launch, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
     }
 

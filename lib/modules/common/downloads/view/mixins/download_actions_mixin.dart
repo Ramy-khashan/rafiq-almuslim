@@ -3,8 +3,10 @@ import 'package:flutter/widgets.dart';
 import '../../../../../core/components/confirm_dialog.dart';
 import '../../../../../core/components/mushaf_download_action.dart';
 import '../../../../../core/repository/audio_download/audio_download_repository.dart';
+import '../../../../../core/repository/azkar/azkar_audio_repository.dart';
 import '../../../../../core/repository/hadith_cache/hadith_cache_repository.dart';
 import '../../../../../core/repository/mushaf/mushaf_page_repository.dart';
+import '../../../../../core/repository/tafsir/tafsir_repository.dart';
 import '../../../../../core/services/data_init/data_init_service.dart';
 import '../../../../../core/utils/functions/service_locator.dart';
 
@@ -15,6 +17,8 @@ mixin DownloadActionsMixin<T extends StatefulWidget> on State<T> {
   final MushafPageRepository mushaf = sl<MushafPageRepository>();
   final HadithCacheRepository hadith = sl<HadithCacheRepository>();
   final AudioDownloadRepository audio = sl<AudioDownloadRepository>();
+  final TafsirRepository tafsir = sl<TafsirRepository>();
+  final AzkarAudioRepository azkarAudio = sl<AzkarAudioRepository>();
 
   /// Refreshes the pack statuses from storage.
   void refreshStatuses() {
@@ -59,6 +63,21 @@ mixin DownloadActionsMixin<T extends StatefulWidget> on State<T> {
   Future<void> deleteHadithBook(String slug, String name) async {
     if (await _confirm('حذف كتاب $name', 'سيتم حذفه من الجهاز.')) {
       await hadith.deleteBook(slug);
+    }
+  }
+
+  Future<void> deleteTafsirBook(int id, String name) async {
+    if (await _confirm('حذف $name', 'سيتم حذفه من الجهاز.')) {
+      await tafsir.delete(id);
+    }
+  }
+
+  Future<void> deleteAzkarAudio() async {
+    if (await _confirm(
+      'حذف صوت الأذكار',
+      'سيتم حذف كل تسجيلات الأذكار المحمّلة.',
+    )) {
+      await azkarAudio.deleteAll();
     }
   }
 

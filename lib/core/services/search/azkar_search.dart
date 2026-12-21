@@ -1,6 +1,7 @@
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 import '../../data/azkar_data.dart';
+import '../../data/morning_evening_azkar.dart';
 import '../../models/azkar_models.dart';
 import '../../utils/constant/app_string.dart';
 import '../../utils/functions/arabic_search.dart';
@@ -39,8 +40,14 @@ class AzkarSearch {
         titles.add(AzkarSearchHit(categoryId: c.id, categoryTitle: c.title));
       }
       if (box == null || texts.length >= limit) continue;
-      final items = HiveInit.readList<AzkarModel>(box, c.id - 1);
-      for (final z in items ?? const <AzkarModel>[]) {
+      final stored = HiveInit.readList<AzkarModel>(
+        box,
+        MorningEveningAzkar.sourceOf(c.id) - 1,
+      );
+      final items = stored == null
+          ? const <AzkarModel>[]
+          : MorningEveningAzkar.view(c.id, stored);
+      for (final z in items) {
         final t = z.aRABICTEXT;
         if (t == null || !query.matches(t)) continue;
         texts.add(

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/components/gradient_app_bar.dart';
 import '../../../../core/data/hadith_data.dart';
+import '../../../../core/data/tafsir_books.dart';
+import '../../../../core/repository/azkar/azkar_audio_repository.dart';
 import '../../../../core/models/color_model.dart';
 import '../../../../core/services/download/storage_paths.dart';
 import '../../../../core/utils/constant/app_colors.dart';
@@ -46,6 +48,25 @@ class _DownloadsScreenState extends State<DownloadsScreen>
       onDownload: data.downloadAzkarPack,
       onDelete: deleteAzkarPack,
     ),
+    (_) => PackTile(
+      icon: Icons.headphones_rounded,
+      title: 'صوت أذكار الصباح والمساء',
+      progress: azkarAudio.progressFor(AzkarAudioRepository.morningEvening),
+      sizeLabel: () => '١٣ م.ب تقريبًا',
+      onDownload: () =>
+          azkarAudio.download(AzkarAudioRepository.morningEvening),
+      onCancel: () => azkarAudio.cancel(AzkarAudioRepository.morningEvening),
+      onDelete: deleteAzkarAudio,
+    ),
+    (_) => PackTile(
+      icon: Icons.library_music_rounded,
+      title: 'صوت كل الأذكار',
+      progress: azkarAudio.progressFor(AzkarAudioRepository.all),
+      sizeLabel: () => AppStorage.formatBytes(azkarAudio.sizeBytes()),
+      onDownload: () => azkarAudio.download(AzkarAudioRepository.all),
+      onCancel: () => azkarAudio.cancel(AzkarAudioRepository.all),
+      onDelete: deleteAzkarAudio,
+    ),
     (_) => const DownloadSection('المصحف'),
     (_) => PackTile(
       icon: Icons.auto_stories_rounded,
@@ -67,6 +88,17 @@ class _DownloadsScreenState extends State<DownloadsScreen>
         onDownload: () => hadith.downloadBook(book.slug),
         onCancel: () => hadith.cancel(book.slug),
         onDelete: () => deleteHadithBook(book.slug, book.name),
+      ),
+    (_) => const DownloadSection('كتب التفسير'),
+    for (final book in TafsirBooks.all)
+      (_) => PackTile(
+        icon: Icons.chrome_reader_mode_rounded,
+        title: book.name,
+        progress: tafsir.progressFor(book.id),
+        sizeLabel: () => book.sizeLabel,
+        onDownload: () => tafsir.downloadBook(book.id),
+        onCancel: () => tafsir.cancel(book.id),
+        onDelete: () => deleteTafsirBook(book.id, book.name),
       ),
     (_) => const DownloadSection('التلاوات الصوتية'),
     (_) => AudioDownloadsTile(repository: audio, onDeleteAll: deleteAllAudio),

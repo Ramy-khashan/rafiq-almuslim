@@ -41,9 +41,11 @@ mixin AzkarAudioMixin on SafeCubit<AzkarDetailsState> {
       if (_player == null) await sl<AudioPlayerCubit>().release();
       final player = _audio;
       if (player.playing) await player.stop();
+      // A downloaded recording plays offline.
+      final local = sl<AzkarAudioRepository>().fileFor(state.azkar[index].iD);
       await player.setAudioSource(
         AudioSource.uri(
-          Uri.parse(url.trim()),
+          local?.uri ?? Uri.parse(url.trim()),
           tag: MediaItem(
             id: 'azkar-$index-${url.hashCode}',
             title: 'الأذكار',

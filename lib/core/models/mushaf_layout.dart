@@ -73,6 +73,26 @@ class MushafLayoutRepository {
   static Future<MushafPageLayout> page(int page) async =>
       (await all())[page - 1];
 
+  static Future<Map<int, List<int>>>? _ayahPages;
+
+  /// Mushaf page of each ayah of [surah] (index 0 = ayah 1): the page its
+  /// first word is on.
+  static Future<List<int>> pagesOfSurah(int surah) async =>
+      (await (_ayahPages ??= _buildAyahPages()))[surah] ?? const [];
+
+  static Future<Map<int, List<int>>> _buildAyahPages() async {
+    final out = <int, List<int>>{};
+    for (final p in await all()) {
+      for (final line in p.lines.whereType<AyahLine>()) {
+        for (final w in line.words) {
+          final list = out.putIfAbsent(w.surah, () => <int>[]);
+          if (list.length < w.ayah) list.add(p.page);
+        }
+      }
+    }
+    return out;
+  }
+
   static Future<List<MushafPageLayout>> _load() async {
     final raw = await rootBundle.loadString('assets/json/mushaf_pages.json');
     return compute(parse, raw);

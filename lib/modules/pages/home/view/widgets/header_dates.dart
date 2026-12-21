@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hijri/hijri_calendar.dart';
 import 'package:intl/intl.dart' as intl;
 
+import '../../../../../core/services/worship/ramadan_calendar.dart';
 import '../../../../../core/utils/constant/app_text_styles.dart';
 import '../../controller/home_cubit.dart';
 import 'icon_circle_button.dart';
@@ -18,7 +19,7 @@ class HeaderDates extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hijri = HijriCalendar.now();
+    final hijri = RamadanCalendar.hijri();
     final hijriStr = HijriCalendar.setLocal(
       "ar",
     ).format(hijri.hYear, hijri.hMonth, hijri.hDay, "dd MMMM yyyy");

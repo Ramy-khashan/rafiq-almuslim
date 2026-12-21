@@ -10,10 +10,12 @@ import '../../connection/interfaces/api_consumer.dart';
 import '../../connection/interfaces/network_info.dart';
 import '../../repository/audio_download/audio_download_repository.dart';
 import '../../repository/azkar/azkar_repository_impl.dart';
+import '../../repository/azkar/azkar_audio_repository.dart';
 import '../../repository/hadith_cache/hadith_cache_repository.dart';
 import '../../repository/hadiths_details/hadiths_details_repository_impl.dart';
 import '../../repository/mushaf/mushaf_page_repository.dart';
 import '../../repository/quran_head_line/quran_impl.dart';
+import '../../repository/tafsir/tafsir_repository.dart';
 import '../../services/download/storage_paths.dart';
 
 final sl = GetIt.instance;
@@ -44,7 +46,11 @@ Future<void> serviceLocator() async {
   sl.registerLazySingleton<AzkarRepositoryImpl>(
     () => AzkarRepositoryImpl(dio: sl<ApiConsumer>()),
   );
-  sl.registerLazySingleton<QuranImpl>(() => QuranImpl(dio: sl<ApiConsumer>()));
+  sl.registerLazySingleton<TafsirRepository>(() => TafsirRepository());
+  sl.registerLazySingleton<AzkarAudioRepository>(() => AzkarAudioRepository());
+  sl.registerLazySingleton<QuranImpl>(
+    () => QuranImpl(dio: sl<ApiConsumer>(), tafsir: sl<TafsirRepository>()),
+  );
   sl.registerLazySingleton<HadithCacheRepository>(
     () => HadithCacheRepository(remote: sl<HadithsDetailsRepositoryImpl>()),
   );

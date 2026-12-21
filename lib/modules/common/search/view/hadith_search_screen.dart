@@ -186,7 +186,7 @@ class _HadithSearchScreenState extends State<HadithSearchScreen> {
     return Scaffold(
       backgroundColor: palette.scaffold,
       appBar: GradientAppBar(
-      leadingIconColor: isDark ? Colors.white : AppColors.primaryDark,
+        leadingIconColor: isDark ? Colors.white : AppColors.primaryDark,
 
         titleWidget: SearchField(
           controller: _controller,

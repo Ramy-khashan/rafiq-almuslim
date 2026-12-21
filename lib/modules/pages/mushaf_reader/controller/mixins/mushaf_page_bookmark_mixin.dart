@@ -5,6 +5,7 @@ part of '../mushaf_reader_cubit.dart';
 mixin MushafPageBookmarkMixin on SafeCubit<MushafReaderState> {
   int get surahIndex;
   int get firstPage;
+  bool get spansSurahs;
 
   /// [pageOffset] is the PageView index inside this surah.
   void onPageChanged(int pageOffset) {
@@ -14,8 +15,15 @@ mixin MushafPageBookmarkMixin on SafeCubit<MushafReaderState> {
   }
 
   void saveLastRead(int page) {
-    PreferenceUtils.setInt(StorageKey.lastReadSurahIndex, surahIndex);
-    PreferenceUtils.setInt(StorageKey.lastReadPage, page);
+    // Across surahs the page decides the surah when reopening (-1).
+    PreferenceUtils.setInt(
+      StorageKey.lastReadSurahIndex,
+      spansSurahs ? -1 : surahIndex,
+    );
+    PreferenceUtils.setInt(
+      StorageKey.lastReadPage,
+      page,
+    ).then((_) => ReadingPositions.revision.value++);
   }
 
   void loadBookmarks() {

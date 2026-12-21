@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 
 import '../../connection/concept/exceptions.dart';
+import '../../data/morning_evening_azkar.dart';
 import '../../models/azkar_models.dart';
 import '../../models/download_models.dart';
 import '../../models/quran_models.dart';
@@ -76,13 +77,16 @@ class DataInitService {
 
   /// Returns azkar for category [id] (1-based).
   Future<List<AzkarModel>> getAzkar(int id) async {
-    final key = id - 1;
+    final source = MorningEveningAzkar.sourceOf(id);
+    final key = source - 1;
     final cached = HiveInit.readList<AzkarModel>(_azkarBox, key);
-    if (cached != null && cached.isNotEmpty) return cached;
+    if (cached != null && cached.isNotEmpty) {
+      return MorningEveningAzkar.view(id, cached);
+    }
 
-    final list = await _fetchAzkarCategory(id);
+    final list = await _fetchAzkarCategory(source);
     if (list.isNotEmpty) await _azkarBox.put(key, list);
-    return list;
+    return MorningEveningAzkar.view(id, list);
   }
 
   /// Returns ayahs for surah [surahNumber] (1-based). When the Quran pack is

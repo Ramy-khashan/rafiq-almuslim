@@ -8,9 +8,12 @@ import 'package:just_audio_platform_interface/just_audio_platform_interface.dart
 import 'package:workmanager/workmanager.dart';
 
 import 'core/services/data_init/data_init_service.dart';
+import 'core/services/notification/notification_router.dart';
+import 'core/services/worship/seasonal_icon.dart';
 import 'core/services/notification/notification_services.dart';
 import 'core/services/prayer/alarm_maintenance.dart';
 import 'core/services/prayer/prayer_background.dart';
+import 'core/utils/functions/device_kind.dart';
 import 'core/utils/functions/hive_init.dart';
 import 'core/utils/functions/service_locator.dart';
 import 'core/utils/functions/shared_preferance_utils.dart';
@@ -68,6 +71,7 @@ Future<void> main() async {
     _initAudio(),
     initializeDateFormatting("ar", null),
     PreferenceUtils.init(),
+    DeviceKind.init(),
   ]);
   await Future.wait<void>([
     serviceLocator(),
@@ -90,6 +94,8 @@ Future<void> _postStartup() async {
   try {
     await Workmanager().initialize(callbackDispatcher);
     await NotificationService().initNotification();
+    await NotificationRouter.listenToAzanTaps();
+    SeasonalIcon.init();
     await registerPrayerDailyRefresh();
   } catch (e, st) {
     debugPrint('post-startup failed: $e\n$st');

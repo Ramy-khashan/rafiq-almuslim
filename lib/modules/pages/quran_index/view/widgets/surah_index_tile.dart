@@ -20,11 +20,15 @@ class SurahIndexTile extends StatelessWidget {
     required this.index,
     required this.surah,
     this.animated = true,
+    this.onTap,
   });
 
   final int index;
   final QuranSurahModel surah;
   final bool animated;
+
+  /// Defaults to opening the surah in the text reader.
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -57,11 +61,13 @@ class SurahIndexTile extends StatelessWidget {
         borderRadius: radius,
         child: InkWell(
           borderRadius: radius,
-          onTap: () => RouterHandler.navigate(
-            context,
-            AppRouterKeys.surah,
-            extra: SurahArgs(surahs: SurahHeadData.surahhead, index: index),
-          ),
+          onTap:
+              onTap ??
+              () => RouterHandler.navigate(
+                context,
+                AppRouterKeys.surah,
+                extra: SurahArgs(surahs: SurahHeadData.surahhead, index: index),
+              ),
           child: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: 14.width,

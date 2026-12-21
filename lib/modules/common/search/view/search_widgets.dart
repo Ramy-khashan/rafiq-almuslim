@@ -83,18 +83,10 @@ class SearchField extends StatelessWidget {
       autofocus: true,
       onChanged: onChanged,
       textInputAction: TextInputAction.search,
-       style: TextStyle(
-        fontFamily: AppFonts.kitab,
-        fontSize: 16.fontSize,
-   
-      ),
+      style: TextStyle(fontFamily: AppFonts.kitab, fontSize: 16.fontSize),
       decoration: InputDecoration(
         hintText: hint,
-        hintStyle: TextStyle(
-          fontFamily: AppFonts.kitab,
-          fontSize: 15.fontSize,
-          
-        ),
+        hintStyle: TextStyle(fontFamily: AppFonts.kitab, fontSize: 15.fontSize),
         border: InputBorder.none,
         suffixIcon: ListenableBuilder(
           listenable: controller,
@@ -102,7 +94,7 @@ class SearchField extends StatelessWidget {
               ? const SizedBox.shrink()
               : IconButton(
                   tooltip: 'مسح',
-                  icon: const Icon(Icons.close_rounded ),
+                  icon: const Icon(Icons.close_rounded),
                   onPressed: () {
                     controller.clear();
                     onChanged('');

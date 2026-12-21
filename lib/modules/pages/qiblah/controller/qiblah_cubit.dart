@@ -116,8 +116,10 @@ class QiblahCubit extends SafeCubit<QiblahState> {
 
   void _onCompass(CompassEvent event) {
     final raw = event.heading;
-    // iOS sends -1 (+ orientation offset) while it has no true heading yet.
-    if (raw == null || raw.isNaN || raw < 0) return;
+    // iOS sends -1 while it has no true heading yet; in landscape its valid
+    // headings can be negative (trueHeading - 90), so only -1 is skipped.
+    // Android headings are always in [0, 360).
+    if (raw == null || raw.isNaN || raw == -1) return;
     final trueHeading = QiblahMath.normalize(
       _magnetic ? raw + _declination : raw,
     );

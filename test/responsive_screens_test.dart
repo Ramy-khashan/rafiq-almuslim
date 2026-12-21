@@ -25,6 +25,7 @@ import 'package:quran_app/modules/pages/hadith_details/view/hadith_details_scree
 import 'package:quran_app/modules/pages/surah/controller/surah_cubit.dart';
 import 'package:quran_app/modules/pages/surah/view/surah_screen.dart';
 import 'package:quran_app/core/repository/audio_download/audio_download_repository.dart';
+import 'package:quran_app/core/repository/azkar/azkar_audio_repository.dart';
 import 'package:quran_app/core/repository/hadith_cache/hadith_cache_repository.dart';
 import 'package:quran_app/core/repository/hadiths_details/hadiths_details_repository_impl.dart';
 import 'package:quran_app/core/utils/functions/responsive.dart';
@@ -227,6 +228,9 @@ void main() {
       sl.registerLazySingleton<AudioDownloadRepository>(
         _NoFilesAudioRepository.new,
       );
+    }
+    if (!sl.isRegistered<AzkarAudioRepository>()) {
+      sl.registerLazySingleton<AzkarAudioRepository>(AzkarAudioRepository.new);
     }
     if (!sl.isRegistered<HadithCacheRepository>()) {
       sl.registerLazySingleton<HadithCacheRepository>(

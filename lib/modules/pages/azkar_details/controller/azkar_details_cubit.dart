@@ -7,6 +7,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
 import '../../../../core/models/azkar_models.dart';
+import '../../../../core/repository/azkar/azkar_audio_repository.dart';
 import '../../../../core/services/data_init/data_init_service.dart';
 import '../../../../core/utils/constant/app_assets.dart';
 import '../../../../core/utils/constant/app_enum.dart';
@@ -14,6 +15,7 @@ import '../../../../core/utils/constant/storage_key.dart';
 import '../../../../core/utils/functions/safe_cubit.dart';
 import '../../../../core/utils/functions/service_locator.dart';
 import '../../../../core/utils/functions/shared_preferance_utils.dart';
+import '../../../../core/utils/functions/zikr_repeat.dart';
 import '../../audio_player/controller/audio_player_cubit.dart';
 
 part 'azkar_details_state.dart';

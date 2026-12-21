@@ -16,18 +16,26 @@ import '../../modules/pages/azkar_details/controller/azkar_details_cubit.dart';
 import '../../modules/pages/azkar_details/view/azkar_details_screen.dart';
 import '../../modules/pages/hadith_details/controller/hadith_details_cubit.dart';
 import '../../modules/pages/hadith_details/view/hadith_details_screen.dart';
+import '../../modules/pages/hifz/controller/hifz_cubit.dart';
+import '../../modules/pages/hifz/view/hifz_screen.dart';
 import '../../modules/pages/mushaf_index/controller/mushaf_index_cubit.dart';
 import '../../modules/pages/mushaf_index/view/mushaf_index_screen.dart';
 import '../../modules/pages/mushaf_reader/controller/mushaf_reader_cubit.dart';
 import '../../modules/pages/mushaf_reader/view/mushaf_reader_screen.dart';
 import '../../modules/pages/qiblah/view/qiblah_screen.dart';
 import '../../modules/pages/quran_index/view/quran_index_screen.dart';
+import '../../modules/pages/occasions/view/occasions_screen.dart';
+import '../../modules/pages/ramadan/view/ramadan_screen.dart';
 import '../../modules/pages/reciter_surahs/controller/reciter_surahs_cubit.dart';
 import '../../modules/pages/reciter_surahs/view/reciter_surahs_screen.dart';
 import '../../modules/pages/reciters/controller/reciters_cubit.dart';
 import '../../modules/pages/reciters/view/reciters_screen.dart';
 import '../../modules/pages/surah/controller/surah_cubit.dart';
+import '../../modules/pages/favorites/view/favorites_screen.dart';
 import '../../modules/pages/surah/view/surah_screen.dart';
+import '../../modules/pages/tafsir/view/tafsir_index_screen.dart';
+import '../../modules/pages/tafsir/view/tafsir_reader_screen.dart';
+import '../../modules/pages/wird/view/wird_screen.dart';
 import '../../quran_app.dart';
 import 'app_router_keys.dart';
 
@@ -67,14 +75,20 @@ final GoRouter appRouter = GoRouter(
     getRouteInstance(AppRouterKeys.mushafReader, (state) {
       final args = state.extra as MushafReaderArgs;
       final pages = args.surahs[args.index].pages;
+      final range = args.pageRange;
       return BlocProvider(
         create: (_) => MushafReaderCubit(
           surahIndex: args.index,
-          firstPage: pages.first as int,
-          lastPage: pages.last as int,
+          firstPage: range?.$1 ?? pages.first as int,
+          lastPage: range?.$2 ?? pages.last as int,
           initialPage: args.initialPage,
+          spansSurahs: range != null,
         ),
-        child: MushafReaderScreen(surah: args.surahs, index: args.index),
+        child: MushafReaderScreen(
+          surah: args.surahs,
+          index: args.index,
+          wird: args.wird,
+        ),
       );
     }),
     getRouteInstance(AppRouterKeys.quranIndex, (_) => const QuranIndexScreen()),
@@ -85,6 +99,7 @@ final GoRouter appRouter = GoRouter(
           // surahNumber is 1-based.
           surahNumber: args.index + 1,
           surahName: args.surahs[args.index].nameAr,
+          initialAyah: args.initialAyah,
         )..load(),
         child: SurahScreen(surah: args.surahs, index: args.index),
       );
@@ -122,6 +137,34 @@ final GoRouter appRouter = GoRouter(
         create: (_) =>
             AzkarDetailsCubit(id: args.id, title: args.title)..load(),
         child: AzkarDetailsScreen(title: args.title),
+      );
+    }),
+    getRouteInstance(AppRouterKeys.hifz, (state) {
+      final args = state.extra as HifzArgs;
+      return BlocProvider(
+        create: (_) => HifzCubit(
+          surahNumber: args.surahNumber,
+          surahName: args.surahName,
+          settings: args.settings,
+        )..start(),
+        child: HifzScreen(surahName: args.surahName, ayahs: args.ayahs),
+      );
+    }),
+    getRouteInstance(AppRouterKeys.tafsir, (_) => const TafsirIndexScreen()),
+    getRouteInstance(AppRouterKeys.wird, (_) => const WirdScreen()),
+    getRouteInstance(AppRouterKeys.ramadan, (_) => const RamadanScreen()),
+    getRouteInstance(AppRouterKeys.occasions, (_) => const OccasionsScreen()),
+    getRouteInstance(
+      AppRouterKeys.favorites,
+      (_) => const FavoritesScreen(),
+    ),
+    getRouteInstance(AppRouterKeys.tafsirReader, (state) {
+      final args = state.extra as TafsirReaderArgs;
+      return TafsirReaderScreen(
+        surahNumber: args.surahNumber,
+        surahName: args.surahName,
+        bookId: args.bookId,
+        initialAyah: args.initialAyah,
       );
     }),
     getRouteInstance(AppRouterKeys.hadithDetails, (state) {

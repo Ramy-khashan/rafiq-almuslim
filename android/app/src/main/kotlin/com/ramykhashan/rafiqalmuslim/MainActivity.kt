@@ -4,6 +4,7 @@ import android.app.ActivityManager
 import android.app.usage.UsageStatsManager
 import android.content.ComponentName
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.hardware.GeomagneticField
 import android.net.Uri
 import android.os.Build
@@ -35,6 +36,11 @@ class MainActivity : AudioServiceActivity() {
                         "openExactAlarmSettings" -> result.success(openExactAlarmSettings())
                         "openBatterySettings" -> result.success(openBatterySettings())
                         "openAutostartSettings" -> result.success(openAutostartSettings())
+                        "launcherIcon" -> result.success(launcherIcon())
+                        "isEmulator" -> result.success(isEmulator())
+                        "setLauncherIcon" -> result.success(
+                            setLauncherIcon(call.argument<String>("name") ?: DEFAULT_ICON)
+                        )
                         "magneticDeclination" -> result.success(
                             magneticDeclination(
                                 call.argument<Double>("lat") ?: 0.0,
@@ -58,6 +64,51 @@ class MainActivity : AudioServiceActivity() {
     private fun magneticDeclination(lat: Double, lng: Double, alt: Double): Double =
         GeomagneticField(lat.toFloat(), lng.toFloat(), alt.toFloat(), System.currentTimeMillis())
             .declination.toDouble()
+
+    private fun iconAlias(name: String) = ComponentName(
+        this,
+        "${MainActivity::class.java.`package`!!.name}.${ICON_ALIASES.getValue(name)}",
+    )
+
+    /** "default" or "ramadan": the launcher alias that is enabled. */
+    /** Android emulator (goldfish / ranchu images, SDK builds). */
+    private fun isEmulator(): Boolean =
+        Build.FINGERPRINT.startsWith("generic") ||
+            Build.FINGERPRINT.contains("emulator") ||
+            Build.HARDWARE == "goldfish" || Build.HARDWARE == "ranchu" ||
+            Build.PRODUCT.contains("sdk") ||
+            Build.MODEL.contains("Emulator") ||
+            Build.MODEL.contains("Android SDK built for")
+
+    private fun launcherIcon(): String {
+        val state = packageManager.getComponentEnabledSetting(iconAlias(RAMADAN_ICON))
+        return if (state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED) {
+            RAMADAN_ICON
+        } else {
+            DEFAULT_ICON
+        }
+    }
+
+    /**
+     * Shows the launcher icon [name]: enables its alias first, then disables
+     * the other, so the app always has a launcher entry.
+     */
+    private fun setLauncherIcon(name: String): Boolean {
+        if (name !in ICON_ALIASES || name == launcherIcon()) return false
+        packageManager.setComponentEnabledSetting(
+            iconAlias(name),
+            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+            PackageManager.DONT_KILL_APP,
+        )
+        for (other in ICON_ALIASES.keys - name) {
+            packageManager.setComponentEnabledSetting(
+                iconAlias(other),
+                PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                PackageManager.DONT_KILL_APP,
+            )
+        }
+        return true
+    }
 
     private fun standbyBucket(): Int? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return null
@@ -147,5 +198,9 @@ class MainActivity : AudioServiceActivity() {
 
     companion object {
         private const val CHANNEL = "com.ramykhashan.quran_app/system"
+        private const val DEFAULT_ICON = "default"
+        private const val RAMADAN_ICON = "ramadan"
+        /** Launcher entry of each icon: an activity or an activity-alias. */
+        private val ICON_ALIASES = mapOf(DEFAULT_ICON to "LauncherActivity", RAMADAN_ICON to "RamadanIcon")
     }
 }
